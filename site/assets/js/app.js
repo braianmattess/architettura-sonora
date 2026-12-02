@@ -213,7 +213,10 @@
     let h = "";
     // 1. peça
     // 1. peça: primeiro só as famílias; a família aberta mostra os modelos
-    const cats = [...new Set(C.families.map(x => x.category))];
+    const count = cat => C.families.filter(x => x.category === cat).length;
+    const order = [...new Set(C.families.map(x => x.category))];
+    // famílias com mais modelos primeiro (empate: ordem do catálogo)
+    const cats = order.slice().sort((a, b) => count(b) - count(a) || order.indexOf(a) - order.indexOf(b));
     if (!S.openCat) S.openCat = f.category;
     const models = C.families.filter(x => x.category === S.openCat);
     h += step("Peça", f.name, `<div class="cat-list">${cats.map(cat => {
