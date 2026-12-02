@@ -1581,7 +1581,14 @@ window.AS_CATALOG = {
     }
    ],
    "optionsPerPair": true,
-   "photos": [],
+   "photos": [
+    {
+     "tokens": [
+      "KLGL"
+     ],
+     "src": "assets/img/fotos/daedalus__klgl.jpg"
+    }
+   ],
    "hero": "assets/img/catalogo/daedalus-amb.jpg",
    "catalogPhoto": "assets/img/catalogo/daedalus.jpg"
   },
@@ -1711,7 +1718,14 @@ window.AS_CATALOG = {
     }
    ],
    "optionsPerPair": true,
-   "photos": [],
+   "photos": [
+    {
+     "tokens": [
+      "CN"
+     ],
+     "src": "assets/img/fotos/small-cylinder__cn.jpg"
+    }
+   ],
    "hero": "assets/img/catalogo/small-cylinder-amb.jpg",
    "catalogPhoto": "assets/img/catalogo/small-cylinder.jpg"
   },
@@ -2417,7 +2431,15 @@ window.AS_CATALOG = {
     }
    ],
    "optionsPerPair": false,
-   "photos": [],
+   "photos": [
+    {
+     "tokens": [
+      "ST01",
+      "CYBS-BRS"
+     ],
+     "src": "assets/img/fotos/tall-cylinder__st01__cybs-brs.jpg"
+    }
+   ],
    "hero": "assets/img/catalogo/medium-tall-cylinder-amb.jpg",
    "catalogPhoto": "assets/img/catalogo/medium-tall-cylinder.jpg"
   },
@@ -3232,7 +3254,14 @@ window.AS_CATALOG = {
     }
    ],
    "optionsPerPair": false,
-   "photos": [],
+   "photos": [
+    {
+     "tokens": [
+      "CNP"
+     ],
+     "src": "assets/img/fotos/spherina-pluma__cnp.jpg"
+    }
+   ],
    "hero": "assets/img/catalogo/spherina-amb.jpg",
    "catalogPhoto": "assets/img/catalogo/spherina.jpg"
   },
@@ -3515,7 +3544,14 @@ window.AS_CATALOG = {
     }
    ],
    "optionsPerPair": false,
-   "photos": [],
+   "photos": [
+    {
+     "tokens": [
+      "CNP"
+     ],
+     "src": "assets/img/fotos/spherina-air__cnp.jpg"
+    }
+   ],
    "hero": "assets/img/catalogo/spherina-amb.jpg",
    "catalogPhoto": "assets/img/catalogo/spherina.jpg"
   },
@@ -3669,7 +3705,14 @@ window.AS_CATALOG = {
     }
    ],
    "optionsPerPair": false,
-   "photos": [],
+   "photos": [
+    {
+     "tokens": [
+      "CNW"
+     ],
+     "src": "assets/img/fotos/cubino__cnw.jpg"
+    }
+   ],
    "hero": "assets/img/catalogo/cubino-amb.jpg",
    "catalogPhoto": "assets/img/catalogo/cubino.jpg"
   },
@@ -3977,385 +4020,30 @@ window.AS_CATALOG = {
    ],
    "options": [],
    "optionsPerPair": false,
-   "photos": [],
+   "photos": [
+    {
+     "tokens": [
+      "IPOGREEN",
+      "CBBS-BRS"
+     ],
+     "src": "assets/img/fotos/cube-400-ipogeo__ipogreen__cbbs-brs.jpg"
+    },
+    {
+     "tokens": [
+      "IPOGREY",
+      "CBBS-POL316"
+     ],
+     "src": "assets/img/fotos/cube-400-ipogeo__ipogrey__cbbs-pol316.jpg"
+    },
+    {
+     "tokens": [
+      "IPORED"
+     ],
+     "src": "assets/img/fotos/cube-400-ipogeo__ipored.jpg"
+    }
+   ],
    "hero": "assets/img/catalogo/cube-400-amb.jpg",
    "catalogPhoto": "assets/img/catalogo/cube-400.jpg"
-  },
-  {
-   "key": "cube-400-2lv",
-   "name": "Cube 400-2LV Sub",
-   "shape": "cube",
-   "category": "Cubes",
-   "inherit": "cube-400",
-   "pairsOnly": false,
-   "blurb": "O Cube 400 em versão subwoofer de dois níveis.",
-   "variants": [
-    {
-     "row": 1324,
-     "line": "concrete",
-     "version": "Unidade",
-     "units": 1,
-     "price": 117444,
-     "colors": [
-      {
-       "code": "CB4002LV-CN",
-       "color": "CN",
-       "photo": "assets/img/produtos/cube-400-2lv-1324.jpg"
-      },
-      {
-       "code": "CB4002LV-CNP",
-       "color": "CNP",
-       "photo": "assets/img/produtos/cube-400-2lv-1324.jpg"
-      },
-      {
-       "code": "CB4002LV-CNW",
-       "color": "CNW",
-       "photo": "assets/img/produtos/cube-400-2lv-1324.jpg"
-      },
-      {
-       "code": "CB4002LV-CNR",
-       "color": "CNR",
-       "photo": "assets/img/produtos/cube-400-2lv-1324.jpg"
-      }
-     ],
-     "desc": "Cube 400-2LV SUB_Concrete\nConcrete Body\n316L, outdoor-use treated and black painted\nStainless Steel Base (including Deflector)\nSee variations on concrete palette at the end",
-     "photo": "assets/img/produtos/cube-400-2lv-1324.jpg"
-    },
-    {
-     "row": 1326,
-     "line": "klondike",
-     "version": "Unidade",
-     "units": 1,
-     "price": 131618,
-     "colors": [
-      {
-       "code": "CB4002LV-KLSY",
-       "color": "KLSY",
-       "photo": "assets/img/produtos/cube-400-2lv-1326.jpg"
-      },
-      {
-       "code": "CB4002LV-KLSG",
-       "color": "KLSG",
-       "photo": "assets/img/produtos/cube-400-2lv-1326.jpg"
-      },
-      {
-       "code": "CB4002LV-KLDG",
-       "color": "KLDG",
-       "photo": "assets/img/produtos/cube-400-2lv-1326.jpg"
-      },
-      {
-       "code": "CB4002LV-KLCR",
-       "color": "KLCR",
-       "photo": "assets/img/produtos/cube-400-2lv-1326.jpg"
-      },
-      {
-       "code": "CB4002LV-KLGL",
-       "color": "KLGL",
-       "photo": "assets/img/produtos/cube-400-2lv-1326.jpg"
-      },
-      {
-       "code": "CB4002LV-KLSL",
-       "color": "KLSL",
-       "photo": "assets/img/produtos/cube-400-2lv-1326.jpg"
-      },
-      {
-       "code": "CB4002LV-KLBR",
-       "color": "KLBR",
-       "photo": "assets/img/produtos/cube-400-2lv-1326.jpg"
-      }
-     ],
-     "desc": "Cube 400-2LV SUB_Klondike\nConcrete body with special treatment\n316L, outdoor-use treated and black painted\nStainless Steel Base (including Deflector)\nSee variations on Klondike palette at the end",
-     "photo": "assets/img/produtos/cube-400-2lv-1326.jpg"
-    },
-    {
-     "row": 1330,
-     "line": "stones",
-     "version": "Unidade",
-     "units": 1,
-     "price": 222739,
-     "colors": [
-      {
-       "code": "CB4002LV-ST01",
-       "color": "ST01",
-       "photo": "assets/img/produtos/cube-400-2lv-1330.jpg"
-      },
-      {
-       "code": "CB4002LV-ST02",
-       "color": "ST02",
-       "photo": "assets/img/produtos/cube-400-2lv-1330.jpg"
-      },
-      {
-       "code": "CB4002LV-ST03",
-       "color": "ST03",
-       "photo": "assets/img/produtos/cube-400-2lv-1330.jpg"
-      },
-      {
-       "code": "CB4002LV-ST04",
-       "color": "ST04",
-       "photo": "assets/img/produtos/cube-400-2lv-1330.jpg"
-      },
-      {
-       "code": "CB4002LV-ST05",
-       "color": "ST05",
-       "photo": "assets/img/produtos/cube-400-2lv-1330.jpg"
-      }
-     ],
-     "desc": "Cube 400-2LV SUB_Basic Stones\nBody in Basic Stone\n316L, outdoor-use treated and black painted\nStainless Steel Base (including Deflector)\nSee variations on Basic Stones palette at the end",
-     "photo": "assets/img/produtos/cube-400-2lv-1330.jpg"
-    },
-    {
-     "row": 1332,
-     "line": "premium",
-     "version": "Unidade",
-     "units": 1,
-     "price": null,
-     "colors": [
-      {
-       "code": "CB4002LV-PM",
-       "color": "PM",
-       "photo": "assets/img/produtos/cube-400-2lv-1332.jpg"
-      }
-     ],
-     "desc": "Cube_400-2LV SUB_Premium Stones\nBody in Premium Stones\n316L, outdoor-use treated and black painted\nStainless Steel Base (including Deflector)\nSee variations on premium stones palette at the end",
-     "photo": "assets/img/produtos/cube-400-2lv-1332.jpg"
-    }
-   ],
-   "options": [],
-   "optionsPerPair": false,
-   "photos": [],
-   "hero": "assets/img/catalogo/cube-400-amb.jpg",
-   "catalogPhoto": "assets/img/catalogo/cube-400.jpg"
-  },
-  {
-   "key": "cube-2lv",
-   "name": "Cube 2LV Sub",
-   "shape": "cube-legs",
-   "category": "Cubes",
-   "inherit": null,
-   "pairsOnly": false,
-   "blurb": "Subwoofer cúbico sobre pés, em concreto, Klondike ou pedra.",
-   "variants": [
-    {
-     "row": 1348,
-     "line": "concrete",
-     "version": "Unidade",
-     "units": 1,
-     "price": 93145,
-     "colors": [
-      {
-       "code": "CB2LV-CN",
-       "color": "CN",
-       "photo": "assets/img/produtos/cube-2lv-1348.jpg"
-      },
-      {
-       "code": "CB2LV-CNP",
-       "color": "CNP",
-       "photo": "assets/img/produtos/cube-2lv-1348.jpg"
-      },
-      {
-       "code": "CB2LV-CNW",
-       "color": "CNW",
-       "photo": "assets/img/produtos/cube-2lv-1348.jpg"
-      },
-      {
-       "code": "CB2LV-CNR",
-       "color": "CNR",
-       "photo": "assets/img/produtos/cube-2lv-1348.jpg"
-      }
-     ],
-     "desc": "Cube 2LV Sub_Concrete\nBody in Concrete\nBlack painted Aluminum legs\nSee variations on Concrete palette at the end",
-     "photo": "assets/img/produtos/cube-2lv-1348.jpg"
-    },
-    {
-     "row": 1350,
-     "line": "klondike",
-     "version": "Unidade",
-     "units": 1,
-     "price": 105295,
-     "colors": [
-      {
-       "code": "CB2LV-KLSY",
-       "color": "KLSY",
-       "photo": "assets/img/produtos/cube-2lv-1350.jpg"
-      },
-      {
-       "code": "CB2LV-KLSG",
-       "color": "KLSG",
-       "photo": "assets/img/produtos/cube-2lv-1350.jpg"
-      },
-      {
-       "code": "CB2LV-KLDG",
-       "color": "KLDG",
-       "photo": "assets/img/produtos/cube-2lv-1350.jpg"
-      },
-      {
-       "code": "CB2LV-KLCR",
-       "color": "KLCR",
-       "photo": "assets/img/produtos/cube-2lv-1350.jpg"
-      },
-      {
-       "code": "CB2LV-KLGL",
-       "color": "KLGL",
-       "photo": "assets/img/produtos/cube-2lv-1350.jpg"
-      },
-      {
-       "code": "CB2LV-KLSL",
-       "color": "KLSL",
-       "photo": "assets/img/produtos/cube-2lv-1350.jpg"
-      },
-      {
-       "code": "CB2LV-KLBR",
-       "color": "KLBR",
-       "photo": "assets/img/produtos/cube-2lv-1350.jpg"
-      }
-     ],
-     "desc": "Cube 2LV_Klondike\nConcrete body with special treatment\nBlack painted Aluminum legs\nSee variations on Klondike palette at the end",
-     "photo": "assets/img/produtos/cube-2lv-1350.jpg"
-    },
-    {
-     "row": 1354,
-     "line": "stones",
-     "version": "Unidade",
-     "units": 1,
-     "price": 218689,
-     "colors": [
-      {
-       "code": "CB2LV-ST01",
-       "color": "ST01",
-       "photo": "assets/img/produtos/cube-2lv-1354.jpg"
-      },
-      {
-       "code": "CB2LV-ST02",
-       "color": "ST02",
-       "photo": "assets/img/produtos/cube-2lv-1354.jpg"
-      },
-      {
-       "code": "CB2LV-ST05",
-       "color": "ST05",
-       "photo": "assets/img/produtos/cube-2lv-1354.jpg"
-      },
-      {
-       "code": "CB2LV-ST04",
-       "color": "ST04",
-       "photo": "assets/img/produtos/cube-2lv-1354.jpg"
-      }
-     ],
-     "desc": "Cube 2LV Sub_Basic Stones\nBody in Basic Stone\nBlack painted Aluminum legs\nSee variations on Basic Stones palette at the end",
-     "photo": "assets/img/produtos/cube-2lv-1354.jpg"
-    },
-    {
-     "row": 1356,
-     "line": "premium",
-     "version": "Unidade",
-     "units": 1,
-     "price": null,
-     "colors": [
-      {
-       "code": "CB2LV-PM",
-       "color": "PM",
-       "photo": "assets/img/produtos/cube-2lv-1356.jpg"
-      }
-     ],
-     "desc": "Cube 2LV Sub_Premium Stones\nBody in Premium Stones\nBlack painted Aluminum legs\nSee variations on Premium Stones palette at the end",
-     "photo": "assets/img/produtos/cube-2lv-1356.jpg"
-    }
-   ],
-   "options": [
-    {
-     "row": 1361,
-     "group": "functional",
-     "code": "CB2LV-HZ30",
-     "desc": "HIGH IMPEDANCE ON BOARD 70/100V - 30W",
-     "price": 2835,
-     "finish": null,
-     "notePt": null,
-     "indoorOnly": false
-    },
-    {
-     "row": 1362,
-     "group": "functional",
-     "code": "CB2LV-HZ60",
-     "desc": "HIGH IMPEDANCE ON BOARD 70/100V - 60W",
-     "price": 3645,
-     "finish": null,
-     "notePt": null,
-     "indoorOnly": false
-    },
-    {
-     "row": 1370,
-     "group": "body",
-     "code": "CB2LV-BD-BLK",
-     "desc": "MATT BLACK painted concrete body\nONLY INDOOR",
-     "price": 6075,
-     "finish": "black",
-     "notePt": null,
-     "indoorOnly": true
-    },
-    {
-     "row": 1372,
-     "group": "body",
-     "code": "CB2LV-BD-RAL",
-     "desc": "Concrete body PAINTED IN ANY RAL\nONLY INDOOR",
-     "price": null,
-     "finish": "ral",
-     "notePt": null,
-     "indoorOnly": true
-    },
-    {
-     "row": 1374,
-     "group": "body",
-     "code": "PLAST400-2LV",
-     "desc": "Plaster treatment for travertines",
-     "price": 25514,
-     "finish": null,
-     "notePt": null,
-     "indoorOnly": false
-    },
-    {
-     "row": 1376,
-     "group": "body",
-     "code": "POL400-2LV",
-     "desc": "Polishing treatment for marbles",
-     "price": 36448,
-     "finish": "polished",
-     "notePt": null,
-     "indoorOnly": false
-    },
-    {
-     "row": 1381,
-     "group": "legs",
-     "code": "2LV-LGS-INX",
-     "desc": "316L, outdoor-use treated Stainless Steel Legs\n(Satin or Gunmetal finishing)",
-     "price": 6277,
-     "finish": "satin",
-     "notePt": null,
-     "indoorOnly": false
-    },
-    {
-     "row": 1383,
-     "group": "legs",
-     "code": "2LV-LGS-BRS",
-     "desc": "Oxidized Brass Legs",
-     "price": 5670,
-     "finish": "brass",
-     "notePt": null,
-     "indoorOnly": false
-    },
-    {
-     "row": 1393,
-     "group": "accessories",
-     "code": "COVER-CB400-P",
-     "desc": "PVC Premium Cover",
-     "price": 8505,
-     "finish": null,
-     "notePt": null,
-     "indoorOnly": false
-    }
-   ],
-   "optionsPerPair": false,
-   "photos": [],
-   "hero": "assets/img/catalogo/cube-2lv-amb.jpg",
-   "catalogPhoto": "assets/img/catalogo/cube-2lv.jpg"
   },
   {
    "key": "table-tall-cylinder",
@@ -4498,162 +4186,6 @@ window.AS_CATALOG = {
    "catalogPhoto": "assets/img/catalogo/table.jpg"
   },
   {
-   "key": "table-big-cylinder",
-   "name": "Big Cylinder Table",
-   "shape": "table-bigcyl",
-   "category": "3-Point Table Line",
-   "inherit": "big-cylinder",
-   "pairsOnly": false,
-   "blurb": "Mesa sobre o Big Cylinder, com tampo em vidro temperado fumê.",
-   "variants": [
-    {
-     "row": 1441,
-     "line": "concrete",
-     "version": "Unidade",
-     "units": 1,
-     "price": 103878,
-     "colors": [
-      {
-       "code": "BGCYTAB-CN",
-       "color": "CN",
-       "photo": "assets/img/produtos/table-big-cylinder-1441.jpg"
-      },
-      {
-       "code": "BGCYTAB-CNP",
-       "color": "CNP",
-       "photo": "assets/img/produtos/table-big-cylinder-1441.jpg"
-      },
-      {
-       "code": "BGCYTAB-CNW",
-       "color": "CNW",
-       "photo": "assets/img/produtos/table-big-cylinder-1441.jpg"
-      },
-      {
-       "code": "BGCYTAB-CNR",
-       "color": "CNR",
-       "photo": "assets/img/produtos/table-big-cylinder-1441.jpg"
-      }
-     ],
-     "desc": "Big Cylinder Table_Concrete\nConcrete Body\nBlack painted Aluminum base\nSmoked tempered glass Table\n316L, outdoor-use treated Stainless Steel\nor Brass table supports\nLighting option INCLUDED (3000 K -NO RGB)\nSee variations on Concrete palette at the end",
-     "photo": "assets/img/produtos/table-big-cylinder-1441.jpg"
-    },
-    {
-     "row": 1443,
-     "line": "klondike",
-     "version": "Unidade",
-     "units": 1,
-     "price": 114002,
-     "colors": [
-      {
-       "code": "BGCYTAB-KLSY",
-       "color": "KLSY",
-       "photo": "assets/img/produtos/table-big-cylinder-1443.jpg"
-      },
-      {
-       "code": "BGCYTAB-KLSG",
-       "color": "KLSG",
-       "photo": "assets/img/produtos/table-big-cylinder-1443.jpg"
-      },
-      {
-       "code": "BGCYTAB-KLDG",
-       "color": "KLDG",
-       "photo": "assets/img/produtos/table-big-cylinder-1443.jpg"
-      },
-      {
-       "code": "BGCYTAB-KLCR",
-       "color": "KLCR",
-       "photo": "assets/img/produtos/table-big-cylinder-1443.jpg"
-      },
-      {
-       "code": "BGCYTAB-KLGL",
-       "color": "KLGL",
-       "photo": "assets/img/produtos/table-big-cylinder-1443.jpg"
-      },
-      {
-       "code": "BGCYTAB-KLSL",
-       "color": "KLSL",
-       "photo": "assets/img/produtos/table-big-cylinder-1443.jpg"
-      },
-      {
-       "code": "BGCYTAB-KLBR",
-       "color": "KLBR",
-       "photo": "assets/img/produtos/table-big-cylinder-1443.jpg"
-      }
-     ],
-     "desc": "Big Cylinder Table_Klondike Special\nConcrete Body with special treatment\nBlack painted Aluminum base\nSmoked glass Table\n316L, outdoor-use treated Stainless Steel\nor Brass table supports\nLighting option included (3000 K - NO RGB)\nSee variations on Klondike palette at the end",
-     "photo": "assets/img/produtos/table-big-cylinder-1443.jpg"
-    },
-    {
-     "row": 1447,
-     "line": "stones",
-     "version": "Unidade",
-     "units": 1,
-     "price": 203098,
-     "colors": [
-      {
-       "code": "BGCYTAB-ST01",
-       "color": "ST01",
-       "photo": "assets/img/produtos/table-big-cylinder-1447.jpg"
-      },
-      {
-       "code": "BGCYTAB-ST02",
-       "color": "ST02",
-       "photo": "assets/img/produtos/table-big-cylinder-1447.jpg"
-      },
-      {
-       "code": "BGCYTAB-ST03",
-       "color": "ST03",
-       "photo": "assets/img/produtos/table-big-cylinder-1447.jpg"
-      },
-      {
-       "code": "BGCYTAB-ST04",
-       "color": "ST04",
-       "photo": "assets/img/produtos/table-big-cylinder-1447.jpg"
-      },
-      {
-       "code": "BGCYTAB-ST05",
-       "color": "ST05",
-       "photo": "assets/img/produtos/table-big-cylinder-1447.jpg"
-      }
-     ],
-     "desc": "Big Cylinder Table_Basic Stones\nBasic Stone Body\nBlack painted Aluminum base\nSmoked tempered glass Table\n316L, outdoor-use treated Stainless Steel\nor Brass table supports\nLighting option included (3000 K - NO RGB)\nSee variations on Basic Stones palette at the end",
-     "photo": "assets/img/produtos/table-big-cylinder-1447.jpg"
-    },
-    {
-     "row": 1449,
-     "line": "premium",
-     "version": "Unidade",
-     "units": 1,
-     "price": null,
-     "colors": [
-      {
-       "code": "BGCYTAB-PM",
-       "color": "PM",
-       "photo": "assets/img/produtos/table-big-cylinder-1449.jpg"
-      }
-     ],
-     "desc": "Big Cylinder Table_Premium Stones\nPremium Stone Body\nBlack painted Aluminum base\nSmoked tempered glass Table\n316L, outdoor-use treated Stainless Steel\nor Brass table supports\nLighting option included (3000 K - NO RGB)\nSee variations on Premium Stones palette at the end",
-     "photo": "assets/img/produtos/table-big-cylinder-1449.jpg"
-    }
-   ],
-   "options": [
-    {
-     "row": 1454,
-     "group": "glass",
-     "code": "SMO-TAB",
-     "desc": "Flat table glass surface (without round table supports)",
-     "price": 2632,
-     "finish": null,
-     "notePt": "/2",
-     "indoorOnly": false
-    }
-   ],
-   "optionsPerPair": false,
-   "photos": [],
-   "hero": "assets/img/catalogo/table-amb.jpg",
-   "catalogPhoto": "assets/img/catalogo/table.jpg"
-  },
-  {
    "key": "table-cubino",
    "name": "Cubino Table",
    "shape": "table-cube-s",
@@ -4743,474 +4275,6 @@ window.AS_CATALOG = {
    "options": [
     {
      "row": 1480,
-     "group": "glass",
-     "code": "SMO-TAB",
-     "desc": "Flat table glass surface (without round table supports)",
-     "price": 2632,
-     "finish": null,
-     "notePt": "/2",
-     "indoorOnly": false
-    }
-   ],
-   "optionsPerPair": false,
-   "photos": [],
-   "hero": "assets/img/catalogo/table-amb.jpg",
-   "catalogPhoto": "assets/img/catalogo/table.jpg"
-  },
-  {
-   "key": "table-cube-400",
-   "name": "Cube 400-TEN Table",
-   "shape": "table-cube",
-   "category": "3-Point Table Line",
-   "inherit": "cube-400",
-   "pairsOnly": false,
-   "blurb": "Mesa de centro sobre o Cube 400-TEN.",
-   "variants": [
-    {
-     "row": 1500,
-     "line": "concrete",
-     "version": "Unidade",
-     "units": 1,
-     "price": 145186,
-     "colors": [
-      {
-       "code": "CB400TAB-CN",
-       "color": "CN",
-       "photo": null
-      },
-      {
-       "code": "CB400TAB-CNP",
-       "color": "CNP",
-       "photo": null
-      },
-      {
-       "code": "CB400TAB-CNW",
-       "color": "CNW",
-       "photo": null
-      },
-      {
-       "code": "CB400TAB-CNR",
-       "color": "CNR",
-       "photo": null
-      }
-     ],
-     "desc": "Cube400-TEN Table_Concrete\nConcrete Body\nSmoked tempered glass Table\nBlack painted 316L, outdoor-use treated S.Steel Base\n316L, outdoor-use treated Stainless Steel\nor Brass table supports\nLighting option INCLUDED (3000 K -NO RGB)\nSee variations on Concrete palette at the end",
-     "photo": null
-    },
-    {
-     "row": 1502,
-     "line": "klondike",
-     "version": "Unidade",
-     "units": 1,
-     "price": 148426,
-     "colors": [
-      {
-       "code": "CB400TAB-KLSY",
-       "color": "KLSY",
-       "photo": "assets/img/produtos/table-cube-400-1502.jpg"
-      },
-      {
-       "code": "CB300TAB-KLSG",
-       "color": "KLSG",
-       "photo": "assets/img/produtos/table-cube-400-1502.jpg"
-      },
-      {
-       "code": "CB400TAB-KLDG",
-       "color": "KLDG",
-       "photo": "assets/img/produtos/table-cube-400-1502.jpg"
-      },
-      {
-       "code": "CB400TAB-KLCR",
-       "color": "KLCR",
-       "photo": "assets/img/produtos/table-cube-400-1502.jpg"
-      },
-      {
-       "code": "CB400TAB-KLGL",
-       "color": "KLGL",
-       "photo": "assets/img/produtos/table-cube-400-1502.jpg"
-      },
-      {
-       "code": "CB400TAB-KLSL",
-       "color": "KLSL",
-       "photo": "assets/img/produtos/table-cube-400-1502.jpg"
-      },
-      {
-       "code": "CB400TAB-KLBR",
-       "color": "KLBR",
-       "photo": "assets/img/produtos/table-cube-400-1502.jpg"
-      }
-     ],
-     "desc": "Cube400-TEN Table_Klondike Special\nConcrete Body with special treatment\nSmoked tempered glass Table\nBlack painted 316L, outdoor-use treated S.Steel Base\n316L, outdoor-use treated Stainless Steel\nor Brass table supportss\nLighting option included (3000 K - NO RGB)\nSee variations on Klondike palette at the end",
-     "photo": "assets/img/produtos/table-cube-400-1502.jpg"
-    },
-    {
-     "row": 1506,
-     "line": "stones",
-     "version": "Unidade",
-     "units": 1,
-     "price": 213222,
-     "colors": [
-      {
-       "code": "CB400TAB-ST01",
-       "color": "ST01",
-       "photo": "assets/img/produtos/table-cube-400-1506.jpg"
-      },
-      {
-       "code": "CB400TAB-ST02",
-       "color": "ST02",
-       "photo": "assets/img/produtos/table-cube-400-1506.jpg"
-      },
-      {
-       "code": "CB400TAB-ST03",
-       "color": "ST03",
-       "photo": "assets/img/produtos/table-cube-400-1506.jpg"
-      },
-      {
-       "code": "CB400TAB-ST04",
-       "color": "ST04",
-       "photo": "assets/img/produtos/table-cube-400-1506.jpg"
-      },
-      {
-       "code": "CB400TAB-ST05",
-       "color": "ST05",
-       "photo": "assets/img/produtos/table-cube-400-1506.jpg"
-      }
-     ],
-     "desc": "Cube400-TEN Table_Basic Stone\nBasic Stone Body\nSmoked tempered glass Table\nBlack painted 316L, outdoor-use treated S.teel Base\n316L, outdoor-use treated Stainless Steel\nor Brass table supports\nLighting option INCLUDED (3000 K -NO RGB)\nSee variations on Basic Stone palette at the end",
-     "photo": "assets/img/produtos/table-cube-400-1506.jpg"
-    },
-    {
-     "row": 1508,
-     "line": "premium",
-     "version": "Unidade",
-     "units": 1,
-     "price": null,
-     "colors": [
-      {
-       "code": "CB400TAB-PM",
-       "color": "PM",
-       "photo": "assets/img/produtos/table-cube-400-1508.jpg"
-      }
-     ],
-     "desc": "Cube400-TEN Table_Premium Stone\nPremium Stone Body\nSmoked tempered glass Table\nBlack painted 316L, outdoor-use treated S.Steel Base\n316L, outdoor-use treated Stainless Steel\nor Brass table supports\nLighting option INCLUDED (3000 K -NO RGB)\nSee variations on Premium Stone palette at the end",
-     "photo": "assets/img/produtos/table-cube-400-1508.jpg"
-    }
-   ],
-   "options": [
-    {
-     "row": 1513,
-     "group": "glass",
-     "code": "SMO-TAB",
-     "desc": "Flat table glass surface (without round table supports)",
-     "price": 2632,
-     "finish": null,
-     "notePt": "/2",
-     "indoorOnly": false
-    }
-   ],
-   "optionsPerPair": false,
-   "photos": [],
-   "hero": "assets/img/catalogo/table-amb.jpg",
-   "catalogPhoto": "assets/img/catalogo/table.jpg"
-  },
-  {
-   "key": "table-cube-400-2lv",
-   "name": "Cube 400-2LV Sub Table",
-   "shape": "table-cube",
-   "category": "3-Point Table Line",
-   "inherit": "cube-400",
-   "pairsOnly": false,
-   "blurb": "Mesa sobre o Cube 400-2LV Sub: grave profundo sob o tampo.",
-   "variants": [
-    {
-     "row": 1530,
-     "line": "concrete",
-     "version": "Unidade",
-     "units": 1,
-     "price": 144376,
-     "colors": [
-      {
-       "code": "CB4002LVTAB-CN",
-       "color": "CN",
-       "photo": "assets/img/produtos/table-cube-400-2lv-1530.jpg"
-      },
-      {
-       "code": "CB4002LVTAB-CNP",
-       "color": "CNP",
-       "photo": "assets/img/produtos/table-cube-400-2lv-1530.jpg"
-      },
-      {
-       "code": "CB4002LVTAB-CNW",
-       "color": "CNW",
-       "photo": "assets/img/produtos/table-cube-400-2lv-1530.jpg"
-      },
-      {
-       "code": "CB4002LVTAB-CNR",
-       "color": "CNR",
-       "photo": "assets/img/produtos/table-cube-400-2lv-1530.jpg"
-      }
-     ],
-     "desc": "Cube400-2LV SUB Table_Concrete\nConcrete Body\nSmoked tempered glass Table\nBlack painted 316L, outdoor-use treated S.Steel Base\n316L, outdoor-use treated Stainless Steel\nor Brass table supports\nLighting option INCLUDED (3000 K -NO RGB)\nSee variations on Concrete palette at the end",
-     "photo": "assets/img/produtos/table-cube-400-2lv-1530.jpg"
-    },
-    {
-     "row": 1532,
-     "line": "klondike",
-     "version": "Unidade",
-     "units": 1,
-     "price": 158550,
-     "colors": [
-      {
-       "code": "CB4002LVTAB-KLSY",
-       "color": "KLSY",
-       "photo": "assets/img/produtos/table-cube-400-2lv-1532.jpg"
-      },
-      {
-       "code": "CB4002LVTAB-KLSG",
-       "color": "KLSG",
-       "photo": "assets/img/produtos/table-cube-400-2lv-1532.jpg"
-      },
-      {
-       "code": "CB4002LVTAB-KLDG",
-       "color": "KLDG",
-       "photo": "assets/img/produtos/table-cube-400-2lv-1532.jpg"
-      },
-      {
-       "code": "CB4002LVTAB-KLCR",
-       "color": "KLCR",
-       "photo": "assets/img/produtos/table-cube-400-2lv-1532.jpg"
-      },
-      {
-       "code": "CB4002LVTAB-KLGL",
-       "color": "KLGL",
-       "photo": "assets/img/produtos/table-cube-400-2lv-1532.jpg"
-      },
-      {
-       "code": "CB4002LVTAB-KLSL",
-       "color": "KLSL",
-       "photo": "assets/img/produtos/table-cube-400-2lv-1532.jpg"
-      },
-      {
-       "code": "CB4002LVTAB-KLBR",
-       "color": "KLBR",
-       "photo": "assets/img/produtos/table-cube-400-2lv-1532.jpg"
-      }
-     ],
-     "desc": "Cube400-2LV SUB Table_Klondike Special\nConcrete Body with special treatment\nSmoked tempered glass Table\nBlack painted 316L, outdoor-use treated S.Steel Base\n316L, outdoor-use treated Stainless Steel\nor Brass table supportss\nLighting option included (3000 K - NO RGB)\nSee variations on Klondike palette at the end",
-     "photo": "assets/img/produtos/table-cube-400-2lv-1532.jpg"
-    },
-    {
-     "row": 1536,
-     "line": "stones",
-     "version": "Unidade",
-     "units": 1,
-     "price": 249670,
-     "colors": [
-      {
-       "code": "CB4002LVTAB-ST01",
-       "color": "ST01",
-       "photo": "assets/img/produtos/table-cube-400-2lv-1536.jpg"
-      },
-      {
-       "code": "CB4002LVTAB-ST02",
-       "color": "ST02",
-       "photo": "assets/img/produtos/table-cube-400-2lv-1536.jpg"
-      },
-      {
-       "code": "CB4002LVTAB-ST03",
-       "color": "ST03",
-       "photo": "assets/img/produtos/table-cube-400-2lv-1536.jpg"
-      },
-      {
-       "code": "CB4002LVTAB-ST04",
-       "color": "ST04",
-       "photo": "assets/img/produtos/table-cube-400-2lv-1536.jpg"
-      },
-      {
-       "code": "CB4002LVTAB-ST05",
-       "color": "ST05",
-       "photo": "assets/img/produtos/table-cube-400-2lv-1536.jpg"
-      }
-     ],
-     "desc": "Cube400-2LV SUB Table_Basic Stone\nBasic Stone Body\nSmoked tempered glass Table\nBlack painted 316L, outdoor-use treated S.teel Base\n316L, outdoor-use treated Stainless Steel\nor Brass table supports\nLighting option INCLUDED (3000 K -NO RGB)\nSee variations on Basic Stone palette at the end",
-     "photo": "assets/img/produtos/table-cube-400-2lv-1536.jpg"
-    },
-    {
-     "row": 1538,
-     "line": "premium",
-     "version": "Unidade",
-     "units": 1,
-     "price": null,
-     "colors": [
-      {
-       "code": "CB4002LVTAB-PM",
-       "color": "PM",
-       "photo": "assets/img/produtos/table-cube-400-2lv-1538.jpg"
-      }
-     ],
-     "desc": "Cube400-2LV SUB Table_Premium Stone\nPremium Stone Body\nSmoked tempered glass Table\nBlack painted 316L, outdoor-use treated S.Steel Base\n316L, outdoor-use treated Stainless Steel\nor Brass table supports\nLighting option INCLUDED (3000 K -NO RGB)\nSee variations on Premium Stone palette at the end",
-     "photo": "assets/img/produtos/table-cube-400-2lv-1538.jpg"
-    }
-   ],
-   "options": [
-    {
-     "row": 1543,
-     "group": "glass",
-     "code": "SMO-TAB",
-     "desc": "Flat table glass surface (without round table supports)",
-     "price": 2632,
-     "finish": null,
-     "notePt": "/2",
-     "indoorOnly": false
-    }
-   ],
-   "optionsPerPair": false,
-   "photos": [],
-   "hero": "assets/img/catalogo/table-amb.jpg",
-   "catalogPhoto": "assets/img/catalogo/table.jpg"
-  },
-  {
-   "key": "table-cube-2lv",
-   "name": "Cube 2LV Table",
-   "shape": "table-cube-legs",
-   "category": "3-Point Table Line",
-   "inherit": "cube-2lv",
-   "pairsOnly": false,
-   "blurb": "Mesa sobre o Cube 2LV Sub.",
-   "variants": [
-    {
-     "row": 1560,
-     "line": "concrete",
-     "version": "Unidade",
-     "units": 1,
-     "price": 109952,
-     "colors": [
-      {
-       "code": "CB2LVTAB-CN",
-       "color": "CN",
-       "photo": "assets/img/produtos/table-cube-2lv-1560.jpg"
-      },
-      {
-       "code": "CB2LVTAB-CNP",
-       "color": "CNP",
-       "photo": "assets/img/produtos/table-cube-2lv-1560.jpg"
-      },
-      {
-       "code": "CB2LVTAB-CNW",
-       "color": "CNW",
-       "photo": "assets/img/produtos/table-cube-2lv-1560.jpg"
-      },
-      {
-       "code": "CB2LVTAB-CNR",
-       "color": "CNR",
-       "photo": "assets/img/produtos/table-cube-2lv-1560.jpg"
-      }
-     ],
-     "desc": "Cube2LV Sub Table_Concrete\nConcrete Body\nSmoked tempered glass Table\nBlack painted Aluminum legs\n316L, outdoor-use treated Stainless Steel\nor Brass table supports\nSee variations on Concrete palette at the end",
-     "photo": "assets/img/produtos/table-cube-2lv-1560.jpg"
-    },
-    {
-     "row": 1562,
-     "line": "klondike",
-     "version": "Unidade",
-     "units": 1,
-     "price": 120076,
-     "colors": [
-      {
-       "code": "CB2LVTAB-KLSY",
-       "color": "KLSY",
-       "photo": "assets/img/produtos/table-cube-2lv-1562.jpg"
-      },
-      {
-       "code": "CB2LVTAB-KLSG",
-       "color": "KLSG",
-       "photo": "assets/img/produtos/table-cube-2lv-1562.jpg"
-      },
-      {
-       "code": "CB2LVTAB-KLDG",
-       "color": "KLDG",
-       "photo": "assets/img/produtos/table-cube-2lv-1562.jpg"
-      },
-      {
-       "code": "CB2LVTAB-KLCR",
-       "color": "KLCR",
-       "photo": "assets/img/produtos/table-cube-2lv-1562.jpg"
-      },
-      {
-       "code": "CB2LVTAB-KLGL",
-       "color": "KLGL",
-       "photo": "assets/img/produtos/table-cube-2lv-1562.jpg"
-      },
-      {
-       "code": "CB2LVTAB-KLSL",
-       "color": "KLSL",
-       "photo": "assets/img/produtos/table-cube-2lv-1562.jpg"
-      },
-      {
-       "code": "CB2LVTAB-KLBR",
-       "color": "KLBR",
-       "photo": "assets/img/produtos/table-cube-2lv-1562.jpg"
-      }
-     ],
-     "desc": "Cube2LV Sub Table_Klondike Special\nConcrete Body with special treatment\nSmoked tempered glass Table\nBlack painted Aluminum legs\n316L, outdoor-use treated Stainless Steel\nor Brass table supports\nSee variations on Klondike palette at the end",
-     "photo": "assets/img/produtos/table-cube-2lv-1562.jpg"
-    },
-    {
-     "row": 1566,
-     "line": "stones",
-     "version": "Unidade",
-     "units": 1,
-     "price": 235496,
-     "colors": [
-      {
-       "code": "CB2LVTAB-ST01",
-       "color": "ST01",
-       "photo": "assets/img/produtos/table-cube-2lv-1566.jpg"
-      },
-      {
-       "code": "CB2LVTAB-ST02",
-       "color": "ST02",
-       "photo": "assets/img/produtos/table-cube-2lv-1566.jpg"
-      },
-      {
-       "code": "CB2LVTAB-ST03",
-       "color": "ST03",
-       "photo": "assets/img/produtos/table-cube-2lv-1566.jpg"
-      },
-      {
-       "code": "CB2LVTAB-ST04",
-       "color": "ST04",
-       "photo": "assets/img/produtos/table-cube-2lv-1566.jpg"
-      },
-      {
-       "code": "CB2LVTAB-ST05",
-       "color": "ST05",
-       "photo": "assets/img/produtos/table-cube-2lv-1566.jpg"
-      }
-     ],
-     "desc": "Cube2LV Sub Table_Basic Stones\nBasic Stone Body\nSmoked tempered glass Table\nBlack painted Aluminum legs\n316L, outdoor-use treated Stainless Steel\nor Brass table supports\nSee variations on Basic Stones palette at the end",
-     "photo": "assets/img/produtos/table-cube-2lv-1566.jpg"
-    },
-    {
-     "row": 1568,
-     "line": "premium",
-     "version": "Unidade",
-     "units": 1,
-     "price": null,
-     "colors": [
-      {
-       "code": "CB2LVTAB-PM",
-       "color": "PM",
-       "photo": "assets/img/produtos/table-cube-2lv-1568.jpg"
-      }
-     ],
-     "desc": "Cube2LV Table_Premium Stones\nPremium Stone body\nSmoked tempered glass Table\nBlack painted Aluminum legs\n316L, outdoor-use treated Stainless Steel\nor Brass table supports\nSee variations on Premium Stones palette at the end",
-     "photo": "assets/img/produtos/table-cube-2lv-1568.jpg"
-    }
-   ],
-   "options": [
-    {
-     "row": 1573,
      "group": "glass",
      "code": "SMO-TAB",
      "desc": "Flat table glass surface (without round table supports)",

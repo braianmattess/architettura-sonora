@@ -247,39 +247,40 @@ window.AS_BASES = {
  "icarus-sub": {
   "src": "assets/img/bases/icarus-sub.png",
   "map": "assets/img/bases/icarus-sub-map.png",
-  "w": 254,
-  "h": 304,
+  "w": 284,
+  "h": 380,
   "box": [
    15,
-   12,
-   240,
-   287
+   15,
+   268,
+   364
   ],
   "metalRange": [
-   18.99795,
-   119.49806000000002
+   20.999999999999996,
+   107.0
   ],
-  "mean": 131.72890616545905,
+  "mean": 68.4523247343699,
   "legs": true,
   "photoFinish": null,
+  "detail": 0,
   "sphere": null
  },
  "icarus-multiwall": {
   "src": "assets/img/bases/icarus-multiwall.png",
   "map": "assets/img/bases/icarus-multiwall-map.png",
-  "w": 530,
-  "h": 264,
+  "w": 605,
+  "h": 301,
   "box": [
-   98,
-   57,
-   509,
-   241
+   64,
+   68,
+   488,
+   211
   ],
   "metalRange": [
-   0,
-   255
+   22.0,
+   221.0
   ],
-  "mean": 152.83541254013858,
+  "mean": 145.0643129479481,
   "legs": false,
   "photoFinish": null,
   "sphere": null
@@ -287,19 +288,19 @@ window.AS_BASES = {
  "icarus-multiceiling": {
   "src": "assets/img/bases/icarus-multiceiling.png",
   "map": "assets/img/bases/icarus-multiceiling-map.png",
-  "w": 418,
-  "h": 693,
+  "w": 677,
+  "h": 1185,
   "box": [
-   31,
-   288,
-   379,
-   666
+   104,
+   504,
+   623,
+   1122
   ],
   "metalRange": [
    25.869,
-   244.099
+   242.017
   ],
-  "mean": 113.33355468066492,
+  "mean": 55.35434896059261,
   "legs": false,
   "photoFinish": null,
   "sphere": null

@@ -116,7 +116,7 @@
     const keepMetal = !fin || (dark(fin) && dark(photoFin)) || (fin === photoFin && photoFin !== "polished");
     const stops = keepMetal ? null : finishStops(fin, spec.baseRal || spec.ral);
     const [mr0, mr1] = b.metalRange, mspan = Math.max(8, mr1 - mr0);
-    const mean = b.mean || 128, detailK = m.smooth ? .2 : (m.paint ? .4 : .3);
+    const mean = b.mean || 128, detailK = b.detail != null ? b.detail : (m.smooth ? .2 : (m.paint ? .4 : .3));
     const out = new Uint8ClampedArray(base.length);
     for (let i = 0, p = 0; i < base.length; i += 4, p++) {
       const r = base[i], g = base[i + 1], bl = base[i + 2], a = base[i + 3];

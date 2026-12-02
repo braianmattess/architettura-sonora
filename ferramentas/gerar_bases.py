@@ -51,9 +51,9 @@ BASES = {
                           "legs_at": [("r", 49, 262, 64, 332), ("r", 200, 296, 216, 367), ("r", 282, 253, 295, 309)], "metal": [], "legs": True},
     "icarus":            {"photo": "icarus-13.jpg", "body": [], "body_lum": [("r", 0, 630, W_, W_, 90), ("r", 0, 140, W_, 340, 90)],
                           "metal": [("r", 0, 0, W_, W_)]},
-    "icarus-sub":        {"photo": "icarus-sub-91.jpg", "body": [("r", 0, 0, W_, 236), ("r", 0, 249, W_, W_)], "metal": [("r", 0, 236, W_, 249)], "legs": True},
-    "icarus-multiwall":  {"photo": "icarus-multiwall-253.jpg", "body": [], "body_lum": [("r", 0, 0, W_, W_, 110)], "metal": []},
-    "icarus-multiceiling": {"photo": "icarus-multiceiling-331.jpg", "body": [], "body_lum": [("r", 0, 300, W_, W_, 70)], "close": 9, "open": 5, "not_body": [("r", 250, 0, 290, 345)], "metal": [("r", 0, 0, W_, W_)]},
+    "icarus-sub":        {"photo": "(fotos-base/icarus-sub.jpg)", "body": [("r", 0, 0, W_, 407), ("r", 0, 428, W_, W_)], "metal": [("r", 0, 407, W_, 428)], "legs": True, "detail": 0},
+    "icarus-multiwall":  {"photo": "(fotos-base/icarus-multiwall.jpg)", "body": [], "body_sat": 16, "open": 5, "close": 11, "metal": [("r", 0, 0, W_, W_)]},
+    "icarus-multiceiling": {"photo": "(fotos-base/icarus-multiceiling.jpg)", "body": [("r", 0, 250, W_, W_)], "body_max": 95, "bg_lum": [("r", 0, 0, W_, 262, 110)], "erase": [("r", 0, 236, W_, 262)], "not_body": [("e", 340, 1118, 82, 86), ("e", 769, 831, 60, 82)], "close": 9, "metal": [("r", 0, 0, W_, W_)]},
     "icarus-multistand": {"photo": "icarus-multistand-403.jpg", "body": [], "body_lum": [("r", 0, 0, W_, W_, 110)],
                           "not_body": [("r", 208, 0, 226, 72), ("r", 208, 234, 226, 412)], "metal": [("r", 0, 0, W_, W_)]},
     "daedalus":          {"photo": "(fotos-base/daedalus.jpg — site AS)", "body": [], "body_sat": 28, "open": 7, "close": 15, "metal": [("r", 0, 0, W_, W_)]},
@@ -151,7 +151,7 @@ def build(key, cfg, debug=None):
     excl = region_mask(lum.shape, sc(cfg.get("exclude", [])))
     body_min = cfg.get("body_min", 0)
     metal_max = cfg.get("metal_max", 255)
-    body = fg & ~excl & region_mask(lum.shape, sc(cfg["body"])) & (lum >= body_min)
+    body = fg & ~excl & region_mask(lum.shape, sc(cfg["body"])) & (lum >= body_min) & (lum <= cfg.get("body_max", 255))
     body &= ~region_mask(lum.shape, sc(cfg.get("not_body", [])))
     split = None
     if cfg.get("split_auto"):  # corpo só acima da gaiola: 1ª linha (abaixo de 35%) com maioria escura
@@ -205,6 +205,9 @@ def build(key, cfg, debug=None):
     if metal_max < 255:  # dentro da estrutura, o que é claro demais para ser metal é fundo
         hole |= mreg & ~body & (lum > metal_max) & ~excl
     hole |= region_mask(lum.shape, sc(cfg.get("erase", [])))  # sombra/recorte da foto
+    for r in cfg.get("bg_lum", []):  # fundo não branco (ex.: teto): claro dentro da região = fundo
+        hole |= shape_mask(lum.shape, sc([r[:-1]])[0]) & (lum >= r[-1])
+    body &= ~hole
     force = region_mask(lum.shape, sc(cfg.get("force_metal", [])))  # ex.: reflexo branco na haste
     hole &= ~force
     body &= ~force
@@ -256,7 +259,7 @@ def build(key, cfg, debug=None):
         di.save(os.path.join(debug, f"{key}.png"))
     return {"src": f"assets/img/bases/{key}.png", "map": f"assets/img/bases/{key}-map.png",
             "w": int(out_w), "h": int(out_h), "box": box, "metalRange": mrange, "mean": float(mean), "legs": bool(cfg.get("legs")),
-            "photoFinish": cfg.get("photo_finish"),
+            "photoFinish": cfg.get("photo_finish"), "detail": cfg.get("detail"),
             "sphere": [cfg["sphere"][0] * scale - off[0], cfg["sphere"][1] * scale - off[1], cfg["sphere"][2] * scale] if cfg.get("sphere") else None}
 
 

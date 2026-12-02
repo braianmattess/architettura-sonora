@@ -7,3 +7,11 @@
 FAMILIA: icarus-wall
 FAMILIA: spherina-midair
 FAMILIA: spherina-floor
+
+# Fora de linha (pedido em 02/12/2026)
+FAMILIA: cube-400-2lv
+FAMILIA: cube-2lv
+FAMILIA: table-big-cylinder
+FAMILIA: table-cube-400
+FAMILIA: table-cube-400-2lv
+FAMILIA: table-cube-2lv
