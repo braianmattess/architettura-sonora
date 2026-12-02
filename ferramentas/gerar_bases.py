@@ -132,8 +132,8 @@ def build(key, cfg, debug=None):
         src = os.path.join(PROD, cfg["photo"])
     im = Image.open(src).convert("RGB")
     # amplia fotos pequenas para o palco ficar nítido o bastante
-    if max(im.size) < 700:
-        s = 700 / max(im.size)
+    if max(im.size) < 1400:  # fotos pequenas: amplia com filtro suave (evita pixelar no palco)
+        s = 1400 / max(im.size)
         im = im.resize((round(im.width * s), round(im.height * s)), Image.Resampling.LANCZOS)
         scale = s
     else:

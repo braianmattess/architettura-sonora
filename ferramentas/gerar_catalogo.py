@@ -207,7 +207,15 @@ def scan_photos():
         im = Image.open(os.path.join(src, fn))
         if im.mode in ("RGBA", "LA", "P"):
             im = im.convert("RGBA"); bg = Image.new("RGB", im.size, (255, 255, 255)); bg.paste(im, mask=im.split()[3]); im = bg
-        im = im.convert("RGB"); im.thumbnail((1600, 1600))
+        im = im.convert("RGB")
+        # corta a margem branca em volta da peça (enquadramento igual em todas as fotos)
+        import numpy as _np
+        a = _np.asarray(im).astype(int); fgm = (a.min(axis=2) < 238)
+        ys, xs = _np.where(fgm)
+        if len(xs):
+            pad = int(max(xs.max() - xs.min(), ys.max() - ys.min()) * .04)
+            im = im.crop((max(0, xs.min() - pad), max(0, ys.min() - pad), min(im.width, xs.max() + pad), min(im.height, ys.max() + pad)))
+        im.thumbnail((1600, 1600))
         out = re.sub(r"[^a-z0-9_\-]+", "-", base.lower()) + ".jpg"
         im.save(os.path.join(dst, out), quality=88)
         res.setdefault(key, []).append({"tokens": tokens, "src": f"assets/img/fotos/{out}"})

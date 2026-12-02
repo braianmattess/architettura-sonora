@@ -18,6 +18,7 @@ window.AS_BASES = {
   "mean": 178.65655412616647,
   "legs": false,
   "photoFinish": null,
+  "detail": null,
   "sphere": null
  },
  "tall-cylinder": {
@@ -38,6 +39,7 @@ window.AS_BASES = {
   "mean": 178.535028823066,
   "legs": false,
   "photoFinish": null,
+  "detail": null,
   "sphere": null
  },
  "big-cylinder": {
@@ -58,90 +60,95 @@ window.AS_BASES = {
   "mean": 152.2136349077162,
   "legs": false,
   "photoFinish": null,
+  "detail": null,
   "sphere": null
  },
  "small-cylinder": {
   "src": "assets/img/bases/small-cylinder.png",
   "map": "assets/img/bases/small-cylinder-map.png",
-  "w": 442,
-  "h": 778,
+  "w": 528,
+  "h": 921,
   "box": [
-   30,
-   29,
-   412,
-   471
+   39,
+   35,
+   492,
+   558
   ],
   "metalRange": [
-   14.0,
-   64.94
+   12.999999999999998,
+   64.897
   ],
-  "mean": 133.56991604363725,
+  "mean": 133.55612403948393,
   "legs": false,
   "photoFinish": null,
+  "detail": null,
   "sphere": null
  },
  "sphere-360": {
   "src": "assets/img/bases/sphere-360.png",
   "map": "assets/img/bases/sphere-360-map.png",
-  "w": 833,
-  "h": 1164,
+  "w": 994,
+  "h": 1389,
   "box": [
-   43,
-   45,
-   787,
-   1037
+   52,
+   54,
+   939,
+   898
   ],
   "metalRange": [
-   20.97972,
-   197.98135999999994
+   25.0,
+   200.031
   ],
-  "mean": 158.73811096753943,
+  "mean": 160.3746043331181,
   "legs": false,
   "photoFinish": "brass",
+  "detail": null,
   "sphere": [
-   415,
-   422,
-   380
+   495.3111679454391,
+   503.4075021312873,
+   453.53793691389603
   ]
  },
  "spherina-air": {
   "src": "assets/img/bases/spherina-air.png",
   "map": "assets/img/bases/spherina-air-map.png",
-  "w": 480,
-  "h": 782,
+  "w": 859,
+  "h": 1400,
   "box": [
-   31,
-   353,
-   448,
-   776
+   55,
+   261,
+   803,
+   1391
   ],
   "metalRange": [
    0,
    255
   ],
-  "mean": 172.50867911836153,
+  "mean": 172.50336864828452,
   "legs": false,
   "photoFinish": null,
+  "detail": null,
   "sphere": null
  },
  "spherina-pluma": {
   "src": "assets/img/bases/spherina-pluma.png",
   "map": "assets/img/bases/spherina-pluma-map.png",
-  "w": 410,
-  "h": 722,
+  "w": 775,
+  "h": 1364,
   "box": [
-   27,
-   329,
-   382,
-   694
+   51,
+   622,
+   723,
+   1312
   ],
   "metalRange": [
    0,
    255
   ],
-  "mean": 160.6762980519771,
+  "mean": 160.62319597655124,
   "legs": false,
   "photoFinish": null,
+  "detail": null,
   "sphere": null
  },
  "cubino": {
@@ -162,104 +169,130 @@ window.AS_BASES = {
   "mean": 216.59121113730362,
   "legs": false,
   "photoFinish": null,
+  "detail": null,
   "sphere": null
  },
  "cube-400": {
   "src": "assets/img/bases/cube-400.png",
   "map": "assets/img/bases/cube-400-map.png",
-  "w": 348,
-  "h": 450,
+  "w": 569,
+  "h": 733,
   "box": [
-   17,
-   17,
-   330,
-   311
+   28,
+   28,
+   540,
+   507
   ],
   "metalRange": [
    7.271,
-   112.81899999999999
+   113.819
   ],
-  "mean": 182.35943728538072,
+  "mean": 182.37036284634,
   "legs": false,
   "photoFinish": null,
+  "detail": null,
   "sphere": null
  },
  "cube-400-2lv": {
   "src": "assets/img/bases/cube-400-2lv.png",
   "map": "assets/img/bases/cube-400-2lv-map.png",
-  "w": 536,
-  "h": 700,
+  "w": 1072,
+  "h": 1399,
   "box": [
-   15,
-   27,
-   520,
-   444
+   30,
+   53,
+   1042,
+   888
   ],
   "metalRange": [
    9.228,
    103.0
   ],
-  "mean": 97.88176161104985,
+  "mean": 98.00389953489274,
   "legs": false,
   "photoFinish": null,
+  "detail": null,
+  "sphere": null
+ },
+ "table-cube-400": {
+  "src": "assets/img/bases/table-cube-400.png",
+  "map": "assets/img/bases/table-cube-400-map.png",
+  "w": 1400,
+  "h": 1202,
+  "box": [
+   269,
+   146,
+   1196,
+   845
+  ],
+  "metalRange": [
+   6.0,
+   187.0
+  ],
+  "mean": 80.8391311724204,
+  "legs": false,
+  "photoFinish": null,
+  "detail": null,
   "sphere": null
  },
  "cube-2lv": {
   "src": "assets/img/bases/cube-2lv.png",
   "map": "assets/img/bases/cube-2lv-map.png",
-  "w": 572,
-  "h": 700,
+  "w": 1145,
+  "h": 1400,
   "box": [
-   23,
-   22,
-   561,
-   693
+   47,
+   43,
+   1125,
+   1386
   ],
   "metalRange": [
    79.0,
    160.0
   ],
-  "mean": 102.12541277959048,
+  "mean": 102.21560405365214,
   "legs": true,
   "photoFinish": null,
+  "detail": null,
   "sphere": null
  },
  "icarus": {
   "src": "assets/img/bases/icarus.png",
   "map": "assets/img/bases/icarus-map.png",
-  "w": 192,
-  "h": 711,
+  "w": 298,
+  "h": 1105,
   "box": [
-   27,
-   27,
-   164,
-   683
+   41,
+   41,
+   256,
+   1063
   ],
   "metalRange": [
-   15.45251999999999,
-   94.1462
+   12.956999999999999,
+   96.18393999999999
   ],
-  "mean": 152.66065667316505,
+  "mean": 153.0511517008952,
   "legs": false,
   "photoFinish": null,
+  "detail": null,
   "sphere": null
  },
  "icarus-sub": {
   "src": "assets/img/bases/icarus-sub.png",
   "map": "assets/img/bases/icarus-sub-map.png",
-  "w": 284,
-  "h": 380,
+  "w": 564,
+  "h": 754,
   "box": [
-   15,
-   15,
-   268,
-   364
+   28,
+   28,
+   535,
+   725
   ],
   "metalRange": [
-   20.999999999999996,
-   107.0
+   22.0,
+   103.0
   ],
-  "mean": 68.4523247343699,
+  "mean": 68.29427715948252,
   "legs": true,
   "photoFinish": null,
   "detail": 0,
@@ -268,21 +301,22 @@ window.AS_BASES = {
  "icarus-multiwall": {
   "src": "assets/img/bases/icarus-multiwall.png",
   "map": "assets/img/bases/icarus-multiwall-map.png",
-  "w": 605,
-  "h": 301,
+  "w": 1058,
+  "h": 527,
   "box": [
-   64,
-   68,
-   488,
-   211
+   82,
+   119,
+   869,
+   370
   ],
   "metalRange": [
-   22.0,
+   24.0,
    221.0
   ],
-  "mean": 145.0643129479481,
+  "mean": 145.36591465594685,
   "legs": false,
   "photoFinish": null,
+  "detail": null,
   "sphere": null
  },
  "icarus-multiceiling": {
@@ -303,26 +337,28 @@ window.AS_BASES = {
   "mean": 55.35434896059261,
   "legs": false,
   "photoFinish": null,
+  "detail": null,
   "sphere": null
  },
  "icarus-multistand": {
   "src": "assets/img/bases/icarus-multistand.png",
   "map": "assets/img/bases/icarus-multistand-map.png",
-  "w": 371,
-  "h": 656,
+  "w": 370,
+  "h": 1382,
   "box": [
-   25,
-   26,
-   345,
-   630
+   52,
+   52,
+   317,
+   1329
   ],
   "metalRange": [
-   20.999999999999996,
-   208.99999999999997
+   30.0,
+   151.0
   ],
-  "mean": 128.7464643301358,
+  "mean": 169.654301183076,
   "legs": false,
   "photoFinish": null,
+  "detail": null,
   "sphere": null
  },
  "daedalus": {
@@ -343,146 +379,133 @@ window.AS_BASES = {
   "mean": 113.3497116065644,
   "legs": false,
   "photoFinish": null,
+  "detail": null,
   "sphere": null
  },
  "table-tall-cylinder": {
   "src": "assets/img/bases/table-tall-cylinder.png",
   "map": "assets/img/bases/table-tall-cylinder-map.png",
-  "w": 590,
-  "h": 700,
+  "w": 1180,
+  "h": 1400,
   "box": [
-   196,
-   153,
-   402,
-   551
+   393,
+   305,
+   805,
+   1123
   ],
   "metalRange": [
    14.771999999999998,
    113.871
   ],
-  "mean": 118.35595179596068,
+  "mean": 118.7400565622471,
   "legs": false,
   "photoFinish": null,
+  "detail": null,
   "sphere": null
  },
  "table-big-cylinder": {
   "src": "assets/img/bases/table-big-cylinder.png",
   "map": "assets/img/bases/table-big-cylinder-map.png",
-  "w": 559,
-  "h": 700,
+  "w": 1118,
+  "h": 1400,
   "box": [
-   153,
-   66,
-   404,
-   653
+   305,
+   131,
+   809,
+   1308
   ],
   "metalRange": [
-   15.0,
-   105.25408999999996
+   14.228,
+   104.95299999999999
   ],
-  "mean": 121.03578593678424,
+  "mean": 120.997483092395,
   "legs": false,
   "photoFinish": null,
+  "detail": null,
   "sphere": null
  },
  "table-cubino": {
   "src": "assets/img/bases/table-cubino.png",
   "map": "assets/img/bases/table-cubino-map.png",
-  "w": 700,
-  "h": 425,
+  "w": 1400,
+  "h": 850,
   "box": [
-   189,
-   165,
-   554,
-   414
+   378,
+   329,
+   1114,
+   829
   ],
   "metalRange": [
    0,
    255
   ],
-  "mean": 129.94161658635898,
+  "mean": 129.9200249783415,
   "legs": false,
   "photoFinish": null,
+  "detail": null,
   "sphere": null
  },
  "table-cube-2lv": {
   "src": "assets/img/bases/table-cube-2lv.png",
   "map": "assets/img/bases/table-cube-2lv-map.png",
-  "w": 700,
-  "h": 627,
+  "w": 1400,
+  "h": 1254,
   "box": [
-   112,
-   98,
-   555,
-   603
+   225,
+   195,
+   1112,
+   1209
   ],
   "metalRange": [
-   0.0,
-   194.99999999999997
+   1.9999999999999998,
+   174.0
   ],
-  "mean": 133.3895608028839,
+  "mean": 133.41290942303266,
   "legs": true,
   "photoFinish": null,
+  "detail": null,
   "sphere": null
  },
  "cube-400-ipogeo": {
   "src": "assets/img/bases/cube-400.png",
   "map": "assets/img/bases/cube-400-map.png",
-  "w": 348,
-  "h": 450,
+  "w": 569,
+  "h": 733,
   "box": [
-   17,
-   17,
-   330,
-   311
+   28,
+   28,
+   540,
+   507
   ],
   "metalRange": [
    7.271,
-   112.81899999999999
+   113.819
   ],
-  "mean": 182.35943728538072,
+  "mean": 182.37036284634,
   "legs": false,
   "photoFinish": null,
-  "sphere": null
- },
- "table-cube-400": {
-  "src": "assets/img/bases/table-cube-400.png",
-  "map": "assets/img/bases/table-cube-400-map.png",
-  "w": 700,
-  "h": 601,
-  "box": [
-   135,
-   73,
-   592,
-   422
-  ],
-  "metalRange": [
-   6.0,
-   184.0
-  ],
-  "mean": 80.8951715464866,
-  "legs": false,
-  "photoFinish": null,
+  "detail": null,
   "sphere": null
  },
  "table-cube-400-2lv": {
   "src": "assets/img/bases/table-cube-400.png",
   "map": "assets/img/bases/table-cube-400-map.png",
-  "w": 700,
-  "h": 601,
+  "w": 1400,
+  "h": 1202,
   "box": [
-   135,
-   73,
-   592,
-   422
+   269,
+   146,
+   1196,
+   845
   ],
   "metalRange": [
    6.0,
-   184.0
+   187.0
   ],
-  "mean": 80.8951715464866,
+  "mean": 80.8391311724204,
   "legs": false,
   "photoFinish": null,
+  "detail": null,
   "sphere": null
  }
 };
