@@ -236,6 +236,24 @@ h3 { font-size: 13px; margin: 0 0 .6em; }
 .fam-btn:hover { border-color: var(--ink); }
 .fam-btn.on { background: var(--ink); color: var(--white); border-color: var(--ink); }
 
+/* seletor de peça: famílias → modelos */
+.cat-list { display: flex; flex-wrap: wrap; gap: 0; border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+.cat-btn {
+  flex: 1 1 25%; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  font-family: var(--font-head); font-stretch: 125%; font-variation-settings: "wdth" 125; text-transform: uppercase;
+  letter-spacing: .16em; font-size: 10.5px; padding: 14px 14px; background: var(--white); cursor: pointer;
+  border: 0; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); color: var(--muted); transition: all .2s;
+}
+.cat-btn:hover { color: var(--ink); background: var(--paper); }
+.cat-btn.on { color: var(--ink); }
+.cat-btn.open { background: var(--ink); color: var(--white); }
+.cat-btn .n { font-family: var(--font-body); letter-spacing: 0; font-size: 10px; opacity: .6; }
+.model-list { display: flex; flex-wrap: wrap; gap: 6px; padding: 14px 0 2px; animation: fadein .35s var(--ease); }
+.model-btn { font-size: 12.5px; padding: 8px 14px; border: 1px solid var(--line); background: var(--white); cursor: pointer; transition: all .2s; }
+.model-btn:hover { border-color: var(--ink); }
+.model-btn.on { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+@keyframes fadein { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+
 .opts { display: grid; gap: 6px; }
 .opts.cols-2 { grid-template-columns: 1fr 1fr; }
 .opt {

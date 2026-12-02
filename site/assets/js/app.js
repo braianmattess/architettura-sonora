@@ -82,11 +82,20 @@
   }
 
   // ------------------------------------------------------------ estado
-  const S = { fam: null, version: null, line: null, color: null, sel: {}, checks: new Set(), ral: "#8c7b6b", baseRal: "#6b6f72", qty: 1, night: false };
+  const CAT_TXT = { "3-Point Table Line": "Mesas" };
+  // nome do modelo sem repetir o nome da família (ex.: "Icarus Sub" → "Sub")
+  function shortName(x) {
+    const c = { Icarus: "Icarus", Spherinas: "Spherina" }[x.category];
+    let n = x.name;
+    if (c && n.toLowerCase().startsWith(c.toLowerCase() + " ")) n = n.slice(c.length + 1);
+    if (x.key === "icarus") n = "Stand Alone";
+    return n;
+  }
+  const S = { openCat: null, fam: null, version: null, line: null, color: null, sel: {}, checks: new Set(), ral: "#8c7b6b", baseRal: "#6b6f72", qty: 1, night: false };
 
   function setFamily(key) {
     const f = FAM[key] || C.families[0];
-    S.fam = f.key; S.sel = {}; S.checks = new Set(); S.qty = 1;
+    S.fam = f.key; S.openCat = f.category; S.sel = {}; S.checks = new Set(); S.qty = 1;
     const v = f.variants[0];
     S.version = v.version; S.line = v.line; S.color = v.colors[0].code;
     if (location.hash.slice(1) !== f.key) history.replaceState(null, "", "#" + f.key);
@@ -203,10 +212,16 @@
     // painel
     let h = "";
     // 1. peça
+    // 1. peça: primeiro só as famílias; a família aberta mostra os modelos
     const cats = [...new Set(C.families.map(x => x.category))];
-    h += step("Peça", f.name, `<div class="families">${cats.map(cat => `
-      <div><div class="fam-cat">${esc(cat)}</div><div class="fam-list">${C.families.filter(x => x.category === cat).map(x =>
-        `<button class="fam-btn ${x.key === f.key ? "on" : ""}" data-fam="${x.key}">${esc(x.name)}</button>`).join("")}</div></div>`).join("")}</div>
+    if (!S.openCat) S.openCat = f.category;
+    const models = C.families.filter(x => x.category === S.openCat);
+    h += step("Peça", f.name, `<div class="cat-list">${cats.map(cat => {
+        const n = C.families.filter(x => x.category === cat).length;
+        return `<button class="cat-btn ${cat === S.openCat ? "open" : ""} ${cat === f.category ? "on" : ""}" data-cat="${esc(cat)}">${esc(CAT_TXT[cat] || cat)}${n > 1 ? `<span class="n">${n}</span>` : ""}</button>`;
+      }).join("")}</div>
+      ${models.length > 1 ? `<div class="model-list">${models.map(x =>
+        `<button class="model-btn ${x.key === f.key ? "on" : ""}" data-fam="${x.key}">${esc(shortName(x))}</button>`).join("")}</div>` : ""}
       <p class="note" style="margin:16px 0 0">${esc(f.blurb)}</p>`);
     // 2. versão
     const vs = versions();
@@ -285,6 +300,12 @@
   $("#panel").addEventListener("click", e => {
     const b = e.target.closest("button"); if (!b) return;
     const d = b.dataset;
+    if (d.cat) {
+      const list = C.families.filter(x => x.category === d.cat);
+      S.openCat = d.cat;
+      if (list.length === 1) { setFamily(list[0].key); window.scrollTo({ top: 0, behavior: "smooth" }); return; }
+      draw(); return;
+    }
     if (d.fam) { setFamily(d.fam); window.scrollTo({ top: 0, behavior: "smooth" }); return; }
     if (d.version) {
       S.version = d.version;
