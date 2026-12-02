@@ -123,7 +123,7 @@
     ["Spherinas", "col-spherinas-dourada", "Suspensas por cabo, o som vem do alto."],
     ["Cubes", "col-cubes-lobby", "Volumes puros em concreto, Klondike e pedra."],
     ["Daedalus", "col-daedalus-mar", "Compacto e articulado, para parede."],
-    ["3-Point Table Line", "lago", "O som sob um tampo de vidro fumê."],
+    ["3-Point Table Line", "col-mesas-lago", "O som sob um tampo de vidro fumê."],
   ];
   const fams = C.families;
   document.getElementById("collections").innerHTML = groups.map(([cat, img, txt], i) => {
@@ -131,7 +131,7 @@
     const n = fams.filter(x => x.category === cat).length;
     const wide = i === groups.length - 1 ? ' style="grid-column:1/-1;aspect-ratio:auto;height:480px"' : "";
     return `<a class="coll reveal" href="configurador.html#${first.key}"${wide}>
-      <img src="assets/img/home/${img}.jpg" alt="" loading="lazy"${img === "col-cubes-lobby" ? ' style="object-position:44% 50%"' : img === "col-cylinders-salao" ? ' style="object-position:70% 70%"' : img === "col-spheres-toscana" ? ' style="object-position:30% 75%"' : img === "col-daedalus-mar" ? ' style="object-position:22% 50%"' : ""}>
+      <img src="assets/img/home/${img}.jpg" alt="" loading="lazy"${img === "col-cubes-lobby" ? ' style="object-position:44% 50%"' : img === "col-cylinders-salao" ? ' style="object-position:70% 70%"' : img === "col-spheres-toscana" ? ' style="object-position:30% 75%"' : img === "col-daedalus-mar" ? ' style="object-position:22% 50%"' : img === "col-mesas-lago" ? ' style="object-position:50% 72%"' : ""}>
       <div class="meta"><h3>${cat}</h3><p>${txt} · ${n} ${n > 1 ? "peças" : "peça"}</p></div></a>`;
   }).join("");
   // materiais
