@@ -112,43 +112,43 @@ window.AS_BASES = {
  "spherina-air": {
   "src": "assets/img/bases/spherina-air.png",
   "map": "assets/img/bases/spherina-air-map.png",
-  "w": 859,
-  "h": 1400,
+  "w": 962,
+  "h": 1616,
   "box": [
-   55,
-   261,
-   803,
-   1391
+   63,
+   218,
+   898,
+   1551
   ],
   "metalRange": [
    0,
    255
   ],
-  "mean": 172.50336864828452,
+  "mean": 82.38082108644701,
   "legs": false,
   "photoFinish": null,
-  "detail": null,
+  "detail": 0.15,
   "sphere": null
  },
  "spherina-pluma": {
-  "src": "assets/img/bases/spherina-pluma.png",
-  "map": "assets/img/bases/spherina-pluma-map.png",
-  "w": 775,
-  "h": 1364,
+  "src": "assets/img/bases/spherina-air.png",
+  "map": "assets/img/bases/spherina-air-map.png",
+  "w": 962,
+  "h": 1616,
   "box": [
-   51,
-   622,
-   723,
-   1312
+   63,
+   218,
+   898,
+   1551
   ],
   "metalRange": [
    0,
    255
   ],
-  "mean": 160.62319597655124,
+  "mean": 82.38082108644701,
   "legs": false,
   "photoFinish": null,
-  "detail": null,
+  "detail": 0.15,
   "sphere": null
  },
  "cubino": {
@@ -175,22 +175,22 @@ window.AS_BASES = {
  "cube-400": {
   "src": "assets/img/bases/cube-400.png",
   "map": "assets/img/bases/cube-400-map.png",
-  "w": 569,
-  "h": 733,
+  "w": 1508,
+  "h": 1851,
   "box": [
-   28,
-   28,
-   540,
-   507
+   51,
+   43,
+   1435,
+   1391
   ],
   "metalRange": [
-   7.271,
-   113.819
+   5.0,
+   116.0
   ],
-  "mean": 182.37036284634,
+  "mean": 85.10249377378841,
   "legs": false,
   "photoFinish": null,
-  "detail": null,
+  "detail": 0,
   "sphere": null
  },
  "cube-400-2lv": {
@@ -469,22 +469,22 @@ window.AS_BASES = {
  "cube-400-ipogeo": {
   "src": "assets/img/bases/cube-400.png",
   "map": "assets/img/bases/cube-400-map.png",
-  "w": 569,
-  "h": 733,
+  "w": 1508,
+  "h": 1851,
   "box": [
-   28,
-   28,
-   540,
-   507
+   51,
+   43,
+   1435,
+   1391
   ],
   "metalRange": [
-   7.271,
-   113.819
+   5.0,
+   116.0
   ],
-  "mean": 182.37036284634,
+  "mean": 85.10249377378841,
   "legs": false,
   "photoFinish": null,
-  "detail": null,
+  "detail": 0,
   "sphere": null
  },
  "table-cube-400-2lv": {

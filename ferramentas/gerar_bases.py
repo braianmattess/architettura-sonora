@@ -40,10 +40,9 @@ BASES = {
                           "body": [("e", 415, 431, 380, 380)], "not_body": [("r", 0, 762, W_, W_)],
                           "body_lum": [("p", 415, 826, 452, 895, 525, 970, 625, 1028, 625, 1046, 205, 1046, 205, 1028, 305, 970, 378, 895, 35)], "erase": [("r", 772, 900, W_, W_)],
                           "metal": [("r", 0, 700, 770, W_)], "metal_max": 205},
-    "spherina-air":      {"photo": "(fotos-base/spherina-air.jpg)", "open": 11, "body": [], "body_lum": [("r", 0, 0, W_, W_, 60)], "metal": []},
-    "spherina-pluma":    {"photo": "(fotos-base/spherina-pluma.jpg)", "open": 11, "body": [], "body_lum": [("r", 0, 0, W_, W_, 60)], "metal": []},
+    "spherina-air":      {"photo": "(fotos-base/spherina-air.jpg)", "open": 11, "body": [], "body_lum": [("r", 0, 0, W_, W_, 48)], "metal": [], "detail": 0.15},
     "cubino":            {"photo": "(fotos-base/cubino.jpg — site AS)", "body": [], "body_lum": [("r", 0, 0, W_, W_, 90)], "metal": [("r", 0, 0, W_, W_)], "metal_max": 89},
-    "cube-400":          {"photo": "cube-400-1254.jpg", "body": [("r", 0, 0, W_, 418)], "metal": [("r", 0, 418, W_, W_)]},
+    "cube-400":          {"photo": "(fotos-base/cube-400.jpg — Ipogeo Rosso)", "body": [("p", 0, 0, 1851, 0, 1851, 1108, 1440, 1150, 1035, 1392, 0, 1262)], "metal": [("r", 0, 0, W_, W_)], "bg_lum": [("r", 1380, 900, W_, W_, 175)], "detail": 0},
     "cube-400-2lv":      {"photo": "cube-400-2lv-1324.jpg", "body": [("r", 0, 0, W_, 258)], "metal": [("r", 0, 258, W_, W_)]},
     "table-cube-400":    {"photo": "table-cube-400-1502.jpg", "body": [("r", 0, 44, W_, 256)], "metal": [("r", 0, 256, W_, W_)], "exclude": [("r", 0, 0, W_, 43)]},
     "cube-2lv":          {"photo": "cube-2lv-1348.jpg", "body": [("r", 0, 0, W_, W_)],
@@ -76,7 +75,7 @@ for _k, (_y, _h) in {"cube-400": (418, 26), "table-tall-cylinder": (348, 14)}.it
     BASES[_k].setdefault("body_lum", []).append(("r", 0, _y, W_, _y + _h, 126))
 
 # peças que usam a foto-base de outra
-ALIAS = {"cube-400-ipogeo": "cube-400", "table-cube-400-2lv": "table-cube-400"}
+ALIAS = {"cube-400-ipogeo": "cube-400", "spherina-pluma": "spherina-air", "table-cube-400-2lv": "table-cube-400"}
 
 
 def shape_mask(shape, r):
