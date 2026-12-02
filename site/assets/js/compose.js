@@ -22,8 +22,8 @@
     return x.getImageData(0, 0, w, h).data;
   }
   // textura: repete a amostra em tamanho próximo do real, espelhada (sem emendas e sem borrar)
-  function texPixels(im, w, h) {
-    const s = Math.min(2.2, Math.max(1, (w / 2.6) / im.width));
+  function texPixels(im, w, h, tilePx) {
+    const s = tilePx ? tilePx / im.width : Math.min(2.2, Math.max(1, (w / 2.6) / im.width));
     const tw = Math.max(8, Math.round(im.width * s)), th = Math.max(8, Math.round(im.height * s));
     const tile = document.createElement("canvas"); tile.width = tw * 2; tile.height = th * 2;
     const t = tile.getContext("2d"); t.imageSmoothingQuality = "high";
@@ -35,6 +35,17 @@
     x.fillStyle = x.createPattern(tile, "repeat"); x.fillRect(0, 0, w, h);
     return x.getImageData(0, 0, w, h).data;
   }
+
+  // largura aproximada do corpo (cm) para a textura ficar em escala real
+  const SAMPLE_CM = 13;
+  const WIDTH_CM = {
+    "small-cylinder": 24, "medium-cylinder": 22, "tall-cylinder": 22, "big-cylinder": 27,
+    "sphere-360": 36, "spherina-air": 30, "spherina-pluma": 30, "cubino": 30, "cube-400": 40,
+    "cube-400-ipogeo": 40, "cube-400-2lv": 40, "cube-2lv": 40, "icarus": 27, "icarus-sub": 27,
+    "icarus-multiwall": 27, "icarus-multiceiling": 22, "icarus-multistand": 30, "daedalus": 14,
+    "table-tall-cylinder": 22, "table-big-cylinder": 27, "table-cubino": 30, "table-cube-400": 40,
+    "table-cube-400-2lv": 40, "table-cube-2lv": 40,
+  };
 
   async function basePixels(key) {
     if (pixCache[key]) return pixCache[key];
@@ -52,6 +63,14 @@
       const k = (c, f) => Math.max(0, Math.min(255, Math.round(f < 0 ? c * (1 + f) : c + (255 - c) * f)));
       return [-.55, -.25, 0, .18, .35].map(f => [k(r, f), k(g, f), k(b, f)]);
     }
+    // paletas próprias para fotos (do escuro ao claro), com contraste de metal real
+    const PHOTO = {
+      polished: ["#25292d", "#4d5359", "#858c93", "#c3c8cc", "#eef0f2"],
+      satin: ["#4a4e52", "#6e7378", "#959a9f", "#b5b9bd", "#cfd2d5"],
+      brass: ["#33260f", "#5f4724", "#8f6f3c", "#b8955a", "#d9bd88"],
+      gunmetal: ["#1f2225", "#3a3f43", "#575d62", "#767c81", "#959a9e"],
+    };
+    if (PHOTO[fin]) return PHOTO[fin].map(hex);
     const st = (F[fin] || F.black).slice().map(hex);
     // ordena do mais escuro ao mais claro para usar como mapa de brilho
     return st.sort((a, b) => (a[0] + a[1] + a[2]) - (b[0] + b[1] + b[2]));
@@ -85,8 +104,11 @@
     if (m.paint) flat = hex(m.paint);
     else if (m.img) {
       const ti = await load(m.img);
-      // amostras grandes (≥ 300 px) são repetidas em escala real; as pequenas cobrem o corpo
-      tex = Math.min(ti.width, ti.height) >= 300 ? texPixels(ti, bw, bh) : pixels(ti, bw, bh, true);
+      // textura em escala real: a amostra representa ~SAMPLE_CM; o corpo tem WIDTH_CM de largura
+      const wcm = WIDTH_CM[key] || 30;
+      const tile = Math.max(60, bw * SAMPLE_CM / wcm);
+      // concretos (grão fino) repetem em escala real; pedras e Klondike cobrem o corpo inteiro (veios contínuos)
+      tex = /swatches\/cn[pwr]?\.jpg/.test(m.img) ? texPixels(ti, bw, bh, tile) : pixels(ti, bw, bh, true);
     }
     else flat = hex(m.hex || "#999999");
     const dark = f => f === "black" || f === "alu";
@@ -94,7 +116,7 @@
     const keepMetal = !fin || (dark(fin) && dark(photoFin)) || (fin === photoFin && photoFin !== "polished");
     const stops = keepMetal ? null : finishStops(fin, spec.baseRal || spec.ral);
     const [mr0, mr1] = b.metalRange, mspan = Math.max(8, mr1 - mr0);
-    const mean = b.mean || 128, detailK = m.smooth ? .35 : (m.paint ? .4 : .95);
+    const mean = b.mean || 128, detailK = m.smooth ? .2 : (m.paint ? .4 : .3);
     const out = new Uint8ClampedArray(base.length);
     for (let i = 0, p = 0; i < base.length; i += 4, p++) {
       const r = base[i], g = base[i + 1], bl = base[i + 2], a = base[i + 3];
@@ -120,7 +142,7 @@
       } else if (isMetal && stops) {
         const lum = .299 * r + .587 * g + .114 * bl;
         const t = (lum - mr0) / mspan;
-        const c = gmap(stops, .12 + t * .88);
+        const c = gmap(stops, .05 + Math.pow(Math.max(0, Math.min(1, t)), 1.5) * .95);
         out[i] = c[0]; out[i + 1] = c[1]; out[i + 2] = c[2]; out[i + 3] = a;
       } else {
         out[i] = r; out[i + 1] = g; out[i + 2] = bl; out[i + 3] = a;

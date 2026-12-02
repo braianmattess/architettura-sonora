@@ -44,7 +44,8 @@ BASES = {
     "spherina-pluma":    {"photo": "(fotos-base/spherina-pluma.jpg)", "open": 11, "body": [], "body_lum": [("r", 0, 0, W_, W_, 60)], "metal": []},
     "cubino":            {"photo": "(fotos-base/cubino.jpg — site AS)", "body": [], "body_lum": [("r", 0, 0, W_, W_, 90)], "metal": [("r", 0, 0, W_, W_)], "metal_max": 89},
     "cube-400":          {"photo": "cube-400-1254.jpg", "body": [("r", 0, 0, W_, 418)], "metal": [("r", 0, 418, W_, W_)]},
-    "cube-400-2lv":      {"photo": "cube-400-2lv-1324.jpg", "body": [("r", 0, 0, W_, 248)], "metal": [("r", 0, 248, W_, W_)]},
+    "cube-400-2lv":      {"photo": "cube-400-2lv-1324.jpg", "body": [("r", 0, 0, W_, 258)], "metal": [("r", 0, 258, W_, W_)]},
+    "table-cube-400":    {"photo": "table-cube-400-1502.jpg", "body": [("r", 0, 44, W_, 256)], "metal": [("r", 0, 256, W_, W_)], "exclude": [("r", 0, 0, W_, 43)]},
     "cube-2lv":          {"photo": "cube-2lv-1348.jpg", "body": [("r", 0, 0, W_, W_)],
                           "gap": [("p", 8, 262, 212, 300, 332, 247, 332, 316, 212, 364, 8, 326, 0)],
                           "legs_at": [("r", 49, 262, 64, 332), ("r", 200, 296, 216, 367), ("r", 282, 253, 295, 309)], "metal": [], "legs": True},
@@ -52,9 +53,9 @@ BASES = {
                           "metal": [("r", 0, 0, W_, W_)]},
     "icarus-sub":        {"photo": "icarus-sub-91.jpg", "body": [("r", 0, 0, W_, 236), ("r", 0, 249, W_, W_)], "metal": [("r", 0, 236, W_, 249)], "legs": True},
     "icarus-multiwall":  {"photo": "icarus-multiwall-253.jpg", "body": [], "body_lum": [("r", 0, 0, W_, W_, 110)], "metal": []},
-    "icarus-multiceiling": {"photo": "icarus-multiceiling-331.jpg", "body": [], "body_lum": [("r", 0, 300, W_, W_, 70)], "close": 9, "metal": [("r", 0, 0, W_, W_)]},
+    "icarus-multiceiling": {"photo": "icarus-multiceiling-331.jpg", "body": [], "body_lum": [("r", 0, 300, W_, W_, 70)], "close": 9, "open": 5, "not_body": [("r", 250, 0, 290, 345)], "metal": [("r", 0, 0, W_, W_)]},
     "icarus-multistand": {"photo": "icarus-multistand-403.jpg", "body": [], "body_lum": [("r", 0, 0, W_, W_, 110)],
-                          "not_body": [("r", 208, 0, 226, 72), ("r", 208, 234, 226, 440)], "metal": [("r", 0, 0, W_, W_)]},
+                          "not_body": [("r", 208, 0, 226, 72), ("r", 208, 234, 226, 412)], "metal": [("r", 0, 0, W_, W_)]},
     "daedalus":          {"photo": "(fotos-base/daedalus.jpg — site AS)", "body": [], "body_sat": 28, "open": 7, "close": 15, "metal": [("r", 0, 0, W_, W_)]},
     "table-tall-cylinder": {"photo": "table-tall-cylinder-1412.jpg", "body": [("r", 0, 98, W_, 348)], "metal": [("r", 0, 348, W_, W_)], "exclude": [("r", 0, 0, W_, 96)]},
     "table-big-cylinder":  {"photo": "table-big-cylinder-1441.jpg", "body": [("r", 0, 44, W_, 335)], "body_lum": [("p", 200, 360, 255, 445, 145, 445, 120)],
@@ -71,11 +72,11 @@ for _k in ("medium-cylinder", "tall-cylinder", "small-cylinder", "cube-400", "cu
     BASES[_k].setdefault("metal_max", 125)
 
 # borda inferior do corpo (aresta clara logo acima da base): conta como corpo, não como fundo
-for _k, (_y, _h) in {"cube-400": (418, 26), "cube-400-2lv": (248, 16), "table-tall-cylinder": (348, 14)}.items():
+for _k, (_y, _h) in {"cube-400": (418, 26), "table-tall-cylinder": (348, 14)}.items():
     BASES[_k].setdefault("body_lum", []).append(("r", 0, _y, W_, _y + _h, 126))
 
 # peças que usam a foto-base de outra
-ALIAS = {"cube-400-ipogeo": "cube-400", "table-cube-400": "cube-400", "table-cube-400-2lv": "cube-400-2lv"}
+ALIAS = {"cube-400-ipogeo": "cube-400", "table-cube-400-2lv": "table-cube-400"}
 
 
 def shape_mask(shape, r):
@@ -162,6 +163,8 @@ def build(key, cfg, debug=None):
     if cfg.get("body_lum"):  # regiões onde só a parte clara é corpo: ("r",..., lum_min)
         for r in cfg["body_lum"]:
             body |= fg & ~excl & shape_mask(lum.shape, sc([r[:-1]])[0]) & (lum >= r[-1]) & (bgdist >= 20)
+    if cfg.get("not_body") and cfg.get("body_lum"):
+        body &= ~region_mask(lum.shape, sc(cfg["not_body"]))
     if split is not None:
         yy = np.arange(lum.shape[0])[:, None]
         below = np.broadcast_to(yy >= split, lum.shape)
@@ -202,9 +205,12 @@ def build(key, cfg, debug=None):
     if metal_max < 255:  # dentro da estrutura, o que é claro demais para ser metal é fundo
         hole |= mreg & ~body & (lum > metal_max) & ~excl
     hole |= region_mask(lum.shape, sc(cfg.get("erase", [])))  # sombra/recorte da foto
+    force = region_mask(lum.shape, sc(cfg.get("force_metal", [])))  # ex.: reflexo branco na haste
+    hole &= ~force
+    body &= ~force
     body &= ~hole
-    fg = fg & ~hole
-    metal = fg & ~excl & ~body & mreg & (lum <= metal_max)
+    fg = (fg & ~hole) | force
+    metal = (fg & ~excl & ~body & mreg & (lum <= metal_max)) | force
     metal |= fg & gap_metal
     metal &=~region_mask(lum.shape, sc(cfg.get("not_metal", [])))
     alpha = np.array(Image.fromarray((fg * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(.8)))

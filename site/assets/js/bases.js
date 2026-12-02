@@ -193,13 +193,13 @@ window.AS_BASES = {
    15,
    27,
    520,
-   427
+   444
   ],
   "metalRange": [
    9.228,
    103.0
   ],
-  "mean": 98.0468005481645,
+  "mean": 97.88176161104985,
   "legs": false,
   "photoFinish": null,
   "sphere": null
@@ -290,16 +290,16 @@ window.AS_BASES = {
   "w": 418,
   "h": 693,
   "box": [
-   29,
-   257,
-   389,
+   31,
+   288,
+   379,
    666
   ],
   "metalRange": [
    25.869,
-   244.07099999999997
+   244.099
   ],
-  "mean": 116.83194674707413,
+  "mean": 113.33355468066492,
   "legs": false,
   "photoFinish": null,
   "sphere": null
@@ -317,9 +317,9 @@ window.AS_BASES = {
   ],
   "metalRange": [
    20.999999999999996,
-   200.99999999999997
+   208.99999999999997
   ],
-  "mean": 129.226794433413,
+  "mean": 128.7464643301358,
   "legs": false,
   "photoFinish": null,
   "sphere": null
@@ -445,41 +445,41 @@ window.AS_BASES = {
   "sphere": null
  },
  "table-cube-400": {
-  "src": "assets/img/bases/cube-400.png",
-  "map": "assets/img/bases/cube-400-map.png",
-  "w": 348,
-  "h": 450,
+  "src": "assets/img/bases/table-cube-400.png",
+  "map": "assets/img/bases/table-cube-400-map.png",
+  "w": 700,
+  "h": 601,
   "box": [
-   17,
-   17,
-   330,
-   311
+   135,
+   73,
+   592,
+   422
   ],
   "metalRange": [
-   7.271,
-   112.81899999999999
+   6.0,
+   184.0
   ],
-  "mean": 182.35943728538072,
+  "mean": 80.8951715464866,
   "legs": false,
   "photoFinish": null,
   "sphere": null
  },
  "table-cube-400-2lv": {
-  "src": "assets/img/bases/cube-400-2lv.png",
-  "map": "assets/img/bases/cube-400-2lv-map.png",
-  "w": 536,
-  "h": 700,
+  "src": "assets/img/bases/table-cube-400.png",
+  "map": "assets/img/bases/table-cube-400-map.png",
+  "w": 700,
+  "h": 601,
   "box": [
-   15,
-   27,
-   520,
-   427
+   135,
+   73,
+   592,
+   422
   ],
   "metalRange": [
-   9.228,
-   103.0
+   6.0,
+   184.0
   ],
-  "mean": 98.0468005481645,
+  "mean": 80.8951715464866,
   "legs": false,
   "photoFinish": null,
   "sphere": null
