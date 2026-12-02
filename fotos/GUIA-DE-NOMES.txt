@@ -1,0 +1,127 @@
+GUIA DE NOMES DAS FOTOS — pasta fotos/
+
+Nome do arquivo:  familia__COR.jpg   ou   familia__COR__OPCAO.jpg   (separador = dois sublinhados)
+A foto aparece no configurador quando a combinação escolhida é EXATAMENTE a do nome:
+  medium-cylinder__KLCR.jpg            -> Klondike Corten, todos os acabamentos no padrão
+  medium-cylinder__KLCR__CYBS-BRS.jpg  -> Klondike Corten + base em latão
+Fundo branco ou cinza-claro, peça inteira, vista frontal 3/4. Depois de colocar as fotos, rode:
+  python ferramentas/gerar_catalogo.py dados/pricelist.xlsx
+
+== icarus   (Icarus)
+   cores:  CN (Cinza Concreto)  CNP (Concreto Cinza Escuro)  CNW (Concreto Branco)  CNR (Concreto Vermelho)  KLSY (Amarelo Brilhante)  KLSG (Verde Brilhante)  KLDG (Cinza Escuro Brilhante)  KLCR (Efeito Corten)  KLGL (Ouro)  KLSL (Prata)  KLBR (Bronze)  ST01 (Travertino Clássico)  ST02 (Travertino de Nozes)  ST03 (Flor de Pêssego)  ST04 (Pedra Marquina)  ST05 (Pedra ST05)  PM (Premium Stone (à escolha))
+   corpo:  ICA-BD-BLK  ICA-BD-RAL  ICA-PLAST  ICA-POL
+   metais:  ICA-MTL-BLK  ICA-MTL-SAT  ICA-MTL-BRS
+
+== icarus-sub   (Icarus Sub)
+   cores:  CN (Cinza Concreto)  CNP (Concreto Cinza Escuro)  CNW (Concreto Branco)  CNR (Concreto Vermelho)  KLSY (Amarelo Brilhante)  KLSG (Verde Brilhante)  KLDG (Cinza Escuro Brilhante)  KLCR (Efeito Corten)  KLGL (Ouro)  KLSL (Prata)  KLBR (Bronze)  ST01 (Travertino Clássico)  ST02 (Travertino de Nozes)  ST03 (Flor de Pêssego)  ST04 (Pedra Marquina)  ST05 (Pedra ST05)  PM (Premium Stone (à escolha))
+   corpo:  ICASUB-BD-BLK  ICASUB-BD-RAL  ICASUB-PLAST  ICASUB-POL
+   pés:  ICASUB-LGS-SAT  ICASUB-LGS-POL  ICASUB-LGS-BRS
+
+== icarus-multiwall   (Icarus Multiwall)
+   cores:  CN (Cinza Concreto)  CNP (Concreto Cinza Escuro)  CNW (Concreto Branco)  CNR (Concreto Vermelho)  KLSY (Amarelo Brilhante)  KLSG (Verde Brilhante)  KLDG (Cinza Escuro Brilhante)  KLCR (Efeito Corten)  KLGL (Ouro)  KLSL (Prata)  KLBR (Bronze)  ST01 (Travertino Clássico)  ST02 (Travertino de Nozes)  ST03 (Flor de Pêssego)  ST04 (Pedra Marquina)  ST05 (Pedra ST05)  PM (Premium Stone (à escolha))
+   corpo:  ICAMLWL-BD-BLK  ICAMLWL-BD-RAL  ICAMLWL-PLAST  ICAMLWL-POL
+   metais:  ICAMLWL-MTL-BLK  ICAMLWL-MTL-POL  ICAMLWL-MTL-SAT  ICAMLWL-MTL-BRS
+
+== icarus-multiceiling   (Icarus Multiceiling)
+   cores:  CN (Cinza Concreto)  CNP (Concreto Cinza Escuro)  CNW (Concreto Branco)  CNR (Concreto Vermelho)  KLSY (Amarelo Brilhante)  KLSG (Verde Brilhante)  KLDG (Cinza Escuro Brilhante)  KLCR (Efeito Corten)  KLGL (Ouro)  KLSL (Prata)  KLBR (Bronze)  ST01 (Travertino Clássico)  ST02 (Travertino de Nozes)  ST03 (Flor de Pêssego)  ST04 (Pedra Marquina)  ST05 (Pedra ST05)  PM (Premium Stone (à escolha))
+   corpo:  ICAMLCE-BD-BLK  ICAMLCE-BD-RAL  ICAMLCE-PLAST  ICAMLCE-POL
+   metais:  ICAMLCE-MTL-BLK  ICAMLCE-MTL-SAT  ICAMLCE-MTL-BRS
+
+== icarus-multistand   (Icarus Multistand)
+   cores:  CN (Cinza Concreto)  CNP (Concreto Cinza Escuro)  CNW (Concreto Branco)  CNR (Concreto Vermelho)  KLSY (Amarelo Brilhante)  KLSG (Verde Brilhante)  KLDG (Cinza Escuro Brilhante)  KLCR (Efeito Corten)  KLGL (Ouro)  KLSL (Prata)  KLBR (Bronze)  ST01 (Travertino Clássico)  ST02 (Travertino de Nozes)  ST03 (Flor de Pêssego)  ST04 (Pedra Marquina)  ST05 (Pedra ST05)  PM (Premium Stone (à escolha))
+   corpo:  ICAMLST-BD-BLK  ICAMLST-BD-RAL  ICAMLST-PLAST  ICAMLST-POL
+   metais:  ICAMLST-MTL-BLK  ICAMLST-MTL-SAT  ICAMLST-MTL-BRS
+
+== daedalus   (Daedalus)
+   cores:  ALBLA (Alumínio preto)  CN (Cinza Concreto)  CNP (Concreto Cinza Escuro)  CNW (Concreto Branco)  CNR (Concreto Vermelho)  KLSY (Amarelo Brilhante)  KLSG (Verde Brilhante)  KLDG (Cinza Escuro Brilhante)  KLCR (Efeito Corten)  KLGL (Ouro)  KLSL (Prata)  KLBR (Bronze)  ST01 (Travertino Clássico)  ST02 (Travertino de Nozes)  ST03 (Flor de Pêssego)  ST04 (Pedra Marquina)  ST05 (Pedra ST05)  PM (Premium Stone (à escolha))
+   corpo:  DAE-PPBD-BLK  DAE-PPBD-RAL  DAE-PP-PLAST  DAE-PP-POL
+   tampas:  DAE-COV-PPPOL  DAE-COV-PPSAT  DAE-COV-PPBRS
+
+== small-cylinder   (Small Cylinder 400)
+   cores:  CN (Cinza Concreto)  CNP (Concreto Cinza Escuro)  CNW (Concreto Branco)  CNR (Concreto Vermelho)
+
+== medium-cylinder   (Medium Cylinder 450)
+   cores:  CN (Cinza Concreto)  CNP (Concreto Cinza Escuro)  CNW (Concreto Branco)  CNR (Concreto Vermelho)  KLSY (Amarelo Brilhante)  KLSG (Verde Brilhante)  KLDG (Cinza Escuro Brilhante)  KLCR (Efeito Corten)  KLGL (Ouro)  KLSL (Prata)  KLBR (Bronze)  ST01 (Travertino Clássico)  ST02 (Travertino de Nozes)  ST03 (Flor de Pêssego)  ST04 (Pedra Marquina)  ST05 (Pedra ST05)  PM (Premium Stone (à escolha))
+   corpo:  MDCY-BD-BLK  MDCY-BD-RAL  PLAST450  POL450
+   base:  CYBS-RAL  CYBS-SAT  CYBS-POL  CYBS-BRS
+
+== tall-cylinder   (Tall Cylinder 550)
+   cores:  CN (Cinza Concreto)  CNP (Concreto Cinza Escuro)  CNW (Concreto Branco)  CNR (Concreto Vermelho)  KLSY (Amarelo Brilhante)  KLSG (Verde Brilhante)  KLDG (Cinza Escuro Brilhante)  KLCR (Efeito Corten)  KLGL (Ouro)  KLSL (Prata)  KLBR (Bronze)  ST01 (Travertino Clássico)  ST02 (Travertino de Nozes)  ST03 (Flor de Pêssego)  ST04 (Pedra Marquina)  ST05 (Pedra ST05)  PM (Premium Stone (à escolha))
+   corpo:  TLCY-BD-BLK  TLCY-BD-RAL  PLAST550  POL550
+   base:  CYBS-RAL  CYBS-SAT  CYBS-POL  CYBS-BRS
+
+== big-cylinder   (Big Cylinder 680)
+   cores:  CN (Cinza Concreto)  CNP (Concreto Cinza Escuro)  CNW (Concreto Branco)  CNR (Concreto Vermelho)  KLSY (Amarelo Brilhante)  KLSG (Verde Brilhante)  KLDG (Cinza Escuro Brilhante)  KLCR (Efeito Corten)  KLGL (Ouro)  KLSL (Prata)  KLBR (Bronze)  ST01 (Travertino Clássico)  ST02 (Travertino de Nozes)  ST03 (Flor de Pêssego)  ST04 (Pedra Marquina)  ST05 (Pedra ST05)  PM (Premium Stone (à escolha))
+   corpo:  BGCY-BD-BLK  BGCY-BD-RAL  PLAST680  POL680
+   base:  BGCYBS-RAL  BGCYBS-SAT  BGCYBS-POL  BGCYBS-BRS
+
+== sphere-360   (Sphere 360)
+   cores:  CN (Cinza Concreto)  CNP (Concreto Cinza Escuro)  CNW (Concreto Branco)  CNR (Concreto Vermelho)  KLSY (Amarelo Brilhante)  KLSG (Verde Brilhante)  KLDG (Cinza Escuro Brilhante)  KLCR (Efeito Corten)  KLGL (Ouro)  KLSL (Prata)  KLBR (Bronze)  ST01 (Travertino Clássico)  ST02 (Travertino de Nozes)  ST03 (Flor de Pêssego)  ST04 (Pedra Marquina)  ST05 (Pedra ST05)  PM (Premium Stone (à escolha))
+   corpo:  SF360-BD-BLK  SF360-BD-RAL  PLAST360  POL360
+   base:  SFBS-RAL  SFBS-SAT  SFBS-POL  SFBS-BRS
+
+== spherina-pluma   (Spherina Air Pluma)
+   cores:  CN (Cinza Concreto)  CNP (Concreto Cinza Escuro)  CNW (Concreto Branco)  CNR (Concreto Vermelho)  KLSY (Amarelo Brilhante)  KLSG (Verde Brilhante)  KLDG (Cinza Escuro Brilhante)  KLCR (Efeito Corten)  KLGL (Ouro)  KLSL (Prata)  KLBR (Bronze)  LAC (Laccato (cor à escolha))
+   corpo:  SF300PLU-BD-BLK  SF300PLU-BD-RAL
+
+== spherina-air   (Spherina Air)
+   cores:  CN (Cinza Concreto)  CNP (Concreto Cinza Escuro)  CNW (Concreto Branco)  CNR (Concreto Vermelho)  KLSY (Amarelo Brilhante)  KLSG (Verde Brilhante)  KLDG (Cinza Escuro Brilhante)  KLCR (Efeito Corten)  KLGL (Ouro)  KLSL (Prata)  KLBR (Bronze)  ST01 (Travertino Clássico)  ST02 (Travertino de Nozes)  ST03 (Flor de Pêssego)  ST04 (Pedra Marquina)  ST05 (Pedra ST05)  PM (Premium Stone (à escolha))
+   corpo:  SF300AIR-BD-BLK  SF300AIR-BD-RAL  SF300AIR-PLAST  SF300AIR-POL
+
+== cubino   (Cubino 300)
+   cores:  CN (Cinza Concreto)  CNP (Concreto Cinza Escuro)  CNW (Concreto Branco)  CNR (Concreto Vermelho)  KLSY (Amarelo Brilhante)  KLSG (Verde Brilhante)  KLDG (Cinza Escuro Brilhante)  KLCR (Efeito Corten)  KLGL (Ouro)  KLSL (Prata)  KLBR (Bronze)
+   corpo:  CB300-BD-BLK  CB300-BD-RAL
+
+== cube-400   (Cube 400-TEN)
+   cores:  CN (Cinza Concreto)  CNP (Concreto Cinza Escuro)  CNW (Concreto Branco)  CNR (Concreto Vermelho)  KLSY (Amarelo Brilhante)  KLSG (Verde Brilhante)  KLDG (Cinza Escuro Brilhante)  KLCR (Efeito Corten)  KLGL (Ouro)  KLSL (Prata)  KLBR (Bronze)  ST01 (Travertino Clássico)  ST02 (Travertino de Nozes)  ST03 (Flor de Pêssego)  ST04 (Pedra Marquina)  ST05 (Pedra ST05)  PM (Premium Stone (à escolha))
+   corpo:  CB400T-BD-BLK  CB400T-BD-RAL  PLAST400  POL400
+   base:  CBBS-RAL  CBBS-SAT  CBBS-POL316  CBBS-BRS
+
+== cube-400-ipogeo   (Cube 400-TEN Ipogeo)
+   cores:  IPOGREY (Grigio Carnico)  IPORED (Rosso Cardinale)  IPOGREEN (Breccia Imperiale)
+   corpo:  CB400T-BD-BLK  CB400T-BD-RAL  PLAST400  POL400
+   base:  CBBS-RAL  CBBS-SAT  CBBS-POL316  CBBS-BRS
+
+== cube-400-2lv   (Cube 400-2LV Sub)
+   cores:  CN (Cinza Concreto)  CNP (Concreto Cinza Escuro)  CNW (Concreto Branco)  CNR (Concreto Vermelho)  KLSY (Amarelo Brilhante)  KLSG (Verde Brilhante)  KLDG (Cinza Escuro Brilhante)  KLCR (Efeito Corten)  KLGL (Ouro)  KLSL (Prata)  KLBR (Bronze)  ST01 (Travertino Clássico)  ST02 (Travertino de Nozes)  ST03 (Flor de Pêssego)  ST04 (Pedra Marquina)  ST05 (Pedra ST05)  PM (Premium Stone (à escolha))
+   corpo:  CB400T-BD-BLK  CB400T-BD-RAL  PLAST400  POL400
+   base:  CBBS-RAL  CBBS-SAT  CBBS-POL316  CBBS-BRS
+
+== cube-2lv   (Cube 2LV Sub)
+   cores:  CN (Cinza Concreto)  CNP (Concreto Cinza Escuro)  CNW (Concreto Branco)  CNR (Concreto Vermelho)  KLSY (Amarelo Brilhante)  KLSG (Verde Brilhante)  KLDG (Cinza Escuro Brilhante)  KLCR (Efeito Corten)  KLGL (Ouro)  KLSL (Prata)  KLBR (Bronze)  ST01 (Travertino Clássico)  ST02 (Travertino de Nozes)  ST05 (Pedra ST05)  ST04 (Pedra Marquina)  PM (Premium Stone (à escolha))
+   corpo:  CB2LV-BD-BLK  CB2LV-BD-RAL  PLAST400-2LV  POL400-2LV
+   pés:  2LV-LGS-INX  2LV-LGS-BRS
+
+== table-tall-cylinder   (Tall Cylinder Table)
+   cores:  CN (Cinza Concreto)  CNP (Concreto Cinza Escuro)  CNW (Concreto Branco)  CNR (Concreto Vermelho)  KLSY (Amarelo Brilhante)  KLSG (Verde Brilhante)  KLDG (Cinza Escuro Brilhante)  KLCR (Efeito Corten)  KLGL (Ouro)  KLSL (Prata)  KLBR (Bronze)  ST01 (Travertino Clássico)  ST02 (Travertino de Nozes)  ST05 (Pedra ST05)  ST04 (Pedra Marquina)  PM (Premium Stone (à escolha))
+   corpo:  TLCY-BD-BLK  TLCY-BD-RAL  PLAST550  POL550
+   base:  CYBS-RAL  CYBS-SAT  CYBS-POL  CYBS-BRS
+
+== table-big-cylinder   (Big Cylinder Table)
+   cores:  CN (Cinza Concreto)  CNP (Concreto Cinza Escuro)  CNW (Concreto Branco)  CNR (Concreto Vermelho)  KLSY (Amarelo Brilhante)  KLSG (Verde Brilhante)  KLDG (Cinza Escuro Brilhante)  KLCR (Efeito Corten)  KLGL (Ouro)  KLSL (Prata)  KLBR (Bronze)  ST01 (Travertino Clássico)  ST02 (Travertino de Nozes)  ST03 (Flor de Pêssego)  ST04 (Pedra Marquina)  ST05 (Pedra ST05)  PM (Premium Stone (à escolha))
+   corpo:  BGCY-BD-BLK  BGCY-BD-RAL  PLAST680  POL680
+   base:  BGCYBS-RAL  BGCYBS-SAT  BGCYBS-POL  BGCYBS-BRS
+   tampo:  SMO-TAB
+
+== table-cubino   (Cubino Table)
+   cores:  CN (Cinza Concreto)  CNP (Concreto Cinza Escuro)  CNW (Concreto Branco)  CNR (Concreto Vermelho)  KLSY (Amarelo Brilhante)  KLSG (Verde Brilhante)  KLDG (Cinza Escuro Brilhante)  KLCR (Efeito Corten)  KLGL (Ouro)  KLSL (Prata)  KLBR (Bronze)
+   corpo:  CB300-BD-BLK  CB300-BD-RAL
+   tampo:  SMO-TAB
+
+== table-cube-400   (Cube 400-TEN Table)
+   cores:  CN (Cinza Concreto)  CNP (Concreto Cinza Escuro)  CNW (Concreto Branco)  CNR (Concreto Vermelho)  KLSY (Amarelo Brilhante)  KLSG (Verde Brilhante)  KLDG (Cinza Escuro Brilhante)  KLCR (Efeito Corten)  KLGL (Ouro)  KLSL (Prata)  KLBR (Bronze)  ST01 (Travertino Clássico)  ST02 (Travertino de Nozes)  ST03 (Flor de Pêssego)  ST04 (Pedra Marquina)  ST05 (Pedra ST05)  PM (Premium Stone (à escolha))
+   corpo:  CB400T-BD-BLK  CB400T-BD-RAL  PLAST400  POL400
+   base:  CBBS-RAL  CBBS-SAT  CBBS-POL316  CBBS-BRS
+   tampo:  SMO-TAB
+
+== table-cube-400-2lv   (Cube 400-2LV Sub Table)
+   cores:  CN (Cinza Concreto)  CNP (Concreto Cinza Escuro)  CNW (Concreto Branco)  CNR (Concreto Vermelho)  KLSY (Amarelo Brilhante)  KLSG (Verde Brilhante)  KLDG (Cinza Escuro Brilhante)  KLCR (Efeito Corten)  KLGL (Ouro)  KLSL (Prata)  KLBR (Bronze)  ST01 (Travertino Clássico)  ST02 (Travertino de Nozes)  ST03 (Flor de Pêssego)  ST04 (Pedra Marquina)  ST05 (Pedra ST05)  PM (Premium Stone (à escolha))
+   corpo:  CB400T-BD-BLK  CB400T-BD-RAL  PLAST400  POL400
+   base:  CBBS-RAL  CBBS-SAT  CBBS-POL316  CBBS-BRS
+   tampo:  SMO-TAB
+
+== table-cube-2lv   (Cube 2LV Table)
+   cores:  CN (Cinza Concreto)  CNP (Concreto Cinza Escuro)  CNW (Concreto Branco)  CNR (Concreto Vermelho)  KLSY (Amarelo Brilhante)  KLSG (Verde Brilhante)  KLDG (Cinza Escuro Brilhante)  KLCR (Efeito Corten)  KLGL (Ouro)  KLSL (Prata)  KLBR (Bronze)  ST01 (Travertino Clássico)  ST02 (Travertino de Nozes)  ST03 (Flor de Pêssego)  ST04 (Pedra Marquina)  ST05 (Pedra ST05)  PM (Premium Stone (à escolha))
+   corpo:  CB2LV-BD-BLK  CB2LV-BD-RAL  PLAST400-2LV  POL400-2LV
+   pés:  2LV-LGS-INX  2LV-LGS-BRS
+   tampo:  SMO-TAB

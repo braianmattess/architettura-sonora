@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pré-visualização — Architettura Sonora</title>
+<link rel="icon" href="assets/img/logo/logo-preto.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css?v=202612021143">
+</head>
+<body>
+
+<header class="topbar solid">
+  <a class="logo" href="index.html" aria-label="Architettura Sonora">
+    <img class="on-dark" src="assets/img/logo/logo-branco.png" alt="">
+    <img class="on-light" src="assets/img/logo/logo-preto.png" alt="Architettura Sonora">
+  </a>
+  <nav class="nav">
+    <a class="hide-m" href="index.html#colecoes">Coleções</a>
+    <a class="hide-m" href="index.html#materiais">Materiais</a>
+    <a href="#" class="cart-btn" id="open-cart">Orçamento <span class="n" id="cart-n">0</span></a>
+  </nav>
+</header>
+
+<main class="cfg">
+  <section class="stage" id="stage">
+    <div class="stage-top">
+      <div class="stage-title">
+        <p class="eyebrow" id="st-cat" style="margin-bottom:.6em"></p>
+        <h1 id="st-name"></h1>
+        <div class="code" id="st-code"></div>
+      </div>
+      <div class="toggle-light" id="daynight" hidden>
+        <button class="chip on" data-mode="day">Dia</button>
+        <button class="chip" data-mode="night">Noite</button>
+      </div>
+    </div>
+    <div class="stage-svg" id="st-svg"></div>
+    <div class="stage-bottom">
+      <div class="ref-photo" id="st-ref"></div>
+      <div class="small" id="st-note" style="max-width:260px;text-align:right"></div>
+    </div>
+  </section>
+
+  <section class="panel" id="panel"></section>
+</main>
+
+<div class="summary-bar" id="summary">
+  <div class="total" id="sum-total"></div>
+  <button class="btn fill" id="add">Adicionar ao orçamento</button>
+</div>
+
+<aside class="drawer" id="drawer" aria-label="Orçamento">
+  <div class="drawer-h"><h2>Orçamento</h2><button class="x" id="close-cart" aria-label="Fechar">×</button></div>
+  <div class="drawer-body" id="cart-body"></div>
+  <div class="drawer-f" id="cart-foot"></div>
+</aside>
+<div class="drawer-bg" id="drawer-bg"></div>
+<div class="toast" id="toast"></div>
+
+<div id="print-area"></div>
+
+<script src="assets/js/catalogo.js?v=202612021143"></script>
+<script src="assets/js/render.js?v=202612021143"></script>
+<script src="assets/js/bases.js?v=202612021143"></script>
+<script src="assets/js/compose.js?v=202612021143"></script>
+<script src="assets/js/app.js?v=202612021143"></script>
+</body>
+</html>

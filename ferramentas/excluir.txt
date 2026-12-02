@@ -1,0 +1,9 @@
+# Códigos que NÃO devem aparecer no site (produtos "riscados").
+# Um código por linha, exatamente como na planilha. Ex.:
+# MDCY-CNR
+# Depois de editar, rode de novo:  python ferramentas/gerar_catalogo.py dados/pricelist.xlsx
+
+# Famílias inteiras (pedido em 02/12/2026)
+FAMILIA: icarus-wall
+FAMILIA: spherina-midair
+FAMILIA: spherina-floor

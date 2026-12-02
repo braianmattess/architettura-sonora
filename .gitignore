@@ -1,0 +1,7 @@
+# Fica só no computador (planilha com custos/margens, PDFs originais, extrações)
+dados/
+identidade-visual/*.pdf
+__pycache__/
+*.pyc
+Thumbs.db
+desktop.ini
