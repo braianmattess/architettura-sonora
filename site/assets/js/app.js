@@ -308,9 +308,11 @@
     const d = b.dataset;
     if (d.cat) {
       const list = C.families.filter(x => x.category === d.cat);
+      // abre a coleção já mostrando o primeiro modelo dela (se já estiver nela, mantém o modelo atual)
+      if (fam().category !== d.cat) setFamily(list[0].key);
       S.openCat = d.cat;
-      if (list.length === 1) { setFamily(list[0].key); window.scrollTo({ top: 0, behavior: "smooth" }); return; }
-      draw(); return;
+      if (list.length === 1) window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
     }
     if (d.fam) { setFamily(d.fam); window.scrollTo({ top: 0, behavior: "smooth" }); return; }
     if (d.version) {
