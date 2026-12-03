@@ -535,6 +535,42 @@ const AS3D = {
     el = container;
     setModel(spec); resize();
   },
+  // Realidade aumentada: a peça configurada vira um arquivo GLB em tamanho real (metros).
+  // A textura triplanar do palco é um shader próprio; no arquivo ela vira UV comum com repetição na escala certa.
+  async exportGLB(spec) {
+    if (!renderer) init();
+    const prevPiece = pieceCm; pieceCm = PIECE_CM[spec.fam] || 50;
+    const g = build(spec); pieceCm = prevPiece;
+    g.updateMatrixWorld(true);
+    const maps = [];
+    g.traverse(o => {
+      if (!o.isMesh) return;
+      const arr = [].concat(o.material), gt = o.geometry.type;
+      o.geometry.computeBoundingBox();
+      const s = o.geometry.boundingBox.getSize(new THREE.Vector3()).multiplyScalar(100);   // cm
+      const mats = arr.map((m, idx) => {
+        if (m.map) maps.push(m.map);
+        if (!m.userData.tp || !m.map) return m;
+        const tile = m.userData.tp.tpTile.value, single = m.userData.tp.tpSingle.value > .5, L = single ? pieceCm : tile;
+        let u, v;
+        if (gt === "ExtrudeGeometry") { u = 1 / L; v = 1 / L; }                                   // bevelBox: UV já em cm
+        else if (gt === "CylinderGeometry") { if (idx === 0) { u = Math.PI * s.x / L; v = s.y / L; } else { u = s.x / L; v = s.z / L; } }
+        else if (gt === "SphereGeometry") { u = Math.PI * s.x / L; v = Math.PI * s.x / 2 / L; }
+        else if (gt === "LatheGeometry") { u = Math.PI * s.x / L; v = Math.max(s.y, 1) / L; }
+        else { u = Math.max(s.x, s.z) / L; v = Math.max(s.y, s.z) / L; }
+        const e = m.clone(); e.onBeforeCompile = () => {};
+        e.map = m.map.clone(); e.map.repeat.set(single && gt !== "ExtrudeGeometry" ? 1 : u, single && gt !== "ExtrudeGeometry" ? 1 : v); e.map.needsUpdate = true;
+        return e;
+      });
+      o.material = Array.isArray(o.material) ? mats : mats[0];
+    });
+    // espera as amostras de material carregarem (o arquivo precisa das imagens)
+    for (let t = 0; t < 50 && maps.some(m => !m.image || (m.image.complete === false)); t++) await new Promise(r => setTimeout(r, 100));
+    const { GLTFExporter } = await import("three/addons/exporters/GLTFExporter.js");
+    const buf = await new GLTFExporter().parseAsync(g, { binary: true, maxTextureSize: 1024 });
+    const wall = ["icarus-multiwall", "daedalus"].includes(spec.fam);
+    return { blob: new Blob([buf], { type: "model/gltf-binary" }), placement: wall ? "wall" : "floor" };
+  },
   async snapshot(spec, w = 420, h = 520) {
     if (!renderer) init();
     const prev = { model, curId, curKey, size: renderer.getSize(new THREE.Vector2()), aspect: camera.aspect, pos: camera.position.clone(), tgt: controls.target.clone() };

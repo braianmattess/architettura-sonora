@@ -91,6 +91,8 @@
     if (x.key === "icarus") n = "Stand Alone";
     return n;
   }
+  // celular/tablet (tela de toque): mostra o botão de realidade aumentada. ?ar=1 força para testes.
+  const TOUCH = matchMedia("(pointer: coarse)").matches || /[?&]ar=1/.test(location.search);
   const S = { openCat: null, fam: null, version: null, line: null, color: null, sel: {}, checks: new Set(), ral: "#8c7b6b", baseRal: "#6b6f72", qty: 1, night: false };
 
   function setFamily(key) {
@@ -204,6 +206,8 @@
       $("#st-svg").innerHTML = AS.render(sp) + `<span class="badge">Ilustração</span>`;
     }
     draw.lastFam = f.key;
+    const ar = TOUCH && !!window.AS3D && AS3D.has(f.key);
+    $("#ar-btn").hidden = !ar; $("#stage").classList.toggle("has-ar", ar);
     const lightOpt = opts.find(isLight);
     $("#daynight").hidden = !lightOpt;
     $("#stage").classList.toggle("night", !!lightOpt && S.night);
@@ -556,6 +560,42 @@
       window.print(); document.title = old;
     });
   }
+
+  // ------------------------------------------------------------ realidade aumentada (celular)
+  // Android: WebXR no Chrome · iPhone: AR Quick Look (o model-viewer gera o USDZ a partir do GLB)
+  const MV_SRC = "https://cdn.jsdelivr.net/npm/@google/model-viewer@4.0.0/dist/model-viewer.min.js";
+  let mv = null;
+  const arMsg = t => { $("#ar-msg").textContent = t; };
+  async function prepareAR() {
+    const sheet = $("#ar-sheet"), go = $("#ar-go");
+    sheet.hidden = false; go.disabled = true;
+    arMsg("Preparando a peça com os opcionais escolhidos…");
+    try {
+      await import(MV_SRC);
+      await customElements.whenDefined("model-viewer");
+      const { blob, placement } = await AS3D.exportGLB(spec("ar"));
+      if (mv) { URL.revokeObjectURL(mv.src); mv.remove(); }
+      mv = document.createElement("model-viewer");
+      mv.className = "ar-mv";
+      mv.setAttribute("ar", ""); mv.setAttribute("ar-modes", "webxr quick-look scene-viewer");
+      mv.setAttribute("ar-scale", "fixed"); mv.setAttribute("ar-placement", placement);
+      mv.setAttribute("alt", fam().name);
+      const loaded = new Promise((ok, bad) => { mv.addEventListener("load", ok, { once: true }); mv.addEventListener("error", bad, { once: true }); });
+      mv.src = URL.createObjectURL(blob);
+      document.body.appendChild(mv);
+      await loaded;
+      if (!mv.canActivateAR) { arMsg("Este aparelho ou navegador não abre a realidade aumentada. No iPhone, use o Safari; no Android, o Chrome."); return; }
+      arMsg(placement === "wall"
+        ? "Pronto. Aponte a câmera para a parede e toque para posicionar a peça em tamanho real."
+        : "Pronto. Aponte a câmera para o chão, mova o celular devagar e toque para posicionar a peça em tamanho real. Arraste para mover e gire com dois dedos.");
+      go.disabled = false;
+    } catch (e) {
+      console.warn(e); arMsg("Não foi possível preparar a realidade aumentada agora. Verifique a conexão e tente de novo.");
+    }
+  }
+  $("#ar-btn").addEventListener("click", prepareAR);
+  $("#ar-go").addEventListener("click", () => { if (mv) { mv.activateAR(); $("#ar-sheet").hidden = true; } });
+  $("#ar-close").addEventListener("click", () => { $("#ar-sheet").hidden = true; });
 
   // ------------------------------------------------------------ início
   setFamily(location.hash.slice(1));

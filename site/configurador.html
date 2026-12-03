@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=202612031431">
+<link rel="stylesheet" href="assets/css/style.css?v=202612031438">
 </head>
 <body>
 
@@ -44,6 +44,12 @@
       <div class="ref-photo" id="st-ref"></div>
       <div class="small" id="st-note" style="max-width:260px;text-align:right"></div>
     </div>
+    <button class="ar-btn" id="ar-btn" hidden aria-label="Ver a peça no seu espaço (realidade aumentada)">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 3 20 7.5v9L12 21l-8-4.5v-9L12 3Z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/>
+      </svg>
+      <span>AR</span>
+    </button>
   </section>
 
   <section class="panel" id="panel"></section>
@@ -62,15 +68,22 @@
 <div class="drawer-bg" id="drawer-bg"></div>
 <div class="toast" id="toast"></div>
 
+<div class="ar-sheet" id="ar-sheet" hidden role="dialog" aria-label="Ver no seu espaço">
+  <button class="x" id="ar-close" aria-label="Fechar">×</button>
+  <p class="eyebrow">Ver no seu espaço</p>
+  <p class="ar-msg" id="ar-msg"></p>
+  <button class="btn fill" id="ar-go" disabled>Abrir câmera</button>
+</div>
+
 <div id="print-area"></div>
 
-<script src="assets/js/config.js?v=202612031431"></script>
-<script src="assets/js/catalogo.js?v=202612031431"></script>
-<script src="assets/js/render.js?v=202612031431"></script>
-<script src="assets/js/bases.js?v=202612031431"></script>
-<script src="assets/js/compose.js?v=202612031431"></script>
+<script src="assets/js/config.js?v=202612031438"></script>
+<script src="assets/js/catalogo.js?v=202612031438"></script>
+<script src="assets/js/render.js?v=202612031438"></script>
+<script src="assets/js/bases.js?v=202612031438"></script>
+<script src="assets/js/compose.js?v=202612031438"></script>
 <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }</script>
-<script type="module" src="assets/js/viewer3d.js?v=202612031431"></script>
-<script src="assets/js/app.js?v=202612031431"></script>
+<script type="module" src="assets/js/viewer3d.js?v=202612031438"></script>
+<script src="assets/js/app.js?v=202612031438"></script>
 </body>
 </html>
