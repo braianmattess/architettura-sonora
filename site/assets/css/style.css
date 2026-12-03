@@ -373,9 +373,10 @@ details.tech[open] summary .plus { transform: rotate(45deg); }
   .p-pg { position: absolute; right: 16mm; bottom: 10mm; margin: 0; font-size: 7pt; letter-spacing: .2em; color: #999; }
 
   .p-cover { background: #000; color: #fff; }
-  .p-frame { position: absolute; inset: 9mm; border: .8pt solid #fff; }
-  .p-cover .p-cover-logo { position: absolute; z-index: 2; left: 50%; top: 96mm; transform: translateX(-50%); width: auto; height: 30mm; object-fit: contain; }
-  .p-cover-txt { z-index: 2; position: absolute; left: 22mm; right: 22mm; bottom: 28mm; }
+  .p-cover .p-bg { position: absolute; inset: 0; object-position: 30% 70%; }
+  .p-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.55) 0%, rgba(0,0,0,0) 26%, rgba(0,0,0,0) 48%, rgba(0,0,0,.78) 100%); }
+  .p-cover .p-cover-logo { position: absolute; z-index: 2; left: 18mm; top: 16mm; width: auto; height: 20mm; object-fit: contain; }
+  .p-cover-txt { z-index: 2; position: absolute; left: 18mm; right: 18mm; bottom: 26mm; }
   .p-cover .p-eyebrow { color: #D5BEA8; }
   .p-cover h1 { font-size: 22pt; line-height: 1.12; letter-spacing: .06em; }
   .p-rule { display: block; width: 18mm; height: .6pt; background: #D5BEA8; margin: 9mm 0 7mm; }

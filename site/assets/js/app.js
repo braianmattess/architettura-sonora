@@ -447,7 +447,8 @@
     const place = (n, w) => `<li><b>${n}</b><span>${w}</span></li>`;
     const intro = `
       <section class="p-page p-cover">
-        <div class="p-frame"></div>
+        <img class="p-bg" src="assets/img/home/col-spheres-toscana.jpg" alt="">
+        <div class="p-shade"></div>
         <img class="p-cover-logo" src="assets/img/logo/logo-branco.png" alt="Architettura Sonora">
         <div class="p-cover-txt">
           <p class="p-eyebrow">Proposta comercial</p>
