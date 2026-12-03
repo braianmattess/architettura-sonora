@@ -544,7 +544,8 @@ const AS3D = {
     const S = 1000, hidden = [];
     model.traverse(o => { if (o.userData.cable && o.visible) { o.visible = false; hidden.push(o); } });
     renderer.setSize(S, S, false); camera.aspect = 1; frame(false);
-    camera.position.sub(controls.target).multiplyScalar(1.35).add(controls.target); camera.updateProjectionMatrix();
+    camera.position.sub(controls.target).multiplyScalar(1.35).add(controls.target);
+    camera.lookAt(controls.target); camera.updateProjectionMatrix();   // depois de o cliente girar, a câmera precisa voltar a mirar a peça
     renderer.render(scene, camera);
     hidden.forEach(o => o.visible = true);
     // recorta pelo conteúdo (peça + sombra) e centraliza na miniatura com margem igual para todas as peças
@@ -558,7 +559,7 @@ const AS3D = {
       const bw = x1 - x0 + 2, bh = y1 - y0 + 2, pad = .1, k = Math.min(w * (1 - 2 * pad) / bw, h * (1 - 2 * pad) / bh);
       out.getContext("2d").drawImage(src, x0, y0, bw, bh, (w - bw * k) / 2, (h - bh * k) / 2, bw * k, bh * k);
     }
-    const url = out.toDataURL("image/webp", .9);
+    const url = x1 > x0 ? out.toDataURL("image/webp", .9) : null;   // nada na imagem: o orçamento usa a foto
     renderer.setSize(prev.size.x, prev.size.y, false); camera.aspect = prev.aspect; camera.updateProjectionMatrix();
     camera.position.copy(prev.pos); controls.target.copy(prev.tgt); requestRender();
     return url;
