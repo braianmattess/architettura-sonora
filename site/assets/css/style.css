@@ -200,6 +200,10 @@ h3 { font-size: 13px; margin: 0 0 .6em; }
 .stage-title h1 { font-size: clamp(18px, 2vw, 26px); }
 .stage-title .code { font-size: 11px; color: var(--muted); letter-spacing: .08em; margin-top: 6px; }
 .stage.night .stage-title .code { color: rgba(255,255,255,.55); }
+.stage-title .dims { font-size: 11px; letter-spacing: .08em; margin-top: 10px; display: flex; align-items: center; gap: 8px; color: var(--ink); }
+.stage-title .dims::before { content: ""; width: 18px; height: 1px; background: currentColor; opacity: .5; }
+.stage-title .dims[hidden] { display: none; }
+.stage.night .stage-title .dims { color: rgba(255,255,255,.8); }
 .stage-svg { display: grid; place-items: center; min-height: 0; padding: 8px 24px; }
 .stage-svg { position: relative; }
 .stage-svg canvas.as3d { position: absolute; inset: 0; display: block; cursor: grab; touch-action: pan-y; }

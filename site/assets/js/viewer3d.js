@@ -193,11 +193,12 @@ function flatBar(r1, y1, r2, y2, a, w, t, mat) {   // perna chata no plano radia
 function sphere({ D }) {
   return (sp) => {
     const g = new THREE.Group(), met = metalMat(sp.base, sp.baseRal), R = D / 2, body = bodyMat(sp.material);
-    const outD = D * 1.1, topD = D * .7, topY = 20.4, bh = 1.4;
+    // medidas da ficha técnica: 49 cm de altura total, esfera ⌀36
+    const outD = D * .96, topD = D * .56, topY = 14.5, bh = 1.4;
     g.add(band(outD, bh, .7, 0, met));                                          // aro inferior
     g.add(disc(outD - 1.6, .7, body, .1));                                      // piso no material do corpo
     const pts = [];                                                             // deflector côncavo (ponta fina)
-    for (let i = 0; i <= 40; i++) { const t = i / 40; pts.push(new THREE.Vector2(((outD / 2 - 1.2) * Math.pow(1 - t, 1.75) + .05) * CM, (.8 + t * 14.5) * CM)); }
+    for (let i = 0; i <= 40; i++) { const t = i / 40; pts.push(new THREE.Vector2(((outD / 2 - 1.2) * Math.pow(1 - t, 1.75) + .05) * CM, (.8 + t * 10.4) * CM)); }
     g.add(mesh(new THREE.LatheGeometry(pts, 128), body));
     g.add(band(topD, bh, .8, topY, met));                                       // aro superior
     g.add(band(topD * .9, 1.1, .5, topY - 1.3, met));                           // copo sob a esfera
@@ -215,7 +216,7 @@ function sphere({ D }) {
 // Spherina: cúpula suspensa por cabo, prato com deflector preso por 3 hastes
 function spherina({ D }) {
   return (sp) => {
-    const g = new THREE.Group(), R = D / 2, cut = .42 * R;        // cúpula cortada abaixo do centro
+    const g = new THREE.Group(), R = D / 2, cut = .27 * R;        // cúpula cortada abaixo do centro (ficha: ~28 cm de altura)
     const met = metalMat("polished"), mat = bodyMat(sp.material, Math.PI * D, Math.PI * D / 2);
     const dome = mesh(new THREE.SphereGeometry(R * CM, 160, 96, 0, Math.PI * 2, 0, Math.PI - Math.acos(cut / R)), mat);
     g.add(dome);
@@ -223,7 +224,7 @@ function spherina({ D }) {
     const under = mesh(new THREE.CircleGeometry(rimR * CM, 96), new THREE.MeshStandardMaterial({ color: "#1a1a1a", roughness: .9 }));
     under.rotation.x = Math.PI / 2; under.position.y = -cut * CM; g.add(under);
     // prato inferior (calota) + deflector
-    const bowlY = -cut - 7.5, bw = D * .62, pts = [];
+    const bowlY = -cut - 5, bw = D * .7, pts = [];
     for (let i = 0; i <= 30; i++) { const t = i / 30; pts.push(new THREE.Vector2(bw / 2 * Math.sin(t * Math.PI / 2) * CM, (bowlY - 4.2 * Math.cos(t * Math.PI / 2)) * CM)); }
     pts.push(new THREE.Vector2(bw / 2 * CM, (bowlY + .6) * CM)); pts.push(new THREE.Vector2(0, (bowlY + .6) * CM));
     g.add(mesh(new THREE.LatheGeometry(pts, 128), mat));
@@ -311,8 +312,9 @@ function icarus({ D = 28, Hb = 34, H = 165, eD = 13, eL = 22 } = {}) {
     const g = new THREE.Group(), met = metalMat(sp.metal, sp.ral);
     g.add(disc(D * .98, 2.5, bodyMat(sp.material), 0));                                     // pé no material do corpo
     g.add(disc(D * .86, 1.6, metalMat("black"), 2.5));                                      // sombra/recuo
-    const b = cylBody(D, Hb, sp.material); b.position.y = (4.1 + Hb / 2) * CM; g.add(b);
-    const bx = D / 2 + 1.3, bw = 2.2, bd = 1.3;                                             // barras chatas
+    // ficha técnica: o quadro tem a mesma largura do pé (27 cm); o corpo fica entre as barras
+    const bw = 2, bx = D / 2 - bw / 2, bd = 1.3;                                            // barras chatas
+    const b = cylBody(D - 2 * bw + .4, Hb - 4.1, sp.material); b.position.y = (4.1 + (Hb - 4.1) / 2) * CM; g.add(b);
     [-bx, bx].forEach(x => g.add(at(mesh(new THREE.BoxGeometry(bw * CM, H * CM, bd * CM), met), x, H / 2, 0)));
     const cross = y => g.add(at(mesh(new THREE.BoxGeometry((2 * bx + bw) * CM, 1.6 * CM, bd * CM), met), 0, y, 0));
     const top = H - .8, mid = H - eD - 4.6;
@@ -325,12 +327,13 @@ function icarus({ D = 28, Hb = 34, H = 165, eD = 13, eL = 22 } = {}) {
   };
 }
 // Icarus Sub: cilindro largo sobre pés curtos e disco no mesmo material
-function icarusSub({ D = 42, Hb = 40 } = {}) {
+// ficha técnica: 34,6 cm de altura × ⌀27
+function icarusSub({ D = 27, Hb = 30.1 } = {}) {
   return (sp) => {
     const g = new THREE.Group(), legs = metalMat(sp.legs, sp.ral);
-    g.add(disc(D * 1.04, 4.5, bodyMat(sp.material), 0));
-    for (let i = 0; i < 6; i++) { const a = i * Math.PI / 3 + Math.PI / 6, r = D * .4; g.add(rod(Math.cos(a) * r, 4.5, Math.sin(a) * r, Math.cos(a) * r, 9, Math.sin(a) * r, .9, legs)); }
-    const b = cylBody(D, Hb, sp.material); b.position.y = (9 + Hb / 2) * CM; g.add(b);
+    g.add(disc(D, 1.5, bodyMat(sp.material), 0));
+    for (let i = 0; i < 6; i++) { const a = i * Math.PI / 3 + Math.PI / 6, r = D * .4; g.add(rod(Math.cos(a) * r, 1.5, Math.sin(a) * r, Math.cos(a) * r, 4.5, Math.sin(a) * r, .7, legs)); }
+    const b = cylBody(D * .97, Hb, sp.material); b.position.y = (4.5 + Hb / 2) * CM; g.add(b);
     return g;
   };
 }
@@ -338,11 +341,12 @@ function icarusSub({ D = 42, Hb = 40 } = {}) {
 function multiwall() {
   return (sp) => {
     const g = new THREE.Group(), met = metalMat(sp.metal, sp.ral), blk = metalMat("black");
-    g.add(at(mesh(bevelBox(38, 17, 1.6, .3), met), 0, -8.5, .8));                      // placa (bevelBox cresce em y)
-    [[-9.5, -.42], [9.5, .3]].forEach(([x, a], i) => {
-      g.add(rod(x, i ? 1.5 : -1.5, 1.6, x, i ? 1.5 : -1.5, 5.5, .7, blk));
-      const p = new THREE.Group(); at(p, x, i ? 1.5 : -1.5, 5.5); p.rotation.set(.12, a, 0);
-      const e = emitter(10, 21, sp, sp.metal); e.position.z = 8 * CM; p.add(e); g.add(p);
+    // ficha técnica: placa 27 × 12 × 2,3 cm, emissores ⌀7,3, 14,1 cm de profundidade total
+    g.add(at(mesh(bevelBox(27, 12, 2.3, .3), met), 0, -6, 1.15));                      // placa (bevelBox cresce em y)
+    [[-6.1, -.42], [6.1, .3]].forEach(([x, a], i) => {
+      g.add(rod(x, 0, 2.3, x, 0, 4.2, .6, blk));
+      const p = new THREE.Group(); at(p, x, 0, 4.2); p.rotation.set(.12, a, 0);
+      const e = emitter(7.3, 10.5, sp, sp.metal); e.position.z = 5.1 * CM; p.add(e); g.add(p);
     });
     g.userData.hanging = true;
     return g;
@@ -352,14 +356,15 @@ function multiwall() {
 function multiceiling() {
   return (sp) => {
     const g = new THREE.Group(), met = metalMat(sp.metal === "black" ? "polished" : sp.metal, sp.ral);   // "preto" = só as tampas
-    g.add(disc(15, 1.6, metalMat("black"), -1.6));
-    g.add(ring(15, .25, met, -1.6));
-    g.add(rod(0, -1.6, 0, 0, -78, 0, .9, met));
-    [[-34, 1, .5], [-60, -1, .55]].forEach(([y, s, tilt]) => {
-      const piv = mesh(new THREE.CylinderGeometry(5.5 * CM, 5.5 * CM, 3 * CM, 64), bodyMat(sp.material));
-      piv.rotation.z = Math.PI / 2; g.add(at(piv, s * 2.4, y, 0));
-      const p = new THREE.Group(); at(p, s * 9.6, y, 0); p.rotation.x = tilt;
-      const e = emitter(11.5, 27, sp, sp.metal); e.position.z = 4 * CM; p.add(e); g.add(p);
+    // ficha técnica: 50,8 cm de altura, florão ⌀11, emissores ⌀7,3, 20,4 cm de largura
+    g.add(disc(11, 1.4, metalMat("black"), -1.4));
+    g.add(ring(11, .2, met, -1.4));
+    g.add(rod(0, -1.4, 0, 0, -50.8, 0, .6, met));
+    [[-30.4, 1, .5], [-43.6, -1, .55]].forEach(([y, s, tilt]) => {
+      const piv = mesh(new THREE.CylinderGeometry(3.6 * CM, 3.6 * CM, 2 * CM, 64), bodyMat(sp.material));
+      piv.rotation.z = Math.PI / 2; g.add(at(piv, s * 1.6, y, 0));
+      const p = new THREE.Group(); at(p, s * 6.3, y, 0); p.rotation.x = tilt;
+      const e = emitter(7.3, 12, sp, sp.metal); e.position.z = 2.5 * CM; p.add(e); g.add(p);
     });
     g.userData.hanging = true;
     return g;
@@ -369,11 +374,12 @@ function multiceiling() {
 function multistand() {
   return (sp) => {
     const g = new THREE.Group(), met = metalMat(sp.metal === "black" ? "polished" : sp.metal, sp.ral);
-    g.add(disc(40, 4, bodyMat(sp.material), 0));
-    g.add(rod(0, 4, 0, 0, 160, 0, .9, met));
-    [[150, -1, -.3], [133, 1, .3]].forEach(([y, s, a]) => {
-      g.add(rod(0, y, 0, s * 2.2, y, 0, .7, met));
-      const e = emitter(11.5, 19, sp, sp.metal); e.rotation.y = a; g.add(at(e, s * (2.2 + 5.75), y, 0));
+    // ficha técnica: 133 cm de altura, base ⌀30, emissores ⌀7,3
+    g.add(disc(30, 2.5, bodyMat(sp.material), 0));
+    g.add(rod(0, 2.5, 0, 0, 133, 0, .6, met));
+    [[124.5, -1, -.3], [115.5, 1, .3]].forEach(([y, s, a]) => {
+      g.add(rod(0, y, 0, s * 1.6, y, 0, .5, met));
+      const e = emitter(7.3, 12, sp, sp.metal); e.rotation.y = a; g.add(at(e, s * (1.6 + 3.65), y, 0));
     });
     return g;
   };
@@ -381,7 +387,7 @@ function multistand() {
 // Daedalus: emissor compacto de parede em garfo articulado
 function daedalus() {
   return (sp) => {
-    const g = new THREE.Group(), blk = metalMat("alu"), D = 14, L = 19;
+    const g = new THREE.Group(), blk = metalMat("alu"), D = 14, L = 21;   // ficha técnica: 21 × ⌀14 cm
     const plate = disc(12, 2.2, blk, 0); plate.rotation.x = Math.PI / 2; plate.position.set(0, 0, 1.1 * CM); plate.position.y = 0; g.add(plate);
     g.add(rod(0, 0, 2.2, 0, 0, 6.5, 1.1, blk));
     // garfo do lado direito (voltado para a câmera), emissor à esquerda apontando para frente/direita
@@ -410,24 +416,25 @@ function table(baseBuilder, topY, glass, puckR) {
 }
 
 const MODELS = {
-  "icarus": icarus(),
+  // medidas das fichas técnicas (cm)
+  "icarus": icarus({ D: 27, Hb: 34.6, H: 166, eD: 11.9, eL: 20 }),
   "icarus-sub": icarusSub(),
   "icarus-multiwall": multiwall(),
   "icarus-multiceiling": multiceiling(),
   "icarus-multistand": multistand(),
   "daedalus": daedalus(),
-  "table-tall-cylinder": table(cylinder({ D: 23, H: 55, B: 16 }), 55, { round: 60 }, 23 * .3),
-  "table-cubino": table(cubino({ W: 30, Hb: 21, B: 8.5 }), 8.5 + 21, { w: 60 }, 30 * .25),
-  "small-cylinder": smallCylinder({ D: 24, H: 40, B: 14 }),
-  "medium-cylinder": cylinder({ D: 24, H: 45, B: 15 }),
-  "tall-cylinder": cylinder({ D: 23, H: 55, B: 16 }),
-  "big-cylinder": cylinder({ D: 27, H: 68, B: 19 }),
+  "table-tall-cylinder": table(cylinder({ D: 22, H: 55, B: 14.7 }), 55, { round: 60 }, 22 * .3),
+  "table-cubino": table(cubino({ W: 30, Hb: 20.5, B: 9.5 }), 30, { w: 60 }, 30 * .25),
+  "small-cylinder": smallCylinder({ D: 22, H: 39.3, B: 14.7 }),
+  "medium-cylinder": cylinder({ D: 24, H: 45, B: 15 }),        // sem ficha técnica: medida estimada
+  "tall-cylinder": cylinder({ D: 22, H: 55, B: 14.7 }),
+  "big-cylinder": cylinder({ D: 27, H: 68, B: 18.3 }),
   "sphere-360": sphere({ D: 36 }),
   "spherina-air": spherina({ D: 30 }),
   "spherina-pluma": spherina({ D: 30 }),
-  "cube-400": cube({ W: 40, Hb: 40, B: 15 }),
-  "cube-400-ipogeo": cube({ W: 40, Hb: 40, B: 15 }),
-  "cubino": cubino({ W: 30, Hb: 21, B: 8.5 }),
+  "cube-400": cube({ W: 40, Hb: 40, B: 17 }),
+  "cube-400-ipogeo": cube({ W: 40, Hb: 40, B: 17 }),
+  "cubino": cubino({ W: 30, Hb: 20.5, B: 9.5 }),
 };
 
 // ------------------------------------------------------------------ cena
@@ -499,10 +506,10 @@ function frame(keepAngle) {
 
 const build = spec => MODELS[spec.fam](spec);
 // maior medida de cada peça (cm): a amostra de pedra é esticada para cobrir a peça toda
-const PIECE_CM = { "small-cylinder": 54, "medium-cylinder": 60, "tall-cylinder": 71, "big-cylinder": 87,
-  "sphere-360": 62, "spherina-air": 40, "spherina-pluma": 40, "cube-400": 56, "cube-400-ipogeo": 56, "cubino": 30,
-  "icarus": 165, "icarus-sub": 50, "icarus-multiwall": 40, "icarus-multiceiling": 80, "icarus-multistand": 160,
-  "daedalus": 25, "table-tall-cylinder": 60, "table-cubino": 60 };
+const PIECE_CM = { "small-cylinder": 52, "medium-cylinder": 60, "tall-cylinder": 70, "big-cylinder": 87,
+  "sphere-360": 58, "spherina-air": 40, "spherina-pluma": 40, "cube-400": 57, "cube-400-ipogeo": 57, "cubino": 30,
+  "icarus": 166, "icarus-sub": 40, "icarus-multiwall": 27, "icarus-multiceiling": 51, "icarus-multistand": 133,
+  "daedalus": 28, "table-tall-cylinder": 60, "table-cubino": 60 };
 function dispose(o) {
   // texturas ficam no cache (compartilhadas): só geometria e material são liberados
   o.traverse(x => { if (x.isMesh) { x.geometry.dispose(); (Array.isArray(x.material) ? x.material : [x.material]).forEach(m => m.dispose()); } });

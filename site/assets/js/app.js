@@ -17,6 +17,15 @@
     body: "Corpo · tratamento", metal: "Partes metálicas", base: "Base", legs: "Pés", cover: "Tampas (frente e trás)",
     glass: "Tampo de vidro",
   };
+  // medidas reais (fichas técnicas do fabricante); o 3D é construído nessas mesmas medidas
+  const DIMS = {
+    "icarus": "166 cm de altura · ⌀ 27 cm", "icarus-sub": "34,6 cm de altura · ⌀ 27 cm",
+    "icarus-multiwall": "placa 27 × 12 cm · 14,1 cm de profundidade", "icarus-multiceiling": "50,8 cm de altura · florão ⌀ 11 cm",
+    "icarus-multistand": "133 cm de altura · base ⌀ 30 cm", "daedalus": "21 cm · ⌀ 14 cm",
+    "big-cylinder": "68 cm de altura · ⌀ 27 cm", "tall-cylinder": "55 cm de altura · ⌀ 22 cm",
+    "small-cylinder": "39,3 cm de altura · ⌀ 22 cm", "cube-400": "57 × 40 × 40 cm", "cube-400-ipogeo": "57 × 40 × 40 cm",
+    "cubino": "30 × 30 × 30 cm", "spherina-air": "⌀ 30 cm", "spherina-pluma": "⌀ 30 cm", "sphere-360": "49 cm de altura · ⌀ 36 cm",
+  };
   // acabamento padrão de cada peça (tabelas "standard version" da price list)
   const DEFAULTS = {
     metal: f => f.key === "icarus-multiwall" ? ["Standard mix (inox polido + preto)", "polished"] : ["Inox 316L polido", "polished"],
@@ -192,6 +201,8 @@
     $("#st-cat").textContent = f.category;
     $("#st-name").textContent = f.name;
     $("#st-code").textContent = [cur.col.code, ...cur.lines.map(l => l.code)].join(" · ");
+    const dm = DIMS[f.key], dEl = $("#st-dims");
+    dEl.hidden = !dm; dEl.textContent = dm ? "Tamanho real · " + dm : "";
     const sp = spec("stage");
     const token = (draw.token = (draw.token || 0) + 1);
     if (window.AS3D && AS3D.has(f.key)) {
