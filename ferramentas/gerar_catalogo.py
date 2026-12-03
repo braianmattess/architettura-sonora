@@ -386,7 +386,7 @@ def main(xlsx):
     write_photo_guide(out)
     # força o navegador a baixar os arquivos novos (evita cache antigo)
     ver = __import__("datetime").datetime.now().strftime("%Y%m%d%H%M")
-    for page in ("index.html", "configurador.html"):
+    for page in ("index.html", "configurador.html", "admin.html"):
         pth = os.path.join(SITE, page)
         if os.path.exists(pth):
             t = open(pth, encoding="utf8").read()

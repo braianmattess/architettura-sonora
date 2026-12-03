@@ -45,3 +45,16 @@ No configurador: adicionar peças → "Orçamento" → preencher cliente → "Ge
 - Iluminação "embaixo": aguardando imagem e preço.
 - Fonte Adrianna Extended: usando Archivo Expanded até ter a licença web.
 - Amostras de material da planilha são pequenas; fotos em alta das texturas deixam a pré-visualização mais fiel.
+
+## Base de clientes (Supabase)
+Cada vez que alguém clica em **Gerar PDF da cotação**, os dados do cliente e as peças são gravados no Supabase. A lista fica em `admin.html` (só para quem faz login).
+
+Configuração (uma vez só):
+1. Crie uma conta grátis em supabase.com e um projeto novo (região São Paulo).
+2. Em **SQL Editor > New query**, cole o conteúdo de `ferramentas/supabase.sql`, troque `SEU-EMAIL@exemplo.com` pelo e-mail do administrador e clique em **Run**.
+3. Em **Authentication > Users > Add user > Create new user**, crie esse mesmo e-mail com uma senha (marque *Auto Confirm User*).
+4. Em **Authentication > Sign In / Providers**, desligue **Allow new users to sign up** (assim ninguém cria conta sozinho).
+5. Em **Project Settings > API**, copie a *Project URL* e a chave *anon public* (ou *publishable*) para `site/assets/js/config.js`.
+6. Commit + Push. A página de admin fica em `.../site/admin.html`.
+
+Para dar acesso a outra pessoa: crie o usuário (passo 3) e rode `insert into public.admins (email) values ('email@dela.com');`.

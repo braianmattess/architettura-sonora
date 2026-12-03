@@ -394,6 +394,7 @@
       ${field("cliente", "Cliente")}${field("empresa", "Empresa / arquiteto")}${field("projeto", "Projeto")}${field("contato", "E-mail / telefone")}
       ${field("vendedor", "Responsável")}${field("validade", "Validade da proposta", "15 dias")}
       <label class="full">Observações<textarea data-cf="obs">${esc(Q.client.obs || "")}</textarea></label>
+      ${(window.AS_DB || {}).url ? `<p class="full privacy">Ao gerar o PDF, os dados acima e a cotação ficam registrados pela Architettura Sonora para o atendimento comercial.</p>` : ""}
     </div>`;
     fillComposed(body, specOf);
     const { t, consult } = totals();
@@ -414,10 +415,31 @@
     if (b.id === "pdf") printQuote();
   });
 
+  // grava a cotação na base de clientes (Supabase). Não bloqueia o PDF se falhar.
+  function saveQuote(num, t, consult) {
+    const db = window.AS_DB || {};
+    if (!db.url || !db.key) return;
+    const c = Q.client, txt = s => String(s).replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
+    const row = {
+      numero: num, cliente: c.cliente || null, empresa: c.empresa || null, projeto: c.projeto || null,
+      contato: c.contato || null, responsavel: c.vendedor || null, validade: c.validade || "15 dias", obs: c.obs || null,
+      itens: Q.items.map(i => ({ nome: i.name, categoria: i.category, configuracao: itemLines(i).map(txt), qtd: i.qty,
+        unitario: i.unit, subtotal: i.unit == null ? null : i.unit * i.qty })),
+      total: t, sob_consulta: consult, tabela: C.source, pagina: location.href.split("#")[0],
+    };
+    fetch(db.url.replace(/\/$/, "") + "/rest/v1/cotacoes", {
+      method: "POST", keepalive: true,
+      headers: { apikey: db.key, "Content-Type": "application/json", Prefer: "return=minimal" },
+      body: JSON.stringify(row),
+    }).then(r => { if (!r.ok) r.text().then(e => console.warn("Base de clientes:", r.status, e)); })
+      .catch(e => console.warn("Base de clientes:", e));
+  }
+
   function printQuote() {
     const now = new Date();
     const num = "AS-" + now.toISOString().slice(0, 10).replace(/-/g, "") + "-" + String(now.getHours()).padStart(2, "0") + String(now.getMinutes()).padStart(2, "0");
     const c = Q.client, { t, consult } = totals();
+    saveQuote(num, t, consult);
     const cl = [["Cliente", c.cliente], ["Empresa / arquiteto", c.empresa], ["Projeto", c.projeto], ["Contato", c.contato], ["Responsável", c.vendedor], ["Validade", c.validade || "15 dias"]]
       .filter(x => x[1]).map(([k, v]) => `<div><span>${k}</span>${esc(v)}</div>`).join("");
     const P = "assets/img/pdf/";
