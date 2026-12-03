@@ -447,8 +447,7 @@
     const place = (n, w) => `<li><b>${n}</b><span>${w}</span></li>`;
     const intro = `
       <section class="p-page p-cover">
-        <img class="p-bg" src="${P}capa-florenca.jpg" alt="">
-        <div class="p-shade"></div>
+        <div class="p-frame"></div>
         <img class="p-cover-logo" src="assets/img/logo/logo-branco.png" alt="Architettura Sonora">
         <div class="p-cover-txt">
           <p class="p-eyebrow">Proposta comercial</p>
@@ -460,7 +459,6 @@
             <div><span>Cotação</span>${num} · ${now.toLocaleDateString("pt-BR")}</div>
           </div>
         </div>
-        <p class="p-credit">Plaza Lucchesi Hotel · Florença</p>
       </section>
 
       <section class="p-page p-intro">

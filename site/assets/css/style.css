@@ -373,16 +373,14 @@ details.tech[open] summary .plus { transform: rotate(45deg); }
   .p-pg { position: absolute; right: 16mm; bottom: 10mm; margin: 0; font-size: 7pt; letter-spacing: .2em; color: #999; }
 
   .p-cover { background: #000; color: #fff; }
-  .p-cover .p-bg { position: absolute; inset: 0; object-position: 50% 60%; }
-  .p-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.5) 0%, rgba(0,0,0,0) 24%, rgba(0,0,0,0) 46%, rgba(0,0,0,.8) 100%); }
-  .p-cover .p-cover-logo { position: absolute; z-index: 2; left: 18mm; top: 16mm; width: auto; height: 20mm; object-fit: contain; }
-  .p-cover-txt { z-index: 2; position: absolute; left: 18mm; right: 18mm; bottom: 24mm; }
+  .p-frame { position: absolute; inset: 9mm; border: .8pt solid #fff; }
+  .p-cover .p-cover-logo { position: absolute; z-index: 2; left: 50%; top: 96mm; transform: translateX(-50%); width: auto; height: 30mm; object-fit: contain; }
+  .p-cover-txt { z-index: 2; position: absolute; left: 22mm; right: 22mm; bottom: 28mm; }
   .p-cover .p-eyebrow { color: #D5BEA8; }
   .p-cover h1 { font-size: 22pt; line-height: 1.12; letter-spacing: .06em; }
   .p-rule { display: block; width: 18mm; height: .6pt; background: #D5BEA8; margin: 9mm 0 7mm; }
   .p-cover-meta { display: flex; gap: 12mm; font-size: 9pt; }
   .p-cover-meta span { display: block; font-size: 6.5pt; letter-spacing: .22em; text-transform: uppercase; color: rgba(255,255,255,.65); margin-bottom: 2pt; }
-  .p-credit { position: absolute; z-index: 2; right: 14mm; bottom: 10mm; margin: 0; font-size: 6pt; letter-spacing: .18em; text-transform: uppercase; color: rgba(255,255,255,.55); }
 
   .p-hero { position: relative; margin: 0; height: 96mm; }
   .p-page figcaption { position: absolute; right: 3mm; bottom: 2.4mm; font-size: 5.5pt; letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.85); text-shadow: 0 0 3pt rgba(0,0,0,.5); }
