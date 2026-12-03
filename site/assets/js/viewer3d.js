@@ -245,7 +245,153 @@ function cubino({ W, Hb, B }) {
     return g;
   };
 }
+
+// ------------------------------------------------------------------ emissores (Icarus / Daedalus)
+// tela do alto-falante: malha metálica escura (textura gerada, sem arquivo)
+let grilleTex;
+function grilleMat() {
+  if (!grilleTex) {
+    const c = document.createElement("canvas"); c.width = c.height = 256;
+    const x = c.getContext("2d"); x.fillStyle = "#151515"; x.fillRect(0, 0, 256, 256);
+    x.fillStyle = "#5c5c5c";
+    for (let j = 0; j < 32; j++) for (let i = 0; i < 32; i++) { x.beginPath(); x.arc(i * 8 + (j % 2) * 4 + 2, j * 8 + 2, 1.7, 0, 7); x.fill(); }
+    grilleTex = new THREE.CanvasTexture(c); grilleTex.wrapS = grilleTex.wrapT = THREE.RepeatWrapping; grilleTex.repeat.set(3, 3);
+    grilleTex.colorSpace = THREE.SRGBColorSpace; grilleTex.anisotropy = 8;
+  }
+  return new THREE.MeshStandardMaterial({ map: grilleTex, roughness: .5, metalness: .55, color: "#ffffff" });
+}
+// emissor cilíndrico com eixo em +z (frente = tela). back: tampa traseira também em metal (Daedalus)
+function emitter(D, L, sp, fin, back = false) {
+  const g = new THREE.Group(), met = metalMat(fin, sp.ral), band = 2.2, R = D / 2 * 1.015;
+  const b0 = back ? band : 0, b = cylBody(D, L - band - b0, sp.material);
+  b.rotation.x = Math.PI / 2; b.position.z = (b0 - band) / 2 * CM; g.add(b);
+  const ringAt = z => { const r = mesh(new THREE.CylinderGeometry(R * CM, R * CM, band * CM, 96, 1, true), met); r.rotation.x = Math.PI / 2; r.position.z = z * CM; g.add(r); };
+  ringAt(L / 2 - band / 2);
+  const lip = mesh(new THREE.RingGeometry(D / 2 * .84 * CM, R * CM, 96), met); lip.position.z = L / 2 * CM; g.add(lip);
+  const well = mesh(new THREE.CylinderGeometry(D / 2 * .84 * CM, D / 2 * .84 * CM, .6 * CM, 96, 1, true), new THREE.MeshStandardMaterial({ color: "#151515", roughness: .7, side: THREE.DoubleSide }));
+  well.rotation.x = Math.PI / 2; well.position.z = (L / 2 - .3) * CM; g.add(well);
+  const gr = mesh(new THREE.CircleGeometry(D / 2 * .85 * CM, 96), grilleMat()); gr.position.z = (L / 2 - .6) * CM; g.add(gr);
+  if (back) {
+    ringAt(-L / 2 + band / 2);
+    const cap = mesh(new THREE.CircleGeometry(R * CM, 96), met); cap.rotation.y = Math.PI; cap.position.z = -L / 2 * CM; g.add(cap);
+  }
+  return g;
+}
+const at = (o, x, y, z) => { o.position.set(x * CM, y * CM, z * CM); return o; };
+
+// Icarus: coluna com corpo cilíndrico na base, quadro de duas barras e dois emissores orientáveis no topo
+function icarus({ D = 28, Hb = 34, H = 165, eD = 13, eL = 22 } = {}) {
+  return (sp) => {
+    const g = new THREE.Group(), met = metalMat(sp.metal, sp.ral);
+    g.add(disc(D * .98, 2.5, bodyMat(sp.material), 0));                                     // pé no material do corpo
+    g.add(disc(D * .86, 1.6, metalMat("black"), 2.5));                                      // sombra/recuo
+    const b = cylBody(D, Hb, sp.material); b.position.y = (4.1 + Hb / 2) * CM; g.add(b);
+    const bx = D / 2 + 1.3, bw = 2.2, bd = 1.3;                                             // barras chatas
+    [-bx, bx].forEach(x => g.add(at(mesh(new THREE.BoxGeometry(bw * CM, H * CM, bd * CM), met), x, H / 2, 0)));
+    const cross = y => g.add(at(mesh(new THREE.BoxGeometry((2 * bx + bw) * CM, 1.6 * CM, bd * CM), met), 0, y, 0));
+    const top = H - .8, mid = H - eD - 4.6;
+    cross(top); cross(mid);
+    [[top - .8 - (top - mid - 1.6) / 2, .62], [mid - .8 - (eD / 2 + 2.2), .5]].forEach(([y, a]) => {
+      const e = emitter(eD, eL, sp, sp.metal); e.rotation.y = a; g.add(at(e, 0, y, 0));
+      g.add(rod(0, y + eD / 2, 0, 0, y + eD / 2 + 2.4, 0, .5, met));                        // pino de giro
+    });
+    return g;
+  };
+}
+// Icarus Sub: cilindro largo sobre pés curtos e disco no mesmo material
+function icarusSub({ D = 42, Hb = 40 } = {}) {
+  return (sp) => {
+    const g = new THREE.Group(), legs = metalMat(sp.legs, sp.ral);
+    g.add(disc(D * 1.04, 4.5, bodyMat(sp.material), 0));
+    for (let i = 0; i < 6; i++) { const a = i * Math.PI / 3 + Math.PI / 6, r = D * .4; g.add(rod(Math.cos(a) * r, 4.5, Math.sin(a) * r, Math.cos(a) * r, 9, Math.sin(a) * r, .9, legs)); }
+    const b = cylBody(D, Hb, sp.material); b.position.y = (9 + Hb / 2) * CM; g.add(b);
+    return g;
+  };
+}
+// Multiwall: placa de parede com dois emissores
+function multiwall() {
+  return (sp) => {
+    const g = new THREE.Group(), met = metalMat(sp.metal, sp.ral), blk = metalMat("black");
+    g.add(at(mesh(bevelBox(38, 17, 1.6, .3), met), 0, -8.5, .8));                      // placa (bevelBox cresce em y)
+    [[-9.5, -.42], [9.5, .3]].forEach(([x, a], i) => {
+      g.add(rod(x, i ? 1.5 : -1.5, 1.6, x, i ? 1.5 : -1.5, 5.5, .7, blk));
+      const p = new THREE.Group(); at(p, x, i ? 1.5 : -1.5, 5.5); p.rotation.set(.12, a, 0);
+      const e = emitter(10, 21, sp, sp.metal); e.position.z = 8 * CM; p.add(e); g.add(p);
+    });
+    g.userData.hanging = true;
+    return g;
+  };
+}
+// Multiceiling: florão no teto, haste e dois emissores em pivôs laterais
+function multiceiling() {
+  return (sp) => {
+    const g = new THREE.Group(), met = metalMat(sp.metal === "black" ? "polished" : sp.metal, sp.ral);   // "preto" = só as tampas
+    g.add(disc(15, 1.6, metalMat("black"), -1.6));
+    g.add(ring(15, .25, met, -1.6));
+    g.add(rod(0, -1.6, 0, 0, -78, 0, .9, met));
+    [[-34, 1, .5], [-60, -1, .55]].forEach(([y, s, tilt]) => {
+      const piv = mesh(new THREE.CylinderGeometry(5.5 * CM, 5.5 * CM, 3 * CM, 64), bodyMat(sp.material));
+      piv.rotation.z = Math.PI / 2; g.add(at(piv, s * 2.4, y, 0));
+      const p = new THREE.Group(); at(p, s * 9.6, y, 0); p.rotation.x = tilt;
+      const e = emitter(11.5, 27, sp, sp.metal); e.position.z = 4 * CM; p.add(e); g.add(p);
+    });
+    g.userData.hanging = true;
+    return g;
+  };
+}
+// Multistand: base maciça, haste fina e dois emissores no alto
+function multistand() {
+  return (sp) => {
+    const g = new THREE.Group(), met = metalMat(sp.metal === "black" ? "polished" : sp.metal, sp.ral);
+    g.add(disc(40, 4, bodyMat(sp.material), 0));
+    g.add(rod(0, 4, 0, 0, 160, 0, .9, met));
+    [[150, -1, -.3], [133, 1, .3]].forEach(([y, s, a]) => {
+      g.add(rod(0, y, 0, s * 2.2, y, 0, .7, met));
+      const e = emitter(11.5, 19, sp, sp.metal); e.rotation.y = a; g.add(at(e, s * (2.2 + 5.75), y, 0));
+    });
+    return g;
+  };
+}
+// Daedalus: emissor compacto de parede em garfo articulado
+function daedalus() {
+  return (sp) => {
+    const g = new THREE.Group(), blk = metalMat("alu"), D = 14, L = 19;
+    const plate = disc(12, 2.2, blk, 0); plate.rotation.x = Math.PI / 2; plate.position.set(0, 0, 1.1 * CM); plate.position.y = 0; g.add(plate);
+    g.add(rod(0, 0, 2.2, 0, 0, 6.5, 1.1, blk));
+    // garfo do lado direito (voltado para a câmera), emissor à esquerda apontando para frente/direita
+    const yaw = new THREE.Group(); at(yaw, 0, 0, 6.5); yaw.rotation.y = .45; g.add(yaw);
+    yaw.add(at(mesh(new THREE.BoxGeometry(4.6 * CM, 3 * CM, 1.4 * CM), blk), -1.6, 0, 0));
+    yaw.add(at(mesh(new THREE.BoxGeometry(1.4 * CM, 3 * CM, 6 * CM), blk), -3.6, 0, 2.6));
+    const knob = mesh(new THREE.CylinderGeometry(1.3 * CM, 1.3 * CM, 2 * CM, 32), blk); knob.rotation.z = Math.PI / 2; yaw.add(at(knob, -4.8, 0, 5));
+    const tilt = new THREE.Group(); at(tilt, -(5.6 + D / 2), 0, 5); tilt.rotation.x = .18; yaw.add(tilt);
+    tilt.add(emitter(D, L, sp, sp.cover, true));
+    g.userData.hanging = true;
+    return g;
+  };
+}
+// Mesas 3-Point: a peça + 3 apoios redondos + tampo de vidro fumê
+const glassMat = () => new THREE.MeshPhysicalMaterial({ color: "#2b2b2b", roughness: .04, metalness: 0, transparent: true, opacity: .6, clearcoat: 1, clearcoatRoughness: .02 });
+function table(baseBuilder, topY, glass, puckR) {
+  return (sp) => {
+    const g = baseBuilder(sp), flat = sp.glassFlat, blk = metalMat("black");
+    if (!flat) for (let i = 0; i < 3; i++) { const a = i * Math.PI * 2 / 3 + Math.PI / 2; g.add(disc(3.6, 1.6, blk, topY).translateX(Math.cos(a) * puckR * CM).translateZ(Math.sin(a) * puckR * CM)); }
+    const y = topY + (flat ? 0 : 1.6), t = 1;
+    const geo = glass.round ? new THREE.CylinderGeometry(glass.round / 2 * CM, glass.round / 2 * CM, t * CM, 128) : new THREE.BoxGeometry(glass.w * CM, t * CM, glass.w * CM);
+    const top = mesh(geo, glassMat(), false); top.position.y = (y + t / 2) * CM; top.renderOrder = 2; g.add(top);
+    g.userData.low = !glass.round;
+    return g;
+  };
+}
+
 const MODELS = {
+  "icarus": icarus(),
+  "icarus-sub": icarusSub(),
+  "icarus-multiwall": multiwall(),
+  "icarus-multiceiling": multiceiling(),
+  "icarus-multistand": multistand(),
+  "daedalus": daedalus(),
+  "table-tall-cylinder": table(cylinder({ D: 23, H: 55, B: 16 }), 55, { round: 60 }, 23 * .3),
+  "table-cubino": table(cubino({ W: 30, Hb: 21, B: 8.5 }), 8.5 + 21, { w: 60 }, 30 * .25),
   "small-cylinder": smallCylinder({ D: 24, H: 40, B: 14 }),
   "medium-cylinder": cylinder({ D: 24, H: 45, B: 15 }),
   "tall-cylinder": cylinder({ D: 23, H: 55, B: 16 }),
@@ -320,19 +466,24 @@ function frame(keepAngle) {
   const hang = model.userData.hanging;
   ground.visible = !hang;
   key.target.position.copy(c); key.position.copy(c).add(new THREE.Vector3(-.7, 3, 1));
+  // área de sombra acompanha o tamanho da peça (peças altas como o Icarus projetam sombra longa)
+  const sc = key.shadow.camera, ext = Math.max(.8, Math.max(size.x, size.y, size.z) * 1.1);
+  sc.left = sc.bottom = -ext; sc.right = sc.top = ext; sc.far = 4 + ext * 2; sc.updateProjectionMatrix();
 }
 
 const build = spec => MODELS[spec.fam](spec);
 // maior medida de cada peça (cm): a amostra de pedra é esticada para cobrir a peça toda
 const PIECE_CM = { "small-cylinder": 54, "medium-cylinder": 60, "tall-cylinder": 71, "big-cylinder": 87,
-  "sphere-360": 62, "spherina-air": 40, "spherina-pluma": 40, "cube-400": 56, "cube-400-ipogeo": 56, "cubino": 30 };
+  "sphere-360": 62, "spherina-air": 40, "spherina-pluma": 40, "cube-400": 56, "cube-400-ipogeo": 56, "cubino": 30,
+  "icarus": 165, "icarus-sub": 50, "icarus-multiwall": 40, "icarus-multiceiling": 80, "icarus-multistand": 160,
+  "daedalus": 25, "table-tall-cylinder": 60, "table-cubino": 60 };
 function dispose(o) {
   // texturas ficam no cache (compartilhadas): só geometria e material são liberados
   o.traverse(x => { if (x.isMesh) { x.geometry.dispose(); (Array.isArray(x.material) ? x.material : [x.material]).forEach(m => m.dispose()); } });
 }
 
 function setModel(spec) {
-  const id = JSON.stringify([spec.fam, spec.material, spec.base, spec.baseRal]);
+  const id = JSON.stringify([spec.fam, spec.material, spec.base, spec.baseRal, spec.metal, spec.legs, spec.cover, spec.ral, spec.glassFlat]);
   if (id === curId) return;
   const famChanged = spec.fam !== curKey;
   if (model) { scene.remove(model); dispose(model); }
