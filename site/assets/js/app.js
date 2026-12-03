@@ -486,7 +486,7 @@
               ${place("Tisettanta", "Milão")}
             </ul></div>
             <div><h3>No mundo</h3><ul>
-              ${place("Four Seasons Hotel Beirut", "Beirute, Líbano")}
+              ${place("Morada dos Canyons", "Praia Grande, Santa Catarina, Brasil")}
               ${place("Garza Blanca Resort &amp; Spa", "Cancún, México")}
               ${place("Eden Beach Club", "Palm Island, Dubai")}
               ${place("Corcel Collective", "Dubai Design District")}
