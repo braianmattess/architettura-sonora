@@ -182,6 +182,8 @@ h3 { font-size: 13px; margin: 0 0 .6em; }
 
 .footer { padding: 48px clamp(20px, 6vw, 96px); background: var(--black); color: rgba(255,255,255,.6); font-size: 12px; display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; }
 .footer img { height: 30px; width: auto; }
+.footer .adm-link { color: rgba(255,255,255,.18); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; text-decoration: none; transition: color .3s; }
+.footer .adm-link:hover { color: rgba(255,255,255,.6); }
 
 .reveal { opacity: 0; transform: translateY(24px); transition: opacity 1.1s var(--ease), transform 1.1s var(--ease); }
 .reveal.in { opacity: 1; transform: none; }
