@@ -453,8 +453,6 @@
     const place = (n, w) => `<li><b>${n}</b><span>${w}</span></li>`;
     const intro = `
       <section class="p-page p-cover">
-        <img class="p-bg" src="assets/img/home/col-spheres-toscana.jpg" alt="">
-        <div class="p-shade"></div>
         <img class="p-cover-logo" src="assets/img/logo/logo-branco.png" alt="Architettura Sonora">
         <div class="p-cover-txt">
           <p class="p-eyebrow">Proposta comercial</p>
@@ -486,7 +484,7 @@
               ${place("Tisettanta", "Milão")}
             </ul></div>
             <div><h3>No mundo</h3><ul>
-              ${place("Morada dos Canyons", "Praia Grande, Santa Catarina, Brasil")}
+              ${place("Morada dos Canyons", "Santa Catarina, Brasil")}
               ${place("Garza Blanca Resort &amp; Spa", "Cancún, México")}
               ${place("Eden Beach Club", "Palm Island, Dubai")}
               ${place("Corcel Collective", "Dubai Design District")}
