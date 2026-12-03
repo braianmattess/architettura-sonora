@@ -420,11 +420,12 @@
     const c = Q.client, { t, consult } = totals();
     const cl = [["Cliente", c.cliente], ["Empresa / arquiteto", c.empresa], ["Projeto", c.projeto], ["Contato", c.contato], ["Responsável", c.vendedor], ["Validade", c.validade || "15 dias"]]
       .filter(x => x[1]).map(([k, v]) => `<div><span>${k}</span>${esc(v)}</div>`).join("");
-    const H = "assets/img/home/";
+    const P = "assets/img/pdf/";
     const forWho = [c.cliente, c.empresa].filter(Boolean).map(esc).join(" · ");
+    const place = (n, w) => `<li><b>${n}</b><span>${w}</span></li>`;
     const intro = `
       <section class="p-page p-cover">
-        <img class="p-bg" src="${H}col-spheres-toscana.jpg" alt="">
+        <img class="p-bg" src="${P}capa-florenca.jpg" alt="">
         <div class="p-shade"></div>
         <img class="p-cover-logo" src="assets/img/logo/logo-branco.png" alt="Architettura Sonora">
         <div class="p-cover-txt">
@@ -437,37 +438,55 @@
             <div><span>Cotação</span>${num} · ${now.toLocaleDateString("pt-BR")}</div>
           </div>
         </div>
-        <p class="p-cover-foot">Crafted by Sound · Made in Italy · B&amp;C Group</p>
+        <p class="p-credit">Plaza Lucchesi Hotel · Florença</p>
       </section>
 
       <section class="p-page p-intro">
-        <figure class="p-hero"><img src="${H}spa-piscina.jpg" alt=""></figure>
+        <figure class="p-hero"><img src="${P}quellenhof-lago.jpg" alt=""><figcaption>Quellenhof Luxury Resort · Lago di Garda</figcaption></figure>
         <div class="p-in">
           <p class="p-eyebrow">Onde a Architettura Sonora está</p>
-          <h2>Na interseção entre design e tecnologia</h2>
-          <div class="p-cols">
-            <p>A Architettura Sonora muda a perspectiva sobre o som. Combinamos som e espaço de forma intuitiva e inspiradora, porque ouvir deve ser uma experiência que cativa todos os sentidos e transforma a maneira como vivemos nossos ambientes.</p>
-            <p>Cada peça nasce da sinergia entre design inovador e os melhores materiais: criada não apenas para soar requintada, mas para completar o espaço com beleza. Não se trata de preencher ambientes com som, e sim de aprimorar a maneira como vivemos, trabalhamos e relaxamos.</p>
-          </div>
-          <div class="p-places">
-            <div><b>Residências</b>Salas, terraços, jardins e áreas de piscina.</div>
-            <div><b>Hotéis &amp; spas</b>Lobbies, suítes, áreas de bem-estar e piscinas.</div>
-            <div><b>Gastronomia</b>Restaurantes, bares, lounges e rooftops.</div>
-            <div><b>Corporativo</b>Showrooms, escritórios e espaços de evento.</div>
+          <h2>Nos endereços mais exclusivos do mundo</h2>
+          <div class="p-stats"><div><b>30+</b>projetos</div><div><b>9</b>países</div><div><b>3</b>continentes</div></div>
+          <div class="p-where">
+            <div><h3>Itália</h3><ul>
+              ${place("Belmond Hotel Cipriani", "Veneza")}
+              ${place("Four Seasons Hotel Firenze", "Florença")}
+              ${place("Palazzo Portinari-Salviati", "Florença")}
+              ${place("Plaza Lucchesi Hotel", "Florença")}
+              ${place("Annamaria Cammilli", "Florença")}
+              ${place("Quellenhof Luxury Resort", "Lazise, Lago di Garda")}
+              ${place("Cala Beach Club", "Cala di Volpe, Sardenha")}
+              ${place("Tisettanta", "Milão")}
+            </ul></div>
+            <div><h3>No mundo</h3><ul>
+              ${place("Four Seasons Hotel Beirut", "Beirute, Líbano")}
+              ${place("Garza Blanca Resort &amp; Spa", "Cancún, México")}
+              ${place("Eden Beach Club", "Palm Island, Dubai")}
+              ${place("Corcel Collective", "Dubai Design District")}
+              ${place("Can Zol Estate", "Ibiza, Espanha")}
+              ${place("Casa Cubo", "St. Moritz, Suíça")}
+              ${place("Inveoo Audio Concept Store", "Viena, Áustria")}
+              ${place("Shore House", "Catar")}
+            </ul></div>
           </div>
           <div class="p-strip">
-            <img src="${H}col-cubes-lobby.jpg" alt=""><img src="${H}col-daedalus-mar.jpg" alt=""><img src="${H}jardim-cube.jpg" alt="">
+            <figure><img src="${P}cipriani.jpg" alt=""><figcaption>Belmond Hotel Cipriani · Veneza</figcaption></figure>
+            <figure><img src="${P}portinari.jpg" alt=""><figcaption>Palazzo Portinari-Salviati · Florença</figcaption></figure>
+            <figure><img src="${P}four-seasons-beirut.jpg" alt=""><figcaption>Four Seasons Hotel · Beirute</figcaption></figure>
           </div>
         </div>
         <p class="p-pg">02</p>
       </section>
 
       <section class="p-page p-why">
-        <figure class="p-side"><img src="${H}manifesto-multiwall.jpg" alt=""></figure>
+        <figure class="p-hero"><img src="${P}spa-piscina.jpg" alt=""></figure>
         <div class="p-in">
           <p class="p-eyebrow">Por que escolher</p>
           <h2>Architettura Sonora</h2>
-          <p class="p-lead">A personalização é a essência do nosso trabalho: cada cliente adapta a experiência sonora às demandas acústicas e estéticas do seu espaço.</p>
+          <div class="p-cols">
+            <p>Na interseção entre design e tecnologia, a Architettura Sonora muda a perspectiva sobre o som. Combinamos som e espaço de forma intuitiva e inspiradora, porque ouvir deve ser uma experiência que cativa todos os sentidos.</p>
+            <p>A personalização é a essência do nosso trabalho: cada cliente adapta a experiência sonora às demandas acústicas e estéticas do seu espaço. Não se trata de preencher ambientes com som, e sim de aprimorar a maneira como vivemos, trabalhamos e relaxamos.</p>
+          </div>
           <ol class="p-reasons">
             <li><b>Materiais nobres</b>Concreto, mármore, travertino e pedras naturais, trabalhados à mão.</li>
             <li><b>Áudio profissional</b>Engenharia B&amp;C Group: precisão e profundidade mesmo em volumes intensos.</li>

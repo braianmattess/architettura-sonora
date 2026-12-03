@@ -370,35 +370,42 @@ details.tech[open] summary .plus { transform: rotate(45deg); }
   .p-pg { position: absolute; right: 16mm; bottom: 10mm; margin: 0; font-size: 7pt; letter-spacing: .2em; color: #999; }
 
   .p-cover { background: #000; color: #fff; }
-  .p-cover .p-bg { position: absolute; inset: 0; object-position: 30% 70%; }
-  .p-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.55) 0%, rgba(0,0,0,0) 26%, rgba(0,0,0,0) 48%, rgba(0,0,0,.78) 100%); }
+  .p-cover .p-bg { position: absolute; inset: 0; object-position: 50% 60%; }
+  .p-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.5) 0%, rgba(0,0,0,0) 24%, rgba(0,0,0,0) 46%, rgba(0,0,0,.8) 100%); }
   .p-cover .p-cover-logo { position: absolute; z-index: 2; left: 18mm; top: 16mm; width: auto; height: 20mm; object-fit: contain; }
-  .p-cover-txt { z-index: 2; position: absolute; left: 18mm; right: 18mm; bottom: 26mm; }
+  .p-cover-txt { z-index: 2; position: absolute; left: 18mm; right: 18mm; bottom: 24mm; }
   .p-cover .p-eyebrow { color: #D5BEA8; }
   .p-cover h1 { font-size: 22pt; line-height: 1.12; letter-spacing: .06em; }
   .p-rule { display: block; width: 18mm; height: .6pt; background: #D5BEA8; margin: 9mm 0 7mm; }
   .p-cover-meta { display: flex; gap: 12mm; font-size: 9pt; }
   .p-cover-meta span { display: block; font-size: 6.5pt; letter-spacing: .22em; text-transform: uppercase; color: rgba(255,255,255,.65); margin-bottom: 2pt; }
-  .p-cover-foot { position: absolute; left: 18mm; bottom: 11mm; margin: 0; font-size: 6.5pt; letter-spacing: .28em; text-transform: uppercase; color: rgba(255,255,255,.6); }
+  .p-credit { position: absolute; z-index: 2; right: 14mm; bottom: 10mm; margin: 0; font-size: 6pt; letter-spacing: .18em; text-transform: uppercase; color: rgba(255,255,255,.55); }
 
-  .p-intro .p-hero { margin: 0; height: 104mm; }
-  .p-in { padding: 12mm 18mm 0; }
-  .p-intro h2, .p-why h2 { font-size: 15pt; line-height: 1.2; letter-spacing: .08em; margin-bottom: 7mm; }
-  .p-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 9mm; font-size: 9pt; line-height: 1.65; color: #333; }
+  .p-hero { position: relative; margin: 0; height: 96mm; }
+  .p-page figcaption { position: absolute; right: 3mm; bottom: 2.4mm; font-size: 5.5pt; letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.85); text-shadow: 0 0 3pt rgba(0,0,0,.5); }
+  .p-in { padding: 11mm 18mm 0; }
+  .p-intro h2, .p-why h2 { font-size: 15pt; line-height: 1.2; letter-spacing: .08em; margin-bottom: 6mm; }
+  .p-stats { display: flex; gap: 14mm; padding: 4mm 0; border-top: .5pt solid #000; border-bottom: .4pt solid #ccc; margin-bottom: 6mm; font-size: 7pt; letter-spacing: .2em; text-transform: uppercase; color: #777; }
+  .p-stats b { font-family: var(--font-head); font-stretch: 125%; font-variation-settings: "wdth" 125; font-weight: 400; font-size: 16pt; letter-spacing: .04em; color: #000; margin-right: 2.5mm; vertical-align: -2pt; }
+  .p-where { display: grid; grid-template-columns: 1fr 1fr; gap: 12mm; }
+  .p-where h3 { font-family: var(--font-head); font-stretch: 125%; font-variation-settings: "wdth" 125; font-weight: 400; text-transform: uppercase; letter-spacing: .24em; font-size: 7pt; color: #8a7663; margin: 0 0 2mm; }
+  .p-where ul { list-style: none; margin: 0; padding: 0; }
+  .p-where li { display: flex; justify-content: space-between; gap: 4mm; padding: 1.55mm 0; border-bottom: .3pt solid #e2e2e2; font-size: 8pt; }
+  .p-where li b { font-weight: 400; color: #000; }
+  .p-where li span { color: #888; font-size: 7.2pt; text-align: right; }
+  .p-strip { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 3mm; margin-top: 7mm; }
+  .p-strip figure { margin: 0; }
+  .p-strip img { height: 40mm; }
+  .p-strip figcaption { position: static; margin-top: 1.6mm; color: #888; text-shadow: none; font-size: 5.5pt; }
+  .p-why .p-hero { height: 118mm; }
+
+  .p-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 9mm; font-size: 9pt; line-height: 1.65; color: #333; margin-bottom: 7mm; }
   .p-cols p { margin: 0; }
-  .p-places { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6mm; margin: 9mm 0 8mm; padding-top: 5mm; border-top: .5pt solid #000; font-size: 7.5pt; line-height: 1.5; color: #555; }
-  .p-places b, .p-reasons b { display: block; font-family: var(--font-head); font-stretch: 125%; font-variation-settings: "wdth" 125; font-weight: 400; text-transform: uppercase; letter-spacing: .16em; font-size: 7.5pt; color: #000; margin-bottom: 2pt; }
-  .p-strip { display: grid; grid-template-columns: 1.2fr 1.2fr 1fr; gap: 3mm; height: 40mm; }
-
-  .p-why { display: grid; grid-template-columns: 74mm 1fr; }
-  .p-why .p-side { margin: 0; height: 296.5mm; }
-  .p-why .p-side img { object-position: 50% 30%; }
-  .p-why .p-in { padding: 24mm 16mm 0 14mm; }
-  .p-lead { font-size: 10.5pt; line-height: 1.6; color: #222; margin: 0 0 9mm; }
-  .p-reasons { list-style: none; margin: 0; padding: 0; counter-reset: r; }
-  .p-reasons li { counter-increment: r; position: relative; padding: 4.2mm 0 4.2mm 11mm; border-top: .4pt solid #ccc; font-size: 8.5pt; line-height: 1.5; color: #444; }
-  .p-reasons li::before { content: "0" counter(r); position: absolute; left: 0; top: 4.4mm; font-size: 7pt; letter-spacing: .12em; color: #8a7663; }
-  .p-quote { margin: 10mm 0 0; padding-top: 6mm; border-top: .6pt solid #000; font-size: 11pt; line-height: 1.5; font-style: italic; color: #000; }
+  .p-reasons b { display: block; font-family: var(--font-head); font-stretch: 125%; font-variation-settings: "wdth" 125; font-weight: 400; text-transform: uppercase; letter-spacing: .16em; font-size: 7.5pt; color: #000; margin-bottom: 1.5pt; }
+  .p-reasons { list-style: none; margin: 0; padding: 0; counter-reset: r; display: grid; grid-template-columns: 1fr 1fr; column-gap: 9mm; }
+  .p-reasons li { counter-increment: r; position: relative; padding: 3.6mm 0 3.6mm 9mm; border-top: .4pt solid #ccc; font-size: 8pt; line-height: 1.5; color: #444; }
+  .p-reasons li::before { content: "0" counter(r); position: absolute; left: 0; top: 3.8mm; font-size: 7pt; letter-spacing: .12em; color: #8a7663; }
+  .p-quote { margin: 8mm 0 0; padding-top: 5mm; border-top: .6pt solid #000; font-size: 11pt; line-height: 1.5; font-style: italic; color: #000; }
 }
 
 /* ------------------------------------------------ responsivo */
