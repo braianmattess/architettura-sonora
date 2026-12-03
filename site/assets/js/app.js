@@ -248,7 +248,7 @@
     h += step("Cor", `${cur.col.name}`, `<div class="colors">${v.colors.map(c => {
       const ci = colorInfo(c.code, c.color);
       const bg = ci.img ? `background-image:url(${ci.img});background-color:${ci.hex}` : `background:${v.line === "aluminum" ? "#1b1b1b" : ci.hex}`;
-      return `<button class="color ${c.code === S.color ? "on" : ""}" data-color="${esc(c.code)}" title="${esc(c.code)}"><span style="${bg}"></span><small>${esc(ci.name)}</small></button>`;
+      return `<button class="color ${c.code === S.color ? "on" : ""}" data-color="${esc(c.code)}" title="${esc(ci.name)}" aria-label="${esc(ci.name)}"><span style="${bg}"></span></button>`;
     }).join("")}</div>${(C.colors[(v.colors.find(c => c.code === S.color) || {}).color] || {}).note ? `<p class="note" style="margin-top:12px">${esc(C.colors[(v.colors.find(c => c.code === S.color) || {}).color].note)}</p>` : ""}${v.line === "premium" ? `<p class="note" style="margin-top:12px">Pedras premium são escolhidas com o cliente. A pré-visualização é apenas indicativa.</p>` : ""}`);
 
     // 5. acabamentos visuais
