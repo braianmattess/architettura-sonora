@@ -173,18 +173,42 @@ function smallCylinder({ D, H, B }) {
   };
 }
 // Sphere 360: esfera sobre anel de 3 pernas e prato com deflector
-function sphere({ D, H }) {
+// (foto de fábrica: aro inferior chato, piso + deflector côncavo no material do corpo,
+//  3 pernas chatas inclinadas até o aro superior, onde a esfera se apoia sobre um copo escuro)
+function band(dOut, h, t, y, mat) {            // aro chato (fita de metal)
+  const ro = dOut / 2, ri = ro - t;
+  const pts = [[ri, y], [ro, y], [ro, y + h], [ri, y + h], [ri, y]].map(([r, yy]) => new THREE.Vector2(r * CM, yy * CM));
+  mat.side = THREE.DoubleSide;                   // perfil fechado: garante as faces internas do aro
+  return mesh(new THREE.LatheGeometry(pts, 160), mat);
+}
+function flatBar(r1, y1, r2, y2, a, w, t, mat) {   // perna chata no plano radial do ângulo a
+  const p1 = new THREE.Vector3(Math.cos(a) * r1, y1, Math.sin(a) * r1), p2 = new THREE.Vector3(Math.cos(a) * r2, y2, Math.sin(a) * r2);
+  const dir = p2.clone().sub(p1), len = dir.length(); dir.normalize();
+  const xA = new THREE.Vector3(-Math.sin(a), 0, Math.cos(a)), zA = new THREE.Vector3().crossVectors(xA, dir);
+  const o = mesh(new THREE.BoxGeometry(w * CM, len * CM, t * CM), mat);
+  o.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(xA, dir, zA));
+  o.position.copy(p1.add(p2).multiplyScalar(.5 * CM));
+  return o;
+}
+function sphere({ D }) {
   return (sp) => {
-    const g = new THREE.Group(), met = metalMat(sp.base, sp.baseRal), R = D / 2;
-    const dish = D * 1.12, ringD = D * .56, ringY = 22;
-    const pts = [new THREE.Vector2(0, 0), new THREE.Vector2(dish / 2 * CM, 0), new THREE.Vector2(dish / 2 * CM, 1.6 * CM), new THREE.Vector2((dish / 2 - .6) * CM, 1.6 * CM), new THREE.Vector2((dish / 2 - 2) * CM, .9 * CM), new THREE.Vector2(0, .9 * CM)];
-    g.add(mesh(new THREE.LatheGeometry(pts, 128), met));
-    g.add(ring(ringD, .5, met, ringY));
-    for (let i = 0; i < 3; i++) { const a = i * Math.PI * 2 / 3 + Math.PI / 2; g.add(rod(Math.cos(a) * ringD / 2, ringY, Math.sin(a) * ringD / 2, Math.cos(a) * (dish / 2 - 1.2), 1.4, Math.sin(a) * (dish / 2 - 1.2), .45, met)); }
-    const defl = cone(D * .42, 9, bodyMat(sp.material, D * 1.3, 9)); defl.position.y = .9 * CM; g.add(defl);
-    const sg = new THREE.SphereGeometry(R * CM, 160, 96);
-    const s = mesh(sg, bodyMat(sp.material, Math.PI * D, Math.PI * D / 2));
-    s.position.y = (ringY + Math.sqrt(R * R - (ringD / 2) ** 2) + .4) * CM; g.add(s);
+    const g = new THREE.Group(), met = metalMat(sp.base, sp.baseRal), R = D / 2, body = bodyMat(sp.material);
+    const outD = D * 1.1, topD = D * .7, topY = 20.4, bh = 1.4;
+    g.add(band(outD, bh, .7, 0, met));                                          // aro inferior
+    g.add(disc(outD - 1.6, .7, body, .1));                                      // piso no material do corpo
+    const pts = [];                                                             // deflector côncavo (ponta fina)
+    for (let i = 0; i <= 40; i++) { const t = i / 40; pts.push(new THREE.Vector2(((outD / 2 - 1.2) * Math.pow(1 - t, 1.75) + .05) * CM, (.8 + t * 14.5) * CM)); }
+    g.add(mesh(new THREE.LatheGeometry(pts, 128), body));
+    g.add(band(topD, bh, .8, topY, met));                                       // aro superior
+    g.add(band(topD * .9, 1.1, .5, topY - 1.3, met));                           // copo sob a esfera
+    g.add(disc(topD * .86, .3, met, topY - 1.3));
+    for (let i = 0; i < 3; i++) {
+      const a = i * Math.PI * 2 / 3 - Math.PI / 2;                              // uma perna atrás, duas na frente
+      g.add(flatBar(outD / 2 - .35, .2, topD / 2 - .4, topY + bh / 2, a, 1.3, .55, met));
+    }
+    const s = mesh(new THREE.SphereGeometry(R * CM, 160, 96), body);
+    const rIn = topD / 2 - .8;
+    s.position.y = (topY + bh + Math.sqrt(R * R - rIn * rIn) - .2) * CM; g.add(s);
     return g;
   };
 }
