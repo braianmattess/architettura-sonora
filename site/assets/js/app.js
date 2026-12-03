@@ -353,7 +353,7 @@
                   save(d) { localStorage.setItem(KEY, JSON.stringify(d)); } };
   let Q = store.load();
   // miniaturas 3D: itens salvos com a versão antiga (enquadramento cortado) são refeitos uma vez
-  const SNAP_V = 4;
+  const SNAP_V = 5;
   async function refreshSnaps() {
     const old = Q.items.filter(i => i.spec && AS3D.has(i.spec.fam) && i.spec.snapV !== SNAP_V);
     if (!old.length || refreshSnaps.busy) return;
