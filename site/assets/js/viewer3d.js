@@ -233,6 +233,7 @@ function spherina({ D }) {
     const curve = new THREE.CatmullRomCurve3([[0, R, 0], [0, R + 14, 1.2], [.8, R + 30, -1], [0, R + 60, 0]].map(p => new THREE.Vector3(...p).multiplyScalar(CM)));
     const cab = mesh(new THREE.TubeGeometry(curve, 64, .32 * CM, 12), new THREE.MeshStandardMaterial({ color: "#111", roughness: .6 }), false);
     cab.userData.cable = true; g.add(cab);   // cabo some na miniatura (peça maior e centralizada)
+    const rose = disc(9, 1.4, metalMat("black"), R + 60 - 1.4); rose.userData.cable = true; g.add(rose);   // florão no teto: o cabo sai só daqui
     g.add(disc(2.4, 1.2, metalMat("black"), R - .2));
     g.userData.hanging = true;
     return g;
@@ -566,10 +567,31 @@ const AS3D = {
     });
     // espera as amostras de material carregarem (o arquivo precisa das imagens)
     for (let t = 0; t < 50 && maps.some(m => !m.image || (m.image.complete === false)); t++) await new Promise(r => setTimeout(r, 100));
+    // peças com vários materiais (corpo + tampas) viram uma malha por material (o formato do iPhone exige)
+    const multi = []; g.traverse(o => { if (o.isMesh && Array.isArray(o.material)) multi.push(o); });
+    multi.forEach(o => {
+      const geo = o.geometry, idx = geo.index;
+      geo.groups.forEach(gr => {
+        const m = o.material[gr.materialIndex]; if (!m || !idx) return;
+        const part = geo.clone(); part.clearGroups(); part.setIndex(Array.from(idx.array.slice(gr.start, gr.start + gr.count)));
+        const p = new THREE.Mesh(part, m); p.position.copy(o.position); p.quaternion.copy(o.quaternion); p.scale.copy(o.scale);
+        o.parent.add(p);
+      });
+      o.parent.remove(o);
+    });
+    // ponto de fixação: chão = base da peça · parede = placa (frente em +z) · teto = topo (cabo/florão)
+    const wall = ["icarus-multiwall", "daedalus"].includes(spec.fam), ceiling = !wall && !!g.userData.hanging;
+    const root = new THREE.Group(); root.add(g);
+    if (ceiling) g.position.y = -new THREE.Box3().setFromObject(g).max.y;
+    root.updateMatrixWorld(true);
     const { GLTFExporter } = await import("three/addons/exporters/GLTFExporter.js");
-    const buf = await new GLTFExporter().parseAsync(g, { binary: true, maxTextureSize: 1024 });
-    const wall = ["icarus-multiwall", "daedalus"].includes(spec.fam);
-    return { blob: new Blob([buf], { type: "model/gltf-binary" }), placement: wall ? "wall" : "floor" };
+    const { USDZExporter } = await import("three/addons/exporters/USDZExporter.js");
+    const buf = await new GLTFExporter().parseAsync(root, { binary: true, maxTextureSize: 1024 });
+    const usdz = await new USDZExporter().parseAsync(root, {
+      ar: { anchoring: { type: "plane" }, planeAnchoring: { alignment: wall ? "vertical" : "horizontal" } },
+      includeAnchoringProperties: true, quickLookCompatible: true, maxTextureSize: 1024 });
+    return { blob: new Blob([buf], { type: "model/gltf-binary" }), usdz: new Blob([usdz], { type: "model/vnd.usdz+zip" }),
+             placement: wall ? "wall" : ceiling ? "ceiling" : "floor" };
   },
   async snapshot(spec, w = 420, h = 520) {
     if (!renderer) init();

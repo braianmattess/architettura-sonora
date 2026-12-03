@@ -573,12 +573,14 @@
     try {
       await import(MV_SRC);
       await customElements.whenDefined("model-viewer");
-      const { blob, placement } = await AS3D.exportGLB(spec("ar"));
-      if (mv) { URL.revokeObjectURL(mv.src); mv.remove(); }
+      const { blob, usdz, placement } = await AS3D.exportGLB(spec("ar"));
+      if (mv) { URL.revokeObjectURL(mv.src); URL.revokeObjectURL(mv.getAttribute("ios-src")); mv.remove(); }
       mv = document.createElement("model-viewer");
       mv.className = "ar-mv";
       mv.setAttribute("ar", ""); mv.setAttribute("ar-modes", "webxr quick-look scene-viewer");
-      mv.setAttribute("ar-scale", "fixed"); mv.setAttribute("ar-placement", placement);
+      // iPhone: arquivo próprio com a fixação certa (parede na vertical, teto pelo florão, chão pela base)
+      mv.setAttribute("ios-src", URL.createObjectURL(usdz));
+      mv.setAttribute("ar-scale", "fixed"); mv.setAttribute("ar-placement", placement === "wall" ? "wall" : "floor");
       mv.setAttribute("alt", fam().name);
       const loaded = new Promise((ok, bad) => { mv.addEventListener("load", ok, { once: true }); mv.addEventListener("error", bad, { once: true }); });
       mv.src = URL.createObjectURL(blob);
@@ -586,7 +588,9 @@
       await loaded;
       if (!mv.canActivateAR) { arMsg("Este aparelho ou navegador não abre a realidade aumentada. No iPhone, use o Safari; no Android, o Chrome."); return; }
       arMsg(placement === "wall"
-        ? "Pronto. Aponte a câmera para a parede e toque para posicionar a peça em tamanho real."
+        ? "Pronto. Aponte a câmera para a parede, mova o celular devagar e toque para fixar a peça em tamanho real."
+        : placement === "ceiling"
+        ? "Pronto. Aponte a câmera para o teto, mova o celular devagar e toque para pendurar a peça em tamanho real."
         : "Pronto. Aponte a câmera para o chão, mova o celular devagar e toque para posicionar a peça em tamanho real. Arraste para mover e gire com dois dedos.");
       go.disabled = false;
     } catch (e) {
