@@ -146,7 +146,7 @@ function ring(d, tube, mat, y) { const o = mesh(new THREE.TorusGeometry(d / 2 * 
 //  e deflector de perfil côncavo com ponta fina; no Big o deflector é no material do corpo)
 function cylinder({ D, H, B, coneBody = false }) {
   return (sp) => {
-    const g = new THREE.Group(), met = metalMat(sp.base, sp.baseRal), t = coneBody ? 2.8 : 1.5, pl = coneBody ? 1.1 : .8, gap = B - t - pl;   // Big: plinto grosso; demais: chapa fina
+    const g = new THREE.Group(), met = metalMat(sp.base, sp.baseRal), t = 1.5, pl = .8, gap = B - t - pl;   // chapa fina embaixo e prato fino sob o corpo
     g.add(disc(D, t, met, 0));                                      // plinto
     g.add(disc(D, pl, met, B - pl));                                // prato sob o corpo
     for (let i = 0; i < 4; i++) {                                   // barras chatas
