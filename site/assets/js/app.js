@@ -349,12 +349,22 @@
   const store = { load() { try { return JSON.parse(localStorage.getItem(KEY)) || { items: [], client: {} }; } catch { return { items: [], client: {} }; } },
                   save(d) { localStorage.setItem(KEY, JSON.stringify(d)); } };
   let Q = store.load();
+  // miniaturas 3D: itens salvos com a versão antiga (enquadramento cortado) são refeitos uma vez
+  const SNAP_V = 2;
+  async function refreshSnaps() {
+    const old = Q.items.filter(i => i.spec && AS3D.has(i.spec.fam) && i.spec.snapV !== SNAP_V);
+    if (!old.length || refreshSnaps.busy) return;
+    refreshSnaps.busy = true;
+    for (const i of old) { try { i.spec.snap = await AS3D.snapshot(i.spec); i.spec.snapV = SNAP_V; } catch (e) { console.warn(e); } }
+    store.save(Q); renderCart(); draw.lastFam = null; draw();   // volta o palco para a peça atual
+    refreshSnaps.busy = false;
+  }
 
   function toast(t) { const el = $("#toast"); el.textContent = t; el.classList.add("show"); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove("show"), 2200); }
 
   $("#add").addEventListener("click", async () => {
     const cur = current(), sp = spec(null);
-    if (window.AS3D && AS3D.has(sp.fam)) { try { sp.snap = await AS3D.snapshot(sp); } catch (e) { console.warn(e); } }
+    if (window.AS3D && AS3D.has(sp.fam)) { try { sp.snap = await AS3D.snapshot(sp); sp.snapV = SNAP_V; } catch (e) { console.warn(e); } }
     Q.items.push({
       id: Date.now().toString(36), fam: cur.f.key, name: cur.f.name, category: cur.f.category,
       version: cur.v.version, line: C.lines[cur.v.line] || cur.v.line, units: cur.v.units,
@@ -550,7 +560,7 @@
   // ------------------------------------------------------------ início
   setFamily(location.hash.slice(1));
   renderCart();
-  addEventListener("as3d-ready", () => { if (AS3D.has(S.fam)) { draw.lastFam = null; draw(); } });
-  if (window.AS3D) draw();
+  addEventListener("as3d-ready", () => { if (AS3D.has(S.fam)) { draw.lastFam = null; draw(); } setTimeout(refreshSnaps, 600); });
+  if (window.AS3D) { draw(); setTimeout(refreshSnaps, 600); }
   addEventListener("resize", () => document.documentElement.style.setProperty("--panel-w", $("#panel").getBoundingClientRect().width + "px"));
 })();

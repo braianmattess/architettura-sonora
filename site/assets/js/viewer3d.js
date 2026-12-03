@@ -231,7 +231,8 @@ function spherina({ D }) {
     for (let i = 0; i < 3; i++) { const a = i * Math.PI * 2 / 3 + Math.PI / 2, r = bw * .42; g.add(rod(Math.cos(a) * r, bowlY + .6, Math.sin(a) * r, Math.cos(a) * r, -cut, Math.sin(a) * r, .22, met)); }
     // cabo
     const curve = new THREE.CatmullRomCurve3([[0, R, 0], [0, R + 14, 1.2], [.8, R + 30, -1], [0, R + 60, 0]].map(p => new THREE.Vector3(...p).multiplyScalar(CM)));
-    g.add(mesh(new THREE.TubeGeometry(curve, 64, .32 * CM, 12), new THREE.MeshStandardMaterial({ color: "#111", roughness: .6 }), false));
+    const cab = mesh(new THREE.TubeGeometry(curve, 64, .32 * CM, 12), new THREE.MeshStandardMaterial({ color: "#111", roughness: .6 }), false);
+    cab.userData.cable = true; g.add(cab);   // cabo some na miniatura (peça maior e centralizada)
     g.add(disc(2.4, 1.2, metalMat("black"), R - .2));
     g.userData.hanging = true;
     return g;
@@ -539,8 +540,25 @@ const AS3D = {
     const prev = { model, curId, curKey, size: renderer.getSize(new THREE.Vector2()), aspect: camera.aspect, pos: camera.position.clone(), tgt: controls.target.clone() };
     setModel(spec);
     await new Promise(r => setTimeout(r, 350));          // texturas
-    renderer.setSize(w, h, false); camera.aspect = w / h; frame(false); renderer.render(scene, camera);
-    const url = renderer.domElement.toDataURL("image/webp", .86);
+    // renderiza quadrado e com folga (a peça nunca sai cortada), sem o cabo das peças suspensas
+    const S = 1000, hidden = [];
+    model.traverse(o => { if (o.userData.cable && o.visible) { o.visible = false; hidden.push(o); } });
+    renderer.setSize(S, S, false); camera.aspect = 1; frame(false);
+    camera.position.sub(controls.target).multiplyScalar(1.35).add(controls.target); camera.updateProjectionMatrix();
+    renderer.render(scene, camera);
+    hidden.forEach(o => o.visible = true);
+    // recorta pelo conteúdo (peça + sombra) e centraliza na miniatura com margem igual para todas as peças
+    const src = document.createElement("canvas"); src.width = src.height = S;
+    const sx = src.getContext("2d", { willReadFrequently: true }); sx.drawImage(renderer.domElement, 0, 0, S, S);
+    const px = sx.getImageData(0, 0, S, S).data;
+    let x0 = S, y0 = S, x1 = 0, y1 = 0;
+    for (let y = 0; y < S; y += 2) for (let x = 0; x < S; x += 2) if (px[(y * S + x) * 4 + 3] > 24) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+    const out = document.createElement("canvas"); out.width = w; out.height = h;
+    if (x1 > x0) {
+      const bw = x1 - x0 + 2, bh = y1 - y0 + 2, pad = .1, k = Math.min(w * (1 - 2 * pad) / bw, h * (1 - 2 * pad) / bh);
+      out.getContext("2d").drawImage(src, x0, y0, bw, bh, (w - bw * k) / 2, (h - bh * k) / 2, bw * k, bh * k);
+    }
+    const url = out.toDataURL("image/webp", .9);
     renderer.setSize(prev.size.x, prev.size.y, false); camera.aspect = prev.aspect; camera.updateProjectionMatrix();
     camera.position.copy(prev.pos); controls.target.copy(prev.tgt); requestRender();
     return url;
