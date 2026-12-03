@@ -420,7 +420,67 @@
     const c = Q.client, { t, consult } = totals();
     const cl = [["Cliente", c.cliente], ["Empresa / arquiteto", c.empresa], ["Projeto", c.projeto], ["Contato", c.contato], ["Responsável", c.vendedor], ["Validade", c.validade || "15 dias"]]
       .filter(x => x[1]).map(([k, v]) => `<div><span>${k}</span>${esc(v)}</div>`).join("");
-    $("#print-area").innerHTML = `
+    const H = "assets/img/home/";
+    const forWho = [c.cliente, c.empresa].filter(Boolean).map(esc).join(" · ");
+    const intro = `
+      <section class="p-page p-cover">
+        <img class="p-bg" src="${H}col-spheres-toscana.jpg" alt="">
+        <div class="p-shade"></div>
+        <img class="p-cover-logo" src="assets/img/logo/logo-branco.png" alt="Architettura Sonora">
+        <div class="p-cover-txt">
+          <p class="p-eyebrow">Proposta comercial</p>
+          <h1>Onde a arquitetura<br>encontra o som.</h1>
+          <span class="p-rule"></span>
+          <div class="p-cover-meta">
+            ${forWho ? `<div><span>Preparada para</span>${forWho}</div>` : ""}
+            ${c.projeto ? `<div><span>Projeto</span>${esc(c.projeto)}</div>` : ""}
+            <div><span>Cotação</span>${num} · ${now.toLocaleDateString("pt-BR")}</div>
+          </div>
+        </div>
+        <p class="p-cover-foot">Crafted by Sound · Made in Italy · B&amp;C Group</p>
+      </section>
+
+      <section class="p-page p-intro">
+        <figure class="p-hero"><img src="${H}spa-piscina.jpg" alt=""></figure>
+        <div class="p-in">
+          <p class="p-eyebrow">Onde a Architettura Sonora está</p>
+          <h2>Na interseção entre design e tecnologia</h2>
+          <div class="p-cols">
+            <p>A Architettura Sonora muda a perspectiva sobre o som. Combinamos som e espaço de forma intuitiva e inspiradora, porque ouvir deve ser uma experiência que cativa todos os sentidos e transforma a maneira como vivemos nossos ambientes.</p>
+            <p>Cada peça nasce da sinergia entre design inovador e os melhores materiais: criada não apenas para soar requintada, mas para completar o espaço com beleza. Não se trata de preencher ambientes com som, e sim de aprimorar a maneira como vivemos, trabalhamos e relaxamos.</p>
+          </div>
+          <div class="p-places">
+            <div><b>Residências</b>Salas, terraços, jardins e áreas de piscina.</div>
+            <div><b>Hotéis &amp; spas</b>Lobbies, suítes, áreas de bem-estar e piscinas.</div>
+            <div><b>Gastronomia</b>Restaurantes, bares, lounges e rooftops.</div>
+            <div><b>Corporativo</b>Showrooms, escritórios e espaços de evento.</div>
+          </div>
+          <div class="p-strip">
+            <img src="${H}col-cubes-lobby.jpg" alt=""><img src="${H}col-daedalus-mar.jpg" alt=""><img src="${H}jardim-cube.jpg" alt="">
+          </div>
+        </div>
+        <p class="p-pg">02</p>
+      </section>
+
+      <section class="p-page p-why">
+        <figure class="p-side"><img src="${H}manifesto-multiwall.jpg" alt=""></figure>
+        <div class="p-in">
+          <p class="p-eyebrow">Por que escolher</p>
+          <h2>Architettura Sonora</h2>
+          <p class="p-lead">A personalização é a essência do nosso trabalho: cada cliente adapta a experiência sonora às demandas acústicas e estéticas do seu espaço.</p>
+          <ol class="p-reasons">
+            <li><b>Materiais nobres</b>Concreto, mármore, travertino e pedras naturais, trabalhados à mão.</li>
+            <li><b>Áudio profissional</b>Engenharia B&amp;C Group: precisão e profundidade mesmo em volumes intensos.</li>
+            <li><b>Feito sob medida</b>Material, cor, tratamento e acabamentos metálicos definidos para cada projeto.</li>
+            <li><b>Indoor &amp; outdoor</b>Peças pensadas para viver dentro e fora de casa, com liberdade de posicionamento.</li>
+            <li><b>Design que integra</b>Objetos de arquitetura, nunca caixas acústicas: o som passa a fazer parte do espaço.</li>
+            <li><b>Made in Italy</b>Herança artesanal italiana, peça por peça.</li>
+          </ol>
+          <p class="p-quote">Paisagens sonoras que não são apenas ouvidas, mas sentidas, projetadas em torno de você.</p>
+        </div>
+        <p class="p-pg">03</p>
+      </section>`;
+    $("#print-area").innerHTML = intro + `
       <div class="p-head"><img src="assets/img/logo/logo-preto.png" alt="Architettura Sonora">
         <div class="meta">Cotação <b>${num}</b><br>${now.toLocaleDateString("pt-BR")}<br>Tabela ${esc(C.source.replace(/\.xlsx$/i, ""))}</div></div>
       <p class="p-title">Cotação</p>

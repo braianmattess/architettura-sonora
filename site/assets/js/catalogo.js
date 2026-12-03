@@ -1,6 +1,6 @@
 /* Gerado por ferramentas/gerar_catalogo.py — não editar à mão */
 window.AS_CATALOG = {
- "generated": "2026-12-02",
+ "generated": "2026-12-03",
  "source": "AS BR PriceList 2026-08-20 · Consumidor",
  "colors": {
   "CN": {
