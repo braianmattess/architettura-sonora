@@ -142,15 +142,21 @@ function disc(d, h, mat, y = 0, seg = 96) { const o = mesh(new THREE.CylinderGeo
 function ring(d, tube, mat, y) { const o = mesh(new THREE.TorusGeometry(d / 2 * CM, tube * CM, 16, 128), mat); o.rotation.x = Math.PI / 2; o.position.y = y * CM; return o; }
 
 // cilindros: corpo sobre gaiola de 4 hastes com deflector cônico
-function cylinder({ D, H, B }) {
+// (foto de fábrica: plinto grosso e chato, 4 barras chatas junto à borda, prato fino sob o corpo
+//  e deflector de perfil côncavo com ponta fina; no Big o deflector é no material do corpo)
+function cylinder({ D, H, B, coneBody = false }) {
   return (sp) => {
-    const g = new THREE.Group(), met = metalMat(sp.base, sp.baseRal);
-    g.add(disc(D * .98, 1.2, met, 0));                              // base
-    g.add(ring(D * .93, .55, met, 1.0));
-    g.add(ring(D * .99, .5, met, B - .6));                          // anel superior
-    g.add(disc(D * .99, .8, met, B - 1.1));
-    for (let i = 0; i < 4; i++) { const a = Math.PI / 4 + i * Math.PI / 2, r = D * .44; g.add(rod(Math.cos(a) * r, 1, Math.sin(a) * r, Math.cos(a) * r, B - 1, Math.sin(a) * r, .55, met)); }
-    const c = cone(D * .74, B * .72, met); c.position.y = 1.2 * CM; g.add(c);
+    const g = new THREE.Group(), met = metalMat(sp.base, sp.baseRal), t = 2.8, pl = 1.1, gap = B - t - pl;
+    g.add(disc(D, t, met, 0));                                      // plinto
+    g.add(disc(D, pl, met, B - pl));                                // prato sob o corpo
+    for (let i = 0; i < 4; i++) {                                   // barras chatas
+      const a = Math.PI / 4 + i * Math.PI / 2, r = D / 2 - 1.3, w = 1.5;
+      const bar = mesh(new THREE.BoxGeometry(w * CM, gap * CM, w * CM), met);
+      bar.position.set(Math.cos(a) * r * CM, (t + gap / 2) * CM, Math.sin(a) * r * CM); bar.rotation.y = -a; g.add(bar);
+    }
+    const pts = [], r0 = D * .37, hc = gap * .8;                    // deflector côncavo
+    for (let i = 0; i <= 48; i++) { const s = i / 48; pts.push(new THREE.Vector2((r0 * Math.pow(1 - s, 1.6) + .05) * CM, (t + s * hc) * CM)); }
+    g.add(mesh(new THREE.LatheGeometry(pts, 128), coneBody ? bodyMat(sp.material) : met));
     const b = cylBody(D, H - B, sp.material); b.position.y = (B + (H - B) / 2) * CM; g.add(b);
     return g;
   };
@@ -428,7 +434,7 @@ const MODELS = {
   "small-cylinder": smallCylinder({ D: 22, H: 39.3, B: 14.7 }),
   "medium-cylinder": cylinder({ D: 24, H: 45, B: 15 }),        // sem ficha técnica: medida estimada
   "tall-cylinder": cylinder({ D: 22, H: 55, B: 14.7 }),
-  "big-cylinder": cylinder({ D: 27, H: 68, B: 18.3 }),
+  "big-cylinder": cylinder({ D: 27, H: 68, B: 18.3, coneBody: true }),
   "sphere-360": sphere({ D: 36 }),
   "spherina-air": spherina({ D: 30 }),
   "spherina-pluma": spherina({ D: 30 }),
