@@ -446,7 +446,7 @@
         <div class="p-in">
           <p class="p-eyebrow">Onde a Architettura Sonora está</p>
           <h2>Nos endereços mais exclusivos do mundo</h2>
-          <div class="p-stats"><div><b>30+</b>projetos</div><div><b>9</b>países</div><div><b>3</b>continentes</div></div>
+          <div class="p-stats"><div><b>Europa</b></div><div><b>Oriente Médio</b></div><div><b>Américas</b></div><div class="p-stats-note">Hotéis, resorts e residências</div></div>
           <div class="p-where">
             <div><h3>Itália</h3><ul>
               ${place("Belmond Hotel Cipriani", "Veneza")}
@@ -470,7 +470,7 @@
             </ul></div>
           </div>
           <div class="p-strip">
-            <figure><img src="${P}cipriani.jpg" alt=""><figcaption>Belmond Hotel Cipriani · Veneza</figcaption></figure>
+            <figure><img src="${P}four-seasons-firenze.jpg" alt=""><figcaption>Four Seasons Hotel · Florença</figcaption></figure>
             <figure><img src="${P}portinari.jpg" alt=""><figcaption>Palazzo Portinari-Salviati · Florença</figcaption></figure>
             <figure><img src="${P}four-seasons-beirut.jpg" alt=""><figcaption>Four Seasons Hotel · Beirute</figcaption></figure>
           </div>

@@ -386,6 +386,9 @@ details.tech[open] summary .plus { transform: rotate(45deg); }
   .p-in { padding: 11mm 18mm 0; }
   .p-intro h2, .p-why h2 { font-size: 15pt; line-height: 1.2; letter-spacing: .08em; margin-bottom: 6mm; }
   .p-stats { display: flex; gap: 14mm; padding: 4mm 0; border-top: .5pt solid #000; border-bottom: .4pt solid #ccc; margin-bottom: 6mm; font-size: 7pt; letter-spacing: .2em; text-transform: uppercase; color: #777; }
+  .p-stats { align-items: baseline; gap: 9mm; }
+  .p-stats-note { margin-left: auto; font-size: 6.5pt; white-space: nowrap; }
+  #print-area .p-stats b { white-space: nowrap; font-size: 8.5pt; letter-spacing: .2em; text-transform: uppercase; margin: 0; vertical-align: 0; }
   .p-stats b { font-family: var(--font-head); font-stretch: 125%; font-variation-settings: "wdth" 125; font-weight: 400; font-size: 16pt; letter-spacing: .04em; color: #000; margin-right: 2.5mm; vertical-align: -2pt; }
   .p-where { display: grid; grid-template-columns: 1fr 1fr; gap: 12mm; }
   .p-where h3 { font-family: var(--font-head); font-stretch: 125%; font-variation-settings: "wdth" 125; font-weight: 400; text-transform: uppercase; letter-spacing: .24em; font-size: 7pt; color: #8a7663; margin: 0 0 2mm; }
