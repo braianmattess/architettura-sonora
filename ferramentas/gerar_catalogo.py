@@ -390,7 +390,7 @@ def main(xlsx):
         pth = os.path.join(SITE, page)
         if os.path.exists(pth):
             t = open(pth, encoding="utf8").read()
-            t = re.sub(r'(assets/(?:js|css)/[a-z]+\.(?:js|css))(\?v=[^"]*)?"', rf'\1?v={ver}"', t)
+            t = re.sub(r'(assets/(?:js|css)/[a-z0-9]+\.(?:js|css))(\?v=[^"]*)?"', rf'\1?v={ver}"', t)
             open(pth, "w", encoding="utf8").write(t)
     print(f"{len(out)} famílias, {sum(len(f['variants']) for f in out)} versões, "
           f"{sum(len(f['options']) for f in out)} opcionais. Removidos: {len(removed)}")

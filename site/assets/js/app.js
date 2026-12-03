@@ -154,6 +154,7 @@
   // miniatura: foto real > foto recolorida (preenchida depois, assíncrona) > desenho
   const thumb = (sp, uid) => {
     const st = 'style="width:100%;height:100%;object-fit:contain"';
+    if (sp.snap) return `<img src="${sp.snap}" alt="" ${st}>`;
     if (sp.photo) return `<img src="${sp.photo}" alt="" ${st}>`;
     if (sp.fam && AS.hasBase(sp.fam)) return `<img data-compose="${uid}" alt="" ${st}>`;
     return AS.render(Object.assign({}, sp, { uid }));
@@ -191,7 +192,9 @@
     $("#st-code").textContent = [cur.col.code, ...cur.lines.map(l => l.code)].join(" · ");
     const sp = spec("stage");
     const token = (draw.token = (draw.token || 0) + 1);
-    if (sp.photo) {
+    if (window.AS3D && AS3D.has(f.key)) {
+      AS3D.show($("#st-svg"), sp);
+    } else if (sp.photo) {
       $("#st-svg").innerHTML = `<img class="real" src="${sp.photo}" alt="${esc(f.name)}"><span class="badge">Foto real</span>`;
     } else if (AS.hasBase(f.key)) {
       // mantém a imagem anterior até a nova ficar pronta (sem piscar)
@@ -347,8 +350,9 @@
 
   function toast(t) { const el = $("#toast"); el.textContent = t; el.classList.add("show"); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove("show"), 2200); }
 
-  $("#add").addEventListener("click", () => {
+  $("#add").addEventListener("click", async () => {
     const cur = current(), sp = spec(null);
+    if (window.AS3D && AS3D.has(sp.fam)) { try { sp.snap = await AS3D.snapshot(sp); } catch (e) { console.warn(e); } }
     Q.items.push({
       id: Date.now().toString(36), fam: cur.f.key, name: cur.f.name, category: cur.f.category,
       version: cur.v.version, line: C.lines[cur.v.line] || cur.v.line, units: cur.v.units,
@@ -546,5 +550,7 @@
   // ------------------------------------------------------------ início
   setFamily(location.hash.slice(1));
   renderCart();
+  addEventListener("as3d-ready", () => { if (AS3D.has(S.fam)) { draw.lastFam = null; draw(); } });
+  if (window.AS3D) draw();
   addEventListener("resize", () => document.documentElement.style.setProperty("--panel-w", $("#panel").getBoundingClientRect().width + "px"));
 })();
