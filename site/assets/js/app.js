@@ -211,6 +211,7 @@
     $("#ar-btn").hidden = !ar; $("#stage").classList.toggle("has-ar", ar);
     const lightOpt = opts.find(isLight), led = hasLed(f), lit = !!(lightOpt || led) && S.night;
     $("#led-btn").hidden = !(lightOpt || led);
+    $("#stage").classList.toggle("has-led", !!(lightOpt || led));
     $("#led-btn").setAttribute("aria-pressed", lit);
     $("#led-btn").classList.toggle("on", lit);
     $("#stage").classList.toggle("night", lit);

@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=202612041700">
+<link rel="stylesheet" href="assets/css/style.css?v=202612041800">
 </head>
 <body>
 
@@ -33,10 +33,6 @@
         <p class="eyebrow" id="st-cat" style="margin-bottom:.6em"></p>
         <h1 id="st-name"></h1>
         <div class="code" id="st-code"></div>      </div>
-      <button class="led-toggle" id="led-btn" type="button" hidden aria-pressed="false" aria-label="Acender a iluminação LED da peça">
-        <span class="led-dot" aria-hidden="true"></span>
-        <span class="led-txt"><span class="led-k">Iluminação</span><span class="led-v">LED 3000 K</span></span>
-      </button>
     </div>
     <div class="stage-svg" id="st-svg"></div>
     <div class="stage-bottom">
@@ -48,6 +44,10 @@
         <path d="M12 3 20 7.5v9L12 21l-8-4.5v-9L12 3Z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/>
       </svg>
       <span>AR</span>
+    </button>
+    <button class="led-toggle" id="led-btn" type="button" hidden aria-pressed="false" aria-label="Acender a iluminação LED da peça">
+      <span class="led-dot" aria-hidden="true"></span>
+      <span class="led-k">Iluminação</span>
     </button>
   </section>
 
@@ -83,6 +83,6 @@
 <script src="assets/js/compose.js?v=202612031526"></script>
 <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }</script>
 <script type="module" src="assets/js/viewer3d.js?v=202612041700"></script>
-<script src="assets/js/app.js?v=202612041700"></script>
+<script src="assets/js/app.js?v=202612041800"></script>
 </body>
 </html>

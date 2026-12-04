@@ -211,7 +211,8 @@ h3 { font-size: 13px; margin: 0 0 .6em; }
 .stage.night .stage-title .eyebrow, .stage.night .stage-svg .badge, .stage.night .small, .stage.night .ref-photo small { color: rgba(255,255,255,.5); }
 
 /* botão da iluminação LED */
-.led-toggle { flex: none; display: inline-flex; align-items: center; gap: 12px; padding: 10px 16px 10px 13px; cursor: pointer;
+/* canto de baixo do palco; no celular fica embaixo do botão AR */
+.led-toggle { position: absolute; right: 16px; bottom: 24px; z-index: 3; display: inline-flex; align-items: center; gap: 11px; padding: 0 18px 0 15px; height: 40px; cursor: pointer;
   background: rgba(255,255,255,.55); border: 1px solid rgba(20,20,20,.16); color: var(--ink); border-radius: 999px;
   backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); -webkit-tap-highlight-color: transparent;
   transition: background .6s var(--ease), border-color .6s var(--ease), color .6s var(--ease), box-shadow .6s var(--ease); }
@@ -219,9 +220,9 @@ h3 { font-size: 13px; margin: 0 0 .6em; }
 .led-toggle:hover { border-color: rgba(20,20,20,.45); }
 .led-dot { position: relative; width: 9px; height: 9px; border-radius: 50%; border: 1px solid currentColor; opacity: .7;
   transition: background .6s var(--ease), box-shadow .6s var(--ease), border-color .6s var(--ease), opacity .6s; }
-.led-txt { display: grid; gap: 3px; text-align: left; line-height: 1; }
-.led-k { font-family: var(--font-head); font-stretch: 125%; font-variation-settings: "wdth" 125; text-transform: uppercase; letter-spacing: .26em; font-size: 9.5px; }
-.led-v { font-size: 9px; letter-spacing: .16em; text-transform: uppercase; opacity: .55; }
+.led-k { font-family: var(--font-head); font-stretch: 125%; font-variation-settings: "wdth" 125; text-transform: uppercase; letter-spacing: .26em; font-size: 9.5px; line-height: 1; }
+.stage.has-led .stage-bottom, .stage.has-led.has-ar .stage-bottom { padding-right: 190px; }
+.stage.has-led .ar-btn { bottom: 76px; }
 .led-toggle.on { background: rgba(255,255,255,.04); border-color: rgba(213,190,168,.55); color: var(--beige);
   box-shadow: 0 0 0 1px rgba(255,190,120,.06), 0 0 28px rgba(255,170,90,.16); }
 .led-toggle.on:hover { border-color: rgba(213,190,168,.9); }
