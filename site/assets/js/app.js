@@ -63,6 +63,7 @@
 
   const VISUAL = ["body", "metal", "base", "legs", "cover", "glass"];
   const isLight = o => /LIGHTING MOOD/i.test(o.desc);
+  const hasLed = f => !!(window.AS3D && AS3D.hasLed && AS3D.hasLed(f.key));   // peças com fita de LED (3000 K) sob o corpo
   const isVisual = o => (VISUAL.includes(o.group) && (o.group !== "base" || o.finish)) || isLight(o);
 
   function famOptions(f) {
@@ -138,6 +139,7 @@
       uid, fam: f.key, shape: f.shape, material: mat, photo: matchPhoto(cc),
       metal: fin("metal"), base: fin("base"), legs: fin("legs"), cover: fin("cover"),
       ral: S.ral, baseRal: S.baseRal, glassFlat: !!S.sel.glass, light,
+      led: uid === "stage" && S.night && hasLed(f),
     };
   }
 
@@ -207,10 +209,11 @@
     draw.lastFam = f.key;
     const ar = TOUCH && !!window.AS3D && AS3D.has(f.key);
     $("#ar-btn").hidden = !ar; $("#stage").classList.toggle("has-ar", ar);
-    const lightOpt = opts.find(isLight);
-    $("#daynight").hidden = !lightOpt;
-    $("#stage").classList.toggle("night", !!lightOpt && S.night);
-    $("#daynight").querySelectorAll(".chip").forEach(b => b.classList.toggle("on", (b.dataset.mode === "night") === S.night));
+    const lightOpt = opts.find(isLight), led = hasLed(f), lit = !!(lightOpt || led) && S.night;
+    $("#led-btn").hidden = !(lightOpt || led);
+    $("#led-btn").setAttribute("aria-pressed", lit);
+    $("#led-btn").classList.toggle("on", lit);
+    $("#stage").classList.toggle("night", lit);
     const photo = (v.colors.find(c => c.code === S.color) || {}).photo || v.photo;
     $("#st-ref").innerHTML = photo ? `<img src="${photo}" alt=""><small>Foto de referência da linha ${esc(C.lines[v.line] || v.line)}. A cor exata segue a amostra escolhida.</small>` : "";
     $("#st-note").textContent = f.pairsOnly || v.units > 1 ? `Preço por ${v.units === 2 ? "par" : "conjunto de " + v.units}.` : "";
@@ -344,7 +347,7 @@
     if (e.target.id === "qty") { S.qty = Math.max(1, parseInt(e.target.value) || 1); const cur = current(); $("#sum-total").innerHTML = `<b>${esc(fam().name)} · ${esc(cur.col.name)}</b>${S.qty} × ${brl(cur.unit)} · total ${brl(cur.unit == null ? null : cur.unit * S.qty)}`; }
   });
   $("#panel").addEventListener("change", e => { if (e.target.dataset.ral) draw(); });
-  $("#daynight").addEventListener("click", e => { const b = e.target.closest(".chip"); if (!b) return; S.night = b.dataset.mode === "night"; draw(); });
+  $("#led-btn").addEventListener("click", () => { S.night = !S.night; draw(); });
   addEventListener("hashchange", () => { const k = location.hash.slice(1); if (FAM[k] && k !== S.fam) setFamily(k); });
 
   // ------------------------------------------------------------ orçamento

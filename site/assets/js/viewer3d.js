@@ -158,6 +158,8 @@ function cylinder({ D, H, B, coneBody = false }) {
     for (let i = 0; i <= 48; i++) { const s = i / 48; pts.push(new THREE.Vector2((r0 * Math.pow(1 - s, 1.6) + .05) * CM, (t + s * hc) * CM)); }
     g.add(mesh(new THREE.LatheGeometry(pts, 128), coneBody ? bodyMat(sp.material) : met));
     const b = cylBody(D, H - B, sp.material); b.position.y = (B + (H - B) / 2) * CM; g.add(b);
+    // LED: anel sob o prato do corpo, iluminando o deflector e a base
+    g.userData.led = { y: B - pl - .15, r: D * .34, pool: D * 2.1, cam: B * .45 };
     return g;
   };
 }
@@ -216,6 +218,8 @@ function sphere({ D }) {
     const s = mesh(new THREE.SphereGeometry(R * CM, 160, 96), body);
     const rIn = topD / 2 - .8;
     s.position.y = (topY + bh + Math.sqrt(R * R - rIn * rIn) - .2) * CM; g.add(s);
+    // LED: anel sob o copo da esfera, iluminando o deflector, o piso e o chão
+    g.userData.led = { y: topY - 1.45, r: topD * .36, pool: D * 1.8, cam: topY * .45 };
     return g;
   };
 }
@@ -243,6 +247,8 @@ function spherina({ D }) {
     const rose = disc(9, 1.4, metalMat("black"), R + 60 - 1.4); rose.userData.cable = true; g.add(rose);   // florão no teto: o cabo sai só daqui
     g.add(disc(2.4, 1.2, metalMat("black"), R - .2));
     g.userData.hanging = true;
+    // LED: aro de luz na borda de baixo da cúpula, iluminando o prato e o deflector
+    g.userData.led = { y: -cut - .12, r: rimR * .86, cam: -cut - 3 };
     return g;
   };
 }
@@ -258,6 +264,8 @@ function cube({ W, Hb, B }) {
     const pyr = mesh(new THREE.ConeGeometry(W * .38 * Math.SQRT2 * CM, B * .62 * CM, 4, 1), met);
     pyr.rotation.y = Math.PI / 4; pyr.position.y = (.8 + B * .31) * CM; g.add(pyr);
     const body = mesh(bevelBox(W, Hb, W, .5), bodyMatCm(sp.material)); body.position.y = B * CM; g.add(body);
+    // LED: moldura quadrada sob o corpo, refletida na pirâmide e no quadro de metal
+    g.userData.led = { y: B - .15, square: W / 2 - t - 1.6, pool: W * 1.7, cam: B * .5 };
     return g;
   };
 }
@@ -421,6 +429,61 @@ function table(baseBuilder, topY, glass, puckR) {
   };
 }
 
+// ------------------------------------------------------------------ LED (3000 K)
+// Fita de LED sob o corpo da peça: o próprio anel brilha, luzes quentes iluminam deflector e base,
+// um halo pousa no chão e os metais polidos refletem o anel (mapa de reflexo capturado da cena).
+const LED_COLOR = "#ffb46a";          // 3000 K
+const LED_POWER = .085;               // por ponto de luz (candela, a ~10 cm da superfície)
+let poolTexture = null;
+function poolTex() {
+  if (poolTexture) return poolTexture;
+  const c = document.createElement("canvas"); c.width = c.height = 256;
+  const x = c.getContext("2d"), gr = x.createRadialGradient(128, 128, 0, 128, 128, 128);
+  gr.addColorStop(0, "rgba(255,255,255,1)"); gr.addColorStop(.35, "rgba(255,255,255,.55)");
+  gr.addColorStop(.7, "rgba(255,255,255,.14)"); gr.addColorStop(1, "rgba(255,255,255,0)");
+  x.fillStyle = gr; x.fillRect(0, 0, 256, 256);
+  poolTexture = new THREE.CanvasTexture(c); poolTexture.colorSpace = THREE.SRGBColorSpace;
+  return poolTexture;
+}
+function ledFx(L) {
+  const fx = new THREE.Group(), y = L.y * CM;
+  const emCol = new THREE.Color("#ffe3bd");
+  const em = new THREE.MeshBasicMaterial({ color: emCol.clone(), toneMapped: false, transparent: true });
+  const halo = new THREE.MeshBasicMaterial({ color: LED_COLOR, map: poolTex(), transparent: true, opacity: 0,
+    blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false, side: THREE.DoubleSide });
+  const pts = [];
+  if (L.square) {
+    const s = L.square, tb = .45;
+    [[0, -s, 2 * s, tb], [0, s, 2 * s, tb], [-s, 0, tb, 2 * s], [s, 0, tb, 2 * s]].forEach(([x, z, w, d]) => {
+      const o = new THREE.Mesh(new THREE.BoxGeometry(w * CM, .25 * CM, d * CM), em); o.position.set(x * CM, y, z * CM); fx.add(o);
+    });
+    const h = new THREE.Mesh(new THREE.PlaneGeometry(s * 2.5 * CM, s * 2.5 * CM), halo); h.rotation.x = Math.PI / 2; h.position.y = y - .05 * CM; fx.add(h);
+    for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4; pts.push([Math.cos(a) * s * .8, Math.sin(a) * s * .8]); }
+  } else {
+    const o = new THREE.Mesh(new THREE.TorusGeometry(L.r * CM, .3 * CM, 12, 180), em); o.rotation.x = Math.PI / 2; o.position.y = y; fx.add(o);
+    const h = new THREE.Mesh(new THREE.RingGeometry(L.r * .55 * CM, L.r * 1.45 * CM, 96), halo); h.rotation.x = Math.PI / 2; h.position.y = y - .05 * CM; fx.add(h);
+    for (let i = 0; i < 6; i++) { const a = i * Math.PI / 3; pts.push([Math.cos(a) * L.r * .75, Math.sin(a) * L.r * .75]); }
+  }
+  const lights = pts.map(([x, z]) => { const l = new THREE.PointLight(LED_COLOR, 0, 0, 2); l.position.set(x * CM, y - 1 * CM, z * CM); fx.add(l); return l; });
+  let pool = null;
+  if (L.pool) {   // luz no chão
+    pool = new THREE.Mesh(new THREE.CircleGeometry(L.pool / 2 * CM, 96), new THREE.MeshBasicMaterial({ color: LED_COLOR, map: poolTex(),
+      transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false }));
+    pool.rotation.x = -Math.PI / 2; pool.position.y = .03 * CM; pool.renderOrder = 1; fx.add(pool);
+  }
+  fx.userData = { ledFx: true, em, emCol, halo, lights, pool, n: lights.length, cam: L.cam * CM };
+  fx.visible = false;
+  return fx;
+}
+function setLed(fx, k) {
+  const u = fx.userData;
+  fx.visible = k > .002;
+  u.lights.forEach(l => { l.intensity = LED_POWER * (6 / u.n) * k; });
+  u.em.color.copy(u.emCol).multiplyScalar(Math.min(1, .15 + k)); u.em.opacity = Math.min(1, k * 1.4);
+  u.halo.opacity = .55 * k;
+  if (u.pool) u.pool.material.opacity = .5 * k;
+}
+
 const MODELS = {
   // medidas das fichas técnicas (cm)
   "icarus": icarus({ D: 27, Hb: 34.6, H: 166, eD: 11.9, eL: 20 }),
@@ -444,8 +507,51 @@ const MODELS = {
 };
 
 // ------------------------------------------------------------------ cena
-let renderer, scene, camera, controls, ground, key, model, curKey, curId, el, dirty = true, raf;
+let renderer, scene, camera, controls, ground, key, hemi, model, curKey, curId, el, dirty = true, raf;
 function requestRender() { dirty = true; }
+
+// modo LED: a cena escurece e o LED acende aos poucos (0 = dia, 1 = LED aceso)
+let nightK = 0, nightTarget = 0, lastT = 0, cubeRT = null, cubeCam = null;
+const ease = t => t * t * (3 - 2 * t);
+function fxOf(m) { let f = null; m && m.traverse(o => { if (o.userData.ledFx) f = o; }); return f; }
+function metalsOf(m) { const out = new Set(); m && m.traverse(o => { if (o.isMesh && !o.parent.userData.ledFx) [].concat(o.material).forEach(x => { if (x.metalness >= .5) out.add(x); }); }); return [...out]; }
+function captureReflections() {
+  // o anel aceso vira o mapa de reflexo dos metais (inox polido, latão…): o reflexo acompanha a peça
+  const fx = fxOf(model); if (!fx) return;
+  if (!cubeRT) { cubeRT = new THREE.WebGLCubeRenderTarget(256, { type: THREE.HalfFloatType }); cubeCam = new THREE.CubeCamera(.002, 6, cubeRT); }
+  const saveK = nightK; nightK = 1; applyNight(true);
+  const mets = metalsOf(model); mets.forEach(m => m.visible = false);   // o metal não reflete a si mesmo
+  model.updateMatrixWorld(true);
+  cubeCam.position.set(0, fx.userData.cam, 0).applyMatrix4(model.matrixWorld);
+  const g = ground.visible; ground.visible = false;
+  const bg = scene.background; scene.background = new THREE.Color("#3b342d");   // sala à meia-luz: o cromado continua parecendo metal
+  cubeCam.update(renderer, scene);
+  scene.background = bg; ground.visible = g; mets.forEach(m => m.visible = true);
+  nightK = saveK; fx.userData.captured = true;
+}
+function applyNight(skipEnv) {
+  const k = ease(nightK), fx = fxOf(model);
+  // à noite a peça continua legível (luz ambiente baixa e quente), o LED domina embaixo
+  key.intensity = 1.25 + (.2 - 1.25) * k;
+  hemi.intensity = .18 + (.05 - .18) * k;
+  scene.environmentIntensity = .62 + (.2 - .62) * k;
+  if (fx) {
+    setLed(fx, k);
+    if (!skipEnv) metalsOf(model).forEach(m => {
+      const want = k > .01 && cubeRT ? cubeRT.texture : null;
+      if (m.envMap !== want) { m.envMap = want; m.needsUpdate = true; }
+      m.envMapIntensity = want ? 1.6 * k : 1;
+    });
+  }
+  requestRender();
+}
+function stepNight(t) {
+  const dt = lastT ? Math.min(.1, (t - lastT) / 1000) : 0; lastT = t;
+  if (nightK === nightTarget) return;
+  if (nightTarget > 0 && !(fxOf(model) || {}).userData?.captured) captureReflections();
+  nightK = nightTarget > nightK ? Math.min(nightTarget, nightK + dt / .9) : Math.max(nightTarget, nightK - dt / .6);
+  applyNight();
+}
 
 function init() {
   renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
@@ -466,7 +572,7 @@ function init() {
   key.shadow.mapSize.set(2048, 2048); key.shadow.radius = 6; key.shadow.bias = -.0004; key.shadow.normalBias = .01;
   const sc = key.shadow.camera; sc.left = sc.bottom = -.8; sc.right = sc.top = .8; sc.near = .5; sc.far = 6;
   scene.add(key, key.target);
-  scene.add(new THREE.HemisphereLight("#ffffff", "#d8d2ca", .18));
+  hemi = new THREE.HemisphereLight("#ffffff", "#d8d2ca", .18); scene.add(hemi);
   ground = new THREE.Mesh(new THREE.PlaneGeometry(8, 8), new THREE.ShadowMaterial({ opacity: .16 }));
   ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
   controls = new OrbitControls(camera, renderer.domElement);
@@ -479,9 +585,10 @@ function init() {
   new ResizeObserver(resize).observe(document.body);
   loop();
 }
-function loop() {
+function loop(t) {
   raf = requestAnimationFrame(loop);
   if (!el || !el.isConnected) return;
+  stepNight(t || 0);
   if (controls.autoRotate || controls.enableDamping) controls.update();
   if (dirty || controls.autoRotate) { renderer.render(scene, camera); dirty = false; }
 }
@@ -510,7 +617,7 @@ function frame(keepAngle) {
   sc.left = sc.bottom = -ext; sc.right = sc.top = ext; sc.far = 4 + ext * 2; sc.updateProjectionMatrix();
 }
 
-const build = spec => MODELS[spec.fam](spec);
+const build = spec => { const g = MODELS[spec.fam](spec); if (g.userData.led) g.add(ledFx(g.userData.led)); return g; };
 // maior medida de cada peça (cm): a amostra de pedra é esticada para cobrir a peça toda
 const PIECE_CM = { "small-cylinder": 52, "medium-cylinder": 60, "tall-cylinder": 70, "big-cylinder": 87,
   "sphere-360": 58, "spherina-air": 40, "spherina-pluma": 40, "cube-400": 57, "cube-400-ipogeo": 57, "cubino": 30,
@@ -534,11 +641,16 @@ function setModel(spec) {
   curKey = spec.fam; curId = id;
   frame(!famChanged);
   if (famChanged) controls.autoRotate = !AS3D.still;
-  requestRender();
+  if (!fxOf(model)) nightK = nightTarget = 0;
+  else if (nightK > 0) { model.updateMatrixWorld(true); captureReflections(); }
+  applyNight();
 }
 
+const LED_FAMS = new Set(["medium-cylinder", "tall-cylinder", "big-cylinder", "table-tall-cylinder", "sphere-360",
+  "spherina-air", "spherina-pluma", "cube-400", "cube-400-ipogeo"]);
 const AS3D = {
   has: key => !!MODELS[key],
+  hasLed: key => !!MODELS[key] && LED_FAMS.has(key),
   show(container, spec) {
     if (!renderer) init();
     if (!container.contains(renderer.domElement)) {
@@ -548,6 +660,7 @@ const AS3D = {
     }
     el = container;
     setModel(spec); resize();
+    nightTarget = spec.led && fxOf(model) ? 1 : 0;
   },
   // Realidade aumentada: a peça configurada vira um arquivo GLB em tamanho real (metros).
   // A textura triplanar do palco é um shader próprio; no arquivo ela vira UV comum com repetição na escala certa.
@@ -555,6 +668,7 @@ const AS3D = {
     if (!renderer) init();
     const prevPiece = pieceCm; pieceCm = PIECE_CM[spec.fam] || 50;
     const g = build(spec); pieceCm = prevPiece;
+    const fxs = []; g.traverse(o => o.userData.ledFx && fxs.push(o)); fxs.forEach(o => o.parent.remove(o));   // LED não vai para o arquivo AR
     g.updateMatrixWorld(true);
     const maps = [];
     g.traverse(o => {
@@ -608,7 +722,9 @@ const AS3D = {
   },
   async snapshot(spec, w = 420, h = 520) {
     if (!renderer) init();
-    const prev = { model, curId, curKey, size: renderer.getSize(new THREE.Vector2()), aspect: camera.aspect, pos: camera.position.clone(), tgt: controls.target.clone() };
+    const prev = { model, curId, curKey, size: renderer.getSize(new THREE.Vector2()), aspect: camera.aspect, pos: camera.position.clone(), tgt: controls.target.clone(),
+                   nightK, nightTarget };
+    nightK = nightTarget = 0;   // miniatura do orçamento/PDF: sempre com luz de dia
     setModel(spec);
     await new Promise(r => setTimeout(r, 350));          // texturas
     // renderiza quadrado e com folga (a peça nunca sai cortada), sem o cabo das peças suspensas
@@ -632,7 +748,8 @@ const AS3D = {
     }
     const url = x1 > x0 ? out.toDataURL("image/webp", .9) : null;   // nada na imagem: o orçamento usa a foto
     renderer.setSize(prev.size.x, prev.size.y, false); camera.aspect = prev.aspect; camera.updateProjectionMatrix();
-    camera.position.copy(prev.pos); controls.target.copy(prev.tgt); requestRender();
+    camera.position.copy(prev.pos); controls.target.copy(prev.tgt);
+    nightTarget = prev.nightTarget; nightK = prev.nightK; applyNight();
     return url;
   },
 };

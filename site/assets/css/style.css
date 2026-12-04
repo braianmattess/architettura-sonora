@@ -200,7 +200,35 @@ h3 { font-size: 13px; margin: 0 0 .6em; }
   background: radial-gradient(120% 90% at 50% 30%, #f7f5f1 0%, #e9e5df 70%, #dcd6ce 100%);
   display: grid; grid-template-rows: auto 1fr auto; overflow: hidden;
 }
-.stage.night { background: radial-gradient(120% 90% at 50% 40%, #2b2824 0%, #141210 70%, #0b0a09 100%); color: var(--white); }
+/* LED aceso: o palco escurece suavemente (camada por cima do fundo claro) */
+.stage::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .9s var(--ease);
+  background: radial-gradient(110% 85% at 50% 58%, #2a241d 0%, #15120f 55%, #090807 100%); }
+.stage.night::before { opacity: 1; }
+.stage-top, .stage-bottom { position: relative; z-index: 1; }
+.stage-svg { z-index: 1; }
+.stage { transition: color .9s var(--ease); }
+.stage.night { color: var(--white); }
+.stage.night .stage-title .eyebrow, .stage.night .stage-svg .badge, .stage.night .small, .stage.night .ref-photo small { color: rgba(255,255,255,.5); }
+
+/* botão da iluminação LED */
+.led-toggle { flex: none; display: inline-flex; align-items: center; gap: 12px; padding: 10px 16px 10px 13px; cursor: pointer;
+  background: rgba(255,255,255,.55); border: 1px solid rgba(20,20,20,.16); color: var(--ink); border-radius: 999px;
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); -webkit-tap-highlight-color: transparent;
+  transition: background .6s var(--ease), border-color .6s var(--ease), color .6s var(--ease), box-shadow .6s var(--ease); }
+.led-toggle[hidden] { display: none; }
+.led-toggle:hover { border-color: rgba(20,20,20,.45); }
+.led-dot { position: relative; width: 9px; height: 9px; border-radius: 50%; border: 1px solid currentColor; opacity: .7;
+  transition: background .6s var(--ease), box-shadow .6s var(--ease), border-color .6s var(--ease), opacity .6s; }
+.led-txt { display: grid; gap: 3px; text-align: left; line-height: 1; }
+.led-k { font-family: var(--font-head); font-stretch: 125%; font-variation-settings: "wdth" 125; text-transform: uppercase; letter-spacing: .26em; font-size: 9.5px; }
+.led-v { font-size: 9px; letter-spacing: .16em; text-transform: uppercase; opacity: .55; }
+.led-toggle.on { background: rgba(255,255,255,.04); border-color: rgba(213,190,168,.55); color: var(--beige);
+  box-shadow: 0 0 0 1px rgba(255,190,120,.06), 0 0 28px rgba(255,170,90,.16); }
+.led-toggle.on:hover { border-color: rgba(213,190,168,.9); }
+.led-toggle.on .led-dot { background: #ffd9a6; border-color: #ffd9a6; opacity: 1;
+  box-shadow: 0 0 6px 1px rgba(255,200,130,.95), 0 0 18px 4px rgba(255,160,70,.45); animation: led-breathe 3.2s ease-in-out infinite; }
+@keyframes led-breathe { 50% { box-shadow: 0 0 5px 1px rgba(255,200,130,.85), 0 0 12px 3px rgba(255,160,70,.3); } }
+@media (prefers-reduced-motion: reduce) { .led-toggle.on .led-dot { animation: none; } .stage::before { transition: none; } }
 .stage-top { display: flex; justify-content: space-between; align-items: flex-start; padding: 26px 32px 0; gap: 16px; }
 .stage-title h1 { font-size: clamp(18px, 2vw, 26px); }
 .stage-title .code { font-size: 11px; color: var(--muted); letter-spacing: .08em; margin-top: 6px; }
