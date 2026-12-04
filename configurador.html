@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pré-visualização — Architettura Sonora</title>
+<link rel="icon" type="image/png" sizes="32x32" href="assets/img/logo/favicon-32.png?v=2">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/img/logo/favicon-192.png?v=2">
+<link rel="apple-touch-icon" href="assets/img/logo/favicon-192.png?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css?v=202612041900">
+</head>
+<body>
+
+<header class="topbar solid">
+  <a class="logo" href="./" aria-label="Architettura Sonora">
+    <img class="on-dark" src="assets/img/logo/logo-branco.png" alt="">
+    <img class="on-light" src="assets/img/logo/logo-preto.png" alt="Architettura Sonora">
+  </a>
+  <nav class="nav">
+    <a class="hide-m" href="./#colecoes">Coleções</a>
+    <a class="hide-m" href="./#materiais">Materiais</a>
+    <a href="#" class="cart-btn" id="open-cart">Orçamento <span class="n" id="cart-n">0</span></a>
+  </nav>
+</header>
+
+<main class="cfg">
+  <section class="stage" id="stage">
+    <div class="stage-top">
+      <div class="stage-title">
+        <p class="eyebrow" id="st-cat" style="margin-bottom:.6em"></p>
+        <h1 id="st-name"></h1>
+        <div class="code" id="st-code"></div>      </div>
+    </div>
+    <div class="stage-svg" id="st-svg"></div>
+    <div class="stage-bottom">
+      <div class="ref-photo" id="st-ref"></div>
+      <div class="small" id="st-note" style="max-width:260px;text-align:right"></div>
+    </div>
+    <button class="ar-btn" id="ar-btn" hidden aria-label="Ver a peça no seu espaço (realidade aumentada)">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 3 20 7.5v9L12 21l-8-4.5v-9L12 3Z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/>
+      </svg>
+      <span>AR</span>
+    </button>
+    <button class="led-toggle" id="led-btn" type="button" hidden aria-pressed="false" aria-label="Acender a iluminação LED da peça">
+      <span class="led-dot" aria-hidden="true"></span>
+      <span class="led-k">Iluminação</span>
+    </button>
+  </section>
+
+  <section class="panel" id="panel"></section>
+</main>
+
+<div class="summary-bar" id="summary">
+  <div class="total" id="sum-total"></div>
+  <button class="btn fill" id="add">Adicionar ao orçamento</button>
+</div>
+
+<aside class="drawer" id="drawer" aria-label="Orçamento">
+  <div class="drawer-h"><h2>Orçamento</h2><button class="x" id="close-cart" aria-label="Fechar">×</button></div>
+  <div class="drawer-body" id="cart-body"></div>
+  <div class="drawer-f" id="cart-foot"></div>
+</aside>
+<div class="drawer-bg" id="drawer-bg"></div>
+<div class="toast" id="toast"></div>
+
+<div class="ar-sheet" id="ar-sheet" hidden role="dialog" aria-label="Ver no seu espaço">
+  <button class="x" id="ar-close" aria-label="Fechar">×</button>
+  <p class="eyebrow">Ver no seu espaço</p>
+  <p class="ar-msg" id="ar-msg"></p>
+  <button class="btn fill" id="ar-go" disabled>Abrir câmera</button>
+</div>
+
+<div id="print-area"></div>
+
+<script src="assets/js/config.js?v=202612031526"></script>
+<script src="assets/js/catalogo.js?v=202612031526"></script>
+<script src="assets/js/render.js?v=202612031526"></script>
+<script src="assets/js/bases.js?v=202612031526"></script>
+<script src="assets/js/compose.js?v=202612031526"></script>
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }</script>
+<script type="module" src="assets/js/viewer3d.js?v=202612041900"></script>
+<script src="assets/js/app.js?v=202612041900"></script>
+</body>
+</html>

@@ -1,15 +1,16 @@
 # ARCHITETTURA SONORA — site de pré-visualização
 
 ## Estrutura
-- `site/` — o site (abrir `index.html`; o configurador é `configurador.html`)
+- raiz do projeto — o site (`index.html`, `configurador.html`, `admin.html`, `assets/`), publicado em https://arcsonora.com
+- `site/` — só redirecionamentos dos endereços antigos (`/site/...`)
 - `identidade-visual/` — PDF da marca, logos e resumo (`IDENTIDADE.md`)
 - `dados/pricelist.xlsx` — price list usada; `dados/itens-removidos.txt` — o que ficou fora
-- `ferramentas/gerar_catalogo.py` — lê a planilha e gera `site/assets/js/catalogo.js` e as imagens
+- `ferramentas/gerar_catalogo.py` — lê a planilha e gera `assets/js/catalogo.js` e as imagens
 - `ferramentas/excluir.txt` — códigos que não devem aparecer (produtos "riscados")
 
 ## Ver o site no computador
 ```
-python -m http.server 8765 --directory site
+python -m http.server 8765 --directory .
 ```
 e abrir http://localhost:8765
 
@@ -54,7 +55,7 @@ Configuração (uma vez só):
 2. Em **SQL Editor > New query**, cole o conteúdo de `ferramentas/supabase.sql`, troque `SEU-EMAIL@exemplo.com` pelo e-mail do administrador e clique em **Run**.
 3. Em **Authentication > Users > Add user > Create new user**, crie esse mesmo e-mail com uma senha (marque *Auto Confirm User*).
 4. Em **Authentication > Sign In / Providers**, desligue **Allow new users to sign up** (assim ninguém cria conta sozinho).
-5. Em **Project Settings > API**, copie a *Project URL* e a chave *anon public* (ou *publishable*) para `site/assets/js/config.js`.
-6. Commit + Push. A página de admin fica em `.../site/admin.html`.
+5. Em **Project Settings > API**, copie a *Project URL* e a chave *anon public* (ou *publishable*) para `assets/js/config.js`.
+6. Commit + Push. A página de admin fica em `https://arcsonora.com/admin.html`.
 
 Para dar acesso a outra pessoa: crie o usuário (passo 3) e rode `insert into public.admins (email) values ('email@dela.com');`.

@@ -16,7 +16,7 @@ import openpyxl
 from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SITE = os.path.join(ROOT, "site")
+SITE = ROOT                                  # o site fica na raiz do projeto
 IMG = os.path.join(SITE, "assets", "img")
 SHEET = "PriceList-AO_2026-v.1.1"
 TABELA = "AS BR PriceList 2026-08-20 · Consumidor"  # nome que aparece na cotação em PDF

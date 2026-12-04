@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin · Base de clientes — Architettura Sonora</title>
+<link rel="icon" type="image/png" sizes="32x32" href="assets/img/logo/favicon-32.png?v=2">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/img/logo/favicon-192.png?v=2">
+<link rel="apple-touch-icon" href="assets/img/logo/favicon-192.png?v=2">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css?v=202612041900">
+<style>
+  body { background: #f6f4f1; }
+  .adm { max-width: 1240px; margin: 0 auto; padding: 110px 32px 80px; }
+  .adm h1 { font-family: var(--font-head); font-stretch: 125%; font-variation-settings: "wdth" 125; font-weight: 400; text-transform: uppercase; letter-spacing: .12em; font-size: 22px; margin: 0 0 6px; }
+  .adm .sub { color: var(--muted); font-size: 13px; margin: 0 0 28px; }
+  .login { max-width: 380px; margin: 8vh auto 0; background: #fff; padding: 40px 36px; border: 1px solid var(--line); }
+  .login h1 { font-size: 16px; margin-bottom: 22px; }
+  .login label, .bar label { display: grid; gap: 6px; font-size: 10px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
+  .adm input { font: inherit; font-size: 14px; letter-spacing: 0; text-transform: none; padding: 11px 12px; border: 1px solid var(--line); background: #fff; color: var(--ink); }
+  .login .btn { width: 100%; justify-content: center; margin-top: 6px; }
+  .msg { font-size: 12.5px; line-height: 1.5; margin: 14px 0 0; color: #9b3a2a; }
+  .msg.ok { color: var(--muted); }
+  .cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 22px; }
+  .card { background: #fff; border: 1px solid var(--line); padding: 18px 20px; }
+  .card span { display: block; font-size: 10px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+  .card b { font-family: var(--font-head); font-stretch: 125%; font-variation-settings: "wdth" 125; font-weight: 400; font-size: 20px; letter-spacing: .04em; }
+  .bar { display: flex; gap: 12px; align-items: end; margin-bottom: 14px; flex-wrap: wrap; }
+  .bar label { margin: 0; flex: 1; min-width: 240px; }
+  .tabs { display: flex; gap: 0; border: 1px solid var(--ink); }
+  .tabs button { font: inherit; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; padding: 11px 16px; border: 0; background: #fff; cursor: pointer; }
+  .tabs button.on { background: var(--ink); color: #fff; }
+  table.list { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid var(--line); font-size: 13px; }
+  .list th { text-align: left; font-weight: 400; font-size: 10px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); padding: 12px 14px; border-bottom: 1px solid var(--ink); white-space: nowrap; }
+  .list td { padding: 12px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .list tr.row { cursor: pointer; }
+  .list tr.row:hover td { background: #faf8f5; }
+  .list .num, .list th.num { text-align: right; white-space: nowrap; }
+  .list .dim { color: var(--muted); font-size: 12px; }
+  .detail td { background: #faf8f5; padding: 18px 22px 22px; }
+  .detail ul { margin: 0; padding: 0; list-style: none; }
+  .detail li { padding: 10px 0; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: 1fr auto; gap: 16px; }
+  .detail li small { display: block; color: var(--muted); font-size: 12px; line-height: 1.5; margin-top: 3px; }
+  .detail .meta { display: flex; gap: 28px; flex-wrap: wrap; font-size: 12.5px; margin-bottom: 12px; }
+  .detail .meta span { display: block; font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .detail .acts { display: flex; justify-content: flex-end; margin-top: 14px; }
+  .linkbtn { font: inherit; font-size: 12px; background: none; border: 0; color: #9b3a2a; cursor: pointer; text-decoration: underline; }
+  .empty { padding: 40px; text-align: center; color: var(--muted); background: #fff; border: 1px solid var(--line); }
+  @media (max-width: 860px) { .cards { grid-template-columns: 1fr 1fr; } .list .hide-m { display: none; } }
+</style>
+</head>
+<body>
+
+<header class="topbar solid">
+  <a class="logo" href="./" aria-label="Architettura Sonora">
+    <img class="on-dark" src="assets/img/logo/logo-branco.png" alt="">
+    <img class="on-light" src="assets/img/logo/logo-preto.png" alt="Architettura Sonora">
+  </a>
+  <nav class="nav"><a href="configurador.html">Pré-visualização</a><a href="#" id="logout" hidden>Sair</a></nav>
+</header>
+
+<main class="adm" id="app"></main>
+
+<script src="assets/js/config.js?v=202612031526"></script>
+<script>
+(function () {
+  const DB = window.AS_DB || {};
+  const API = (DB.url || "").replace(/\/$/, "");
+  const app = document.getElementById("app");
+  const SK = "as-admin-session";
+  const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const brl = v => v == null ? "sob consulta" : "R$ " + Math.round(v).toLocaleString("pt-BR");
+  const dt = s => new Date(s).toLocaleString("pt-BR", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" });
+  let rows = [], view = "cot", open = null, q = "";
+
+  const sess = {
+    get() { try { return JSON.parse(sessionStorage.getItem(SK)); } catch { return null; } },
+    set(s) { sessionStorage.setItem(SK, JSON.stringify(s)); },
+    clear() { sessionStorage.removeItem(SK); },
+  };
+
+  async function auth(body, grant) {
+    const r = await fetch(`${API}/auth/v1/token?grant_type=${grant}`, { method: "POST", headers: { apikey: DB.key, "Content-Type": "application/json" }, body: JSON.stringify(body) });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(j.error_description || j.msg || j.message || "Falha no login");
+    const s = { token: j.access_token, refresh: j.refresh_token, exp: Date.now() + (j.expires_in - 60) * 1000, email: j.user && j.user.email };
+    sess.set(s); return s;
+  }
+  async function token() {
+    let s = sess.get(); if (!s) return null;
+    if (Date.now() > s.exp) { try { s = await auth({ refresh_token: s.refresh }, "refresh_token"); } catch { sess.clear(); return null; } }
+    return s.token;
+  }
+  async function api(path, opt = {}) {
+    const t = await token(); if (!t) { showLogin(); throw new Error("sessão expirada"); }
+    const r = await fetch(`${API}/rest/v1/${path}`, { ...opt, headers: { apikey: DB.key, Authorization: "Bearer " + t, "Content-Type": "application/json", ...(opt.headers || {}) } });
+    if (r.status === 401) { sess.clear(); showLogin("Sessão expirada. Entre novamente."); throw new Error("401"); }
+    if (!r.ok) throw new Error(await r.text());
+    return r.status === 204 ? null : r.json();
+  }
+
+  function showLogin(msg) {
+    document.getElementById("logout").hidden = true;
+    app.innerHTML = `<form class="login" id="f">
+      <h1>Base de clientes</h1>
+      <label>E-mail<input type="email" name="email" autocomplete="username" required></label>
+      <label>Senha<input type="password" name="pass" autocomplete="current-password" required></label>
+      <button class="btn fill">Entrar</button>
+      ${msg ? `<p class="msg">${esc(msg)}</p>` : ""}
+    </form>`;
+    document.getElementById("f").addEventListener("submit", async e => {
+      e.preventDefault(); const f = e.target, b = f.querySelector("button");
+      b.disabled = true; b.textContent = "Entrando…";
+      try { await auth({ email: f.email.value.trim(), password: f.pass.value }, "password"); load(); }
+      catch (err) { showLogin(/invalid/i.test(err.message) ? "E-mail ou senha incorretos." : err.message); }
+    });
+  }
+
+  async function load() {
+    document.getElementById("logout").hidden = false;
+    app.innerHTML = `<p class="sub">Carregando…</p>`;
+    try { rows = await api("cotacoes?select=*&order=criado_em.desc&limit=5000"); }
+    catch (e) { if (e.message !== "401" && e.message !== "sessão expirada") app.innerHTML = `<div class="empty">Não foi possível carregar a base.<br><small>${esc(e.message)}</small></div>`; return; }
+    render();
+  }
+
+  function filtered() {
+    const t = q.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+    if (!t) return rows;
+    return rows.filter(r => [r.numero, r.cliente, r.empresa, r.projeto, r.contato, r.responsavel, ...(r.itens || []).map(i => i.nome)]
+      .join(" ").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").includes(t));
+  }
+  function clients(list) {
+    const m = new Map();
+    list.forEach(r => {
+      const k = ((r.cliente || "") + "|" + (r.contato || "")).toLowerCase().trim();
+      const c = m.get(k) || { cliente: r.cliente, empresa: r.empresa, contato: r.contato, n: 0, total: 0, ultima: r.criado_em, projetos: new Set() };
+      c.n++; c.total += Number(r.total) || 0; if (r.projeto) c.projetos.add(r.projeto);
+      if (r.criado_em > c.ultima) c.ultima = r.criado_em; if (!c.empresa && r.empresa) c.empresa = r.empresa;
+      m.set(k, c);
+    });
+    return [...m.values()].sort((a, b) => b.ultima.localeCompare(a.ultima));
+  }
+
+  function render() {
+    const s = sess.get() || {};
+    const list = filtered(), cl = clients(rows);
+    const sum = rows.reduce((a, r) => a + (Number(r.total) || 0), 0);
+    const month = rows.filter(r => r.criado_em.slice(0, 7) === new Date().toISOString().slice(0, 7)).length;
+    app.innerHTML = `
+      <h1>Base de clientes</h1>
+      <p class="sub">Cotações geradas no site · conectado como ${esc(s.email || "")}</p>
+      <div class="cards">
+        <div class="card"><span>Cotações</span><b>${rows.length}</b></div>
+        <div class="card"><span>Clientes</span><b>${cl.length}</b></div>
+        <div class="card"><span>Neste mês</span><b>${month}</b></div>
+        <div class="card"><span>Valor cotado</span><b>${brl(sum)}</b></div>
+      </div>
+      <div class="bar">
+        <label>Buscar<input id="q" value="${esc(q)}" placeholder="cliente, empresa, projeto, contato, peça ou número"></label>
+        <div class="tabs"><button data-v="cot" class="${view === "cot" ? "on" : ""}">Cotações</button><button data-v="cli" class="${view === "cli" ? "on" : ""}">Clientes</button></div>
+        <button class="btn" id="csv">Exportar Excel</button>
+        <button class="btn" id="reload">Atualizar</button>
+      </div>
+      ${!rows.length ? `<div class="empty">Nenhuma cotação na base ainda.<br><small>Se já houve cotações, confira se o seu e-mail está na tabela <b>admins</b> do Supabase.</small></div>` :
+        view === "cot" ? tableCot(list) : tableCli(clients(list))}`;
+    const qi = document.getElementById("q");
+    qi.addEventListener("input", () => { q = qi.value; const p = qi.selectionStart; render(); const n = document.getElementById("q"); n.focus(); n.setSelectionRange(p, p); });
+  }
+
+  function tableCot(list) {
+    if (!list.length) return `<div class="empty">Nada encontrado.</div>`;
+    return `<table class="list"><thead><tr><th>Data</th><th>Cliente</th><th class="hide-m">Empresa / arquiteto</th><th class="hide-m">Projeto</th><th>Contato</th><th class="hide-m">Peças</th><th class="num">Total</th></tr></thead><tbody>
+      ${list.map(r => `<tr class="row" data-id="${r.id}"><td class="dim">${dt(r.criado_em)}</td><td>${esc(r.cliente) || '<span class="dim">sem nome</span>'}</td>
+        <td class="hide-m">${esc(r.empresa)}</td><td class="hide-m">${esc(r.projeto)}</td><td>${esc(r.contato)}</td>
+        <td class="hide-m dim">${(r.itens || []).reduce((a, i) => a + (i.qtd || 1), 0)}</td><td class="num">${brl(r.total)}</td></tr>
+        ${open === r.id ? detail(r) : ""}`).join("")}
+    </tbody></table>`;
+  }
+  function detail(r) {
+    return `<tr class="detail"><td colspan="7">
+      <div class="meta"><div><span>Cotação</span>${esc(r.numero)}</div><div><span>Responsável</span>${esc(r.responsavel) || "—"}</div>
+        <div><span>Validade</span>${esc(r.validade) || "—"}</div><div><span>Tabela</span>${esc(r.tabela) || "—"}</div></div>
+      ${r.obs ? `<p style="font-size:13px;margin:0 0 12px"><b>Observações:</b> ${esc(r.obs)}</p>` : ""}
+      <ul>${(r.itens || []).map(i => `<li><div>${esc(i.qtd)} × <b>${esc(i.nome)}</b><small>${(i.configuracao || []).map(esc).join("<br>")}</small></div><div class="num">${brl(i.subtotal)}</div></li>`).join("")}</ul>
+      <div class="acts"><button class="linkbtn" data-del="${r.id}">Apagar esta cotação</button></div>
+    </td></tr>`;
+  }
+  function tableCli(list) {
+    if (!list.length) return `<div class="empty">Nada encontrado.</div>`;
+    return `<table class="list"><thead><tr><th>Cliente</th><th class="hide-m">Empresa / arquiteto</th><th>Contato</th><th class="hide-m">Projetos</th><th class="num">Cotações</th><th class="num">Valor cotado</th><th class="num">Última</th></tr></thead><tbody>
+      ${list.map(c => `<tr><td>${esc(c.cliente) || '<span class="dim">sem nome</span>'}</td><td class="hide-m">${esc(c.empresa)}</td><td>${esc(c.contato)}</td>
+        <td class="hide-m dim">${esc([...c.projetos].join(", "))}</td><td class="num">${c.n}</td><td class="num">${brl(c.total)}</td><td class="num dim">${dt(c.ultima)}</td></tr>`).join("")}
+    </tbody></table>`;
+  }
+
+  function csv() {
+    const cell = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
+    const head = ["Data", "Cotação", "Cliente", "Empresa / arquiteto", "Projeto", "Contato", "Responsável", "Peças", "Total (R$)", "Observações"];
+    const lines = filtered().map(r => [dt(r.criado_em), r.numero, r.cliente, r.empresa, r.projeto, r.contato, r.responsavel,
+      (r.itens || []).map(i => `${i.qtd}x ${i.nome} (${(i.configuracao || []).join("; ")})`).join(" | "),
+      r.total == null ? "" : String(Math.round(r.total)), r.obs].map(cell).join(";"));
+    const blob = new Blob(["﻿" + [head.map(cell).join(";"), ...lines].join("\r\n")], { type: "text/csv;charset=utf-8" });
+    const a = document.createElement("a"); a.href = URL.createObjectURL(blob);
+    a.download = `clientes-architettura-sonora-${new Date().toISOString().slice(0, 10)}.csv`; a.click();
+  }
+
+  app.addEventListener("click", async e => {
+    const tab = e.target.closest("[data-v]"); if (tab) { view = tab.dataset.v; open = null; render(); return; }
+    const del = e.target.closest("[data-del]");
+    if (del) {
+      const r = rows.find(x => x.id === del.dataset.del);
+      if (!confirm(`Apagar a cotação ${r.numero} de ${r.cliente || "cliente sem nome"}? Isso não pode ser desfeito.`)) return;
+      try { await api(`cotacoes?id=eq.${r.id}`, { method: "DELETE" }); rows = rows.filter(x => x.id !== r.id); open = null; render(); }
+      catch (err) { alert("Não foi possível apagar: " + err.message); }
+      return;
+    }
+    if (e.target.closest("#csv")) return csv();
+    if (e.target.closest("#reload")) return load();
+    const row = e.target.closest("tr.row"); if (row) { open = open === row.dataset.id ? null : row.dataset.id; render(); }
+  });
+  document.getElementById("logout").addEventListener("click", e => { e.preventDefault(); sess.clear(); rows = []; showLogin(); });
+
+  if (!API || !DB.key) {
+    app.innerHTML = `<div class="login"><h1>Base de clientes</h1><p class="msg ok">A base ainda não está conectada. Preencha <b>url</b> e <b>key</b> em <code>site/assets/js/config.js</code> com os dados do projeto Supabase.</p></div>`;
+    return;
+  }
+  sess.get() ? load() : showLogin();
+})();
+</script>
+</body>
+</html>

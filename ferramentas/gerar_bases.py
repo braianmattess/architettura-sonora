@@ -4,9 +4,9 @@ Prepara as fotos-base da pré-visualização (o configurador recolore estas foto
 Para cada peça: recorta o fundo, separa CORPO (recebe a textura/cor escolhida)
 e METAL (recebe o acabamento escolhido) e extrai a luz/sombra do corpo.
 
-Saída: site/assets/img/bases/<familia>.png      (foto recortada, com transparência)
-       site/assets/img/bases/<familia>-map.png  (R = corpo, G = metal, B = sombreamento)
-       site/assets/js/bases.js                  (dados para o configurador)
+Saída: assets/img/bases/<familia>.png      (foto recortada, com transparência)
+       assets/img/bases/<familia>-map.png  (R = corpo, G = metal, B = sombreamento)
+       assets/js/bases.js                  (dados para o configurador)
 
 Uso: python ferramentas/gerar_bases.py [--debug pasta]
 Para trocar a foto-base de uma peça (ex.: foto nova em alta), coloque o arquivo em
@@ -18,7 +18,7 @@ from PIL import Image, ImageFilter
 from collections import deque
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SITE = os.path.join(ROOT, "site")
+SITE = ROOT                                  # o site fica na raiz do projeto
 PROD = os.path.join(SITE, "assets", "img", "produtos")
 OUT = os.path.join(SITE, "assets", "img", "bases")
 
