@@ -63,6 +63,10 @@
 
   const VISUAL = ["body", "metal", "base", "legs", "cover", "glass"];
   const isLight = o => /LIGHTING MOOD/i.test(o.desc);
+  // peças com modelo 3D (mesma lista de MODELS em viewer3d.js): enquanto o módulo carrega, o palco espera por ele
+  const FAMS_3D = new Set(["icarus", "icarus-sub", "icarus-multiwall", "icarus-multiceiling", "icarus-multistand", "daedalus",
+    "table-tall-cylinder", "table-cubino", "small-cylinder", "medium-cylinder", "tall-cylinder", "big-cylinder", "sphere-360",
+    "spherina-air", "spherina-pluma", "cube-400", "cube-400-ipogeo", "cubino"]);
   const hasLed = f => !!(window.AS3D && AS3D.hasLed && AS3D.hasLed(f.key));   // peças com fita de LED (3000 K) sob o corpo
   const isVisual = o => (VISUAL.includes(o.group) && (o.group !== "base" || o.finish)) || isLight(o);
 
@@ -197,6 +201,10 @@
     const token = (draw.token = (draw.token || 0) + 1);
     if (window.AS3D && AS3D.has(f.key)) {
       AS3D.show($("#st-svg"), sp);
+    } else if (!window.AS3D && !draw.no3d && FAMS_3D.has(f.key)) {
+      // o 3D ainda está chegando: só o indicador de carregamento, nunca a imagem provisória
+      if (!$("#st-svg .stage-loader")) $("#st-svg").innerHTML = `<span class="stage-loader" aria-label="Carregando"></span>`;
+      if (!draw.wait3d) draw.wait3d = setTimeout(() => { if (!window.AS3D) { draw.no3d = true; draw(); } }, 12000);
     } else if (sp.photo) {
       $("#st-svg").innerHTML = `<img class="real" src="${sp.photo}" alt="${esc(f.name)}"><span class="badge">Foto real</span>`;
     } else if (AS.hasBase(f.key)) {

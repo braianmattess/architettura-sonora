@@ -237,6 +237,11 @@ h3 { font-size: 13px; margin: 0 0 .6em; }
 .stage-svg { position: relative; }
 .stage-svg canvas.as3d { position: absolute; inset: 0; display: block; cursor: grab; touch-action: pan-y; }
 .stage-svg canvas.as3d:active { cursor: grabbing; }
+.stage-svg canvas.as3d { transition: opacity .6s var(--ease); }
+.stage-svg.loading3d canvas.as3d, .stage-svg.loading3d .badge { opacity: 0; }
+.stage-loader { display: none; width: 28px; height: 28px; border-radius: 50%; border: 1px solid rgba(20,20,20,.12); border-top-color: rgba(20,20,20,.5); animation: stage-spin 1s linear infinite; }
+.stage-svg > .stage-loader:only-child, .stage-svg.loading3d .stage-loader { display: block; position: absolute; left: 50%; top: 50%; margin: -14px 0 0 -14px; }
+@keyframes stage-spin { to { transform: rotate(360deg); } }
 .stage-svg canvas.as3d + .badge { z-index: 1; pointer-events: none; }
 .stage-svg svg { width: 100%; height: 100%; max-height: 100%; transition: opacity .35s var(--ease); }
 /* foto real ou recolorida: sempre inteira dentro do palco, centralizada e com respiro */

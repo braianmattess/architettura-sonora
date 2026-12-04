@@ -14,9 +14,14 @@ const SAMPLE_CM = 13;          // uma amostra de material representa ~13 cm
 // ------------------------------------------------------------------ materiais
 const texLoader = new THREE.TextureLoader();
 const texCache = {};
+// a peça só aparece com as texturas prontas (sem quadro branco/bugado no primeiro acesso)
+let texPending = 0, revealTimer = 0, shownOnce = false;
+function reveal() { clearTimeout(revealTimer); if (el) { el.classList.remove("loading3d"); shownOnce = true; } requestRender(); }
+function texDone() { if (--texPending <= 0) { texPending = 0; reveal(); } }
 function baseTex(src) {
   if (!texCache[src]) {
-    const t = texLoader.load(src, () => requestRender());
+    texPending++;
+    const t = texLoader.load(src, () => { requestRender(); texDone(); }, undefined, texDone);
     t.colorSpace = THREE.SRGBColorSpace;
     t.wrapS = t.wrapT = THREE.MirroredRepeatWrapping;
     t.anisotropy = 8;
@@ -660,6 +665,11 @@ const AS3D = {
     }
     el = container;
     setModel(spec); resize();
+    if (texPending > 0 && !shownOnce) {
+      el.classList.add("loading3d");
+      if (!el.querySelector(".stage-loader")) { const s = document.createElement("span"); s.className = "stage-loader"; el.appendChild(s); }
+      clearTimeout(revealTimer); revealTimer = setTimeout(reveal, 10000);
+    } else reveal();
     nightTarget = spec.led && fxOf(model) ? 1 : 0;
   },
   // Realidade aumentada: a peça configurada vira um arquivo GLB em tamanho real (metros).
