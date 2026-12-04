@@ -32,6 +32,9 @@ drop policy if exists "site insere" on public.cotacoes;
 create policy "site insere" on public.cotacoes
   for insert to anon, authenticated
   with check (
+    length(trim(coalesce(cliente,''))) >= 2 and                                   -- nome obrigatório
+    (contato ~ '^[^@[:space:]]+@[^@[:space:]]+\.[^@[:space:]]{2,}$'               -- e-mail
+       or length(regexp_replace(coalesce(contato,''), '\D', '', 'g')) >= 10) and  -- ou telefone com DDD
     length(coalesce(cliente,''))  <= 200 and
     length(coalesce(contato,''))  <= 200 and
     length(coalesce(obs,''))      <= 4000 and

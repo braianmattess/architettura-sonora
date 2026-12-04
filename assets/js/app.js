@@ -3,6 +3,7 @@
   const C = window.AS_CATALOG;
   const FAM = Object.fromEntries(C.families.map(f => [f.key, f]));
   const $ = s => document.querySelector(s);
+  const $$ = s => [...document.querySelectorAll(s)];
   const brl = v => v == null ? "sob consulta" : v.toLocaleString("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 });
   const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
@@ -422,7 +423,7 @@
       <div class="r"><span class="price">${brl(i.unit)}</span><label class="q">Qtd <input type="number" min="1" value="${i.qty}" data-qid="${i.id}"></label><button class="rm" data-rm="${i.id}">remover</button></div>
     </div>`).join("") + `
     <div class="client">
-      ${field("cliente", "Cliente")}${field("empresa", "Empresa / arquiteto")}${field("projeto", "Projeto")}${field("contato", "E-mail / telefone")}
+      ${field("cliente", "Nome *", "Seu nome")}${field("empresa", "Empresa / arquiteto")}${field("projeto", "Projeto")}${field("contato", "E-mail ou WhatsApp *", "nome@email.com ou (51) 99999-9999")}
       ${field("vendedor", "Responsável")}${field("validade", "Validade da proposta", "15 dias")}
       <label class="full">Observações<textarea data-cf="obs">${esc(Q.client.obs || "")}</textarea></label>
       ${(window.AS_DB || {}).url ? `<p class="full privacy">Ao gerar o PDF, os dados acima e a cotação ficam registrados pela Architettura Sonora para o atendimento comercial.</p>` : ""}
@@ -434,22 +435,49 @@
   }
   function field(k, label, ph = "") { return `<label>${label}<input data-cf="${k}" value="${esc(Q.client[k] || "")}" placeholder="${esc(ph)}"></label>`; }
 
+  // nome e contato são obrigatórios para gerar a cotação (e entrar na base de clientes)
+  const validName = s => { s = String(s || "").trim(); return s.length >= 2 && /\p{L}/u.test(s); };
+  const validContact = s => {
+    s = String(s || "").trim();
+    return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(s) || s.replace(/\D/g, "").length >= 10;
+  };
+  function checkClient() {
+    const bad = [];
+    if (!validName(Q.client.cliente)) bad.push(["cliente", "Informe o seu nome."]);
+    if (!validContact(Q.client.contato)) bad.push(["contato", "Informe um e-mail ou telefone com DDD."]);
+    $$(".client input").forEach(i => i.classList.remove("invalid"));
+    $$(".client .err").forEach(x => x.remove());
+    bad.forEach(([k, msg]) => {
+      const i = $(`.client input[data-cf="${k}"]`); if (!i) return;
+      i.classList.add("invalid");
+      i.insertAdjacentHTML("afterend", `<small class="err">${msg}</small>`);
+    });
+    if (bad.length) { const i = $(`.client input[data-cf="${bad[0][0]}"]`); if (i) { i.scrollIntoView({ block: "center", behavior: "smooth" }); i.focus({ preventScroll: true }); } }
+    return !bad.length;
+  }
+
   $("#drawer").addEventListener("input", e => {
     const t = e.target;
-    if (t.dataset.cf) { Q.client[t.dataset.cf] = t.value; store.save(Q); }
+    if (t.dataset.cf) {
+      Q.client[t.dataset.cf] = t.value; store.save(Q);
+      // apaga o aviso assim que o campo fica válido
+      const ok = t.dataset.cf === "cliente" ? validName(t.value) : t.dataset.cf === "contato" ? validContact(t.value) : true;
+      if (ok && t.classList.contains("invalid")) { t.classList.remove("invalid"); const e = t.nextElementSibling; if (e && e.classList.contains("err")) e.remove(); }
+    }
     if (t.dataset.qid) { const it = Q.items.find(i => i.id === t.dataset.qid); it.qty = Math.max(1, parseInt(t.value) || 1); store.save(Q); $("#cart-n").textContent = Q.items.reduce((a, i) => a + i.qty, 0); const { t: tt } = totals(); const b = document.querySelector(".totals b"); if (b) b.textContent = brl(tt); }
   });
   $("#drawer").addEventListener("click", e => {
     const b = e.target.closest("button"); if (!b) return;
     if (b.dataset.rm) { Q.items = Q.items.filter(i => i.id !== b.dataset.rm); store.save(Q); renderCart(); }
     if (b.id === "clear" && confirm("Remover todas as peças do orçamento?")) { Q.items = []; store.save(Q); renderCart(); }
-    if (b.id === "pdf") printQuote();
+    if (b.id === "pdf" && checkClient()) printQuote();
   });
 
   // grava a cotação na base de clientes (Supabase). Não bloqueia o PDF se falhar.
   function saveQuote(num, t, consult) {
     const db = window.AS_DB || {};
     if (!db.url || !db.key) return;
+    if (!validName(Q.client.cliente) || !validContact(Q.client.contato)) return;   // sem nome e contato não entra na base
     const c = Q.client, txt = s => String(s).replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
     const row = {
       numero: num, cliente: c.cliente || null, empresa: c.empresa || null, projeto: c.projeto || null,
