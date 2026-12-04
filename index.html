@@ -23,7 +23,7 @@
     <a class="hide-m" href="#manifesto">Manifesto</a>
     <a class="hide-m" href="#colecoes">Coleções</a>
     <a class="hide-m" href="#materiais">Materiais</a>
-    <a href="configurador.html">Pré-visualização</a>
+    <a href="configurador">Pré-visualização</a>
   </nav>
 </header>
 
@@ -33,7 +33,7 @@
     <img class="hero-logo" src="assets/img/logo/logo-branco.png" alt="Architettura Sonora">
     <p class="tagline">CRAFTED BY SOUND</p>
     <h1>Onde a arquitetura encontra o som.</h1>
-    <a class="btn light" href="configurador.html">Visualizar as peças &nbsp;→</a>
+    <a class="btn light" href="configurador">Visualizar as peças &nbsp;→</a>
   </div>
 </section>
 
@@ -104,7 +104,7 @@
       <li><b>02</b><span>Defina material, cor e acabamentos</span></li>
       <li><b>03</b><span>Gere a cotação em PDF</span></li>
     </ol>
-    <a class="btn light" href="configurador.html">Começar agora &nbsp;→</a>
+    <a class="btn light" href="configurador">Começar agora &nbsp;→</a>
   </div>
 </section>
 
@@ -146,7 +146,7 @@
     const first = fams.find(x => x.category === cat);
     const n = fams.filter(x => x.category === cat).length;
     const wide = i === groups.length - 1 ? ' style="grid-column:1/-1;aspect-ratio:auto;height:480px"' : "";
-    return `<a class="coll reveal" href="configurador.html#${first.key}"${wide}>
+    return `<a class="coll reveal" href="configurador#${first.key}"${wide}>
       <img src="assets/img/home/${img}.jpg" alt="" loading="lazy"${img === "col-cubes-lobby" ? ' style="object-position:44% 50%"' : img === "col-cylinders-salao" ? ' style="object-position:70% 70%"' : img === "col-spheres-toscana" ? ' style="object-position:30% 75%"' : img === "col-daedalus-mar" ? ' style="object-position:22% 50%"' : img === "col-mesas-lago" ? ' style="object-position:50% 72%"' : ""}>
       <div class="meta"><h3>${cat}</h3><p>${txt} · ${n} ${n > 1 ? "peças" : "peça"}</p></div></a>`;
   }).join("");
