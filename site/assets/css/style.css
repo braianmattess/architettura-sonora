@@ -183,6 +183,8 @@ h3 { font-size: 13px; margin: 0 0 .6em; }
 .footer { padding: 48px clamp(20px, 6vw, 96px); background: var(--black); color: rgba(255,255,255,.6); font-size: 12px; display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; }
 .footer img { height: 30px; width: auto; }
 .footer-brand { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+.footer-brand img + .ig-link { margin-top: 0; }
+.footer-brand .ig-link + .ig-link { margin-top: -4px; }
 .footer .ig-link { display: inline-flex; align-items: center; gap: 9px; color: rgba(255,255,255,.55); font-size: 10px; line-height: 1; letter-spacing: .24em; text-transform: uppercase; text-decoration: none; transition: color .3s; }
 .footer .ig-link:hover { color: var(--white); }
 .footer .adm-link { color: rgba(255,255,255,.18); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; text-decoration: none; transition: color .3s; }
