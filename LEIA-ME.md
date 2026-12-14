@@ -3,6 +3,7 @@
 ## Estrutura
 - raiz do projeto — o site (`index.html`, `configurador.html`, `admin.html`, `assets/`), publicado em https://arcsonora.com
 - `site/` — só redirecionamentos dos endereços antigos (`/site/...`)
+- `.github/workflows/pages.yml` — publica no domínio **só** `index.html`, `configurador.html`, `admin.html`, `assets/`, `site/` e `CNAME`. O resto do repositório (ferramentas, SQL, fotos de trabalho, este LEIA-ME) não vai para o ar. Arquivo novo do site fora dessas pastas precisa entrar na lista do workflow.
 - `identidade-visual/` — PDF da marca, logos e resumo (`IDENTIDADE.md`)
 - `dados/pricelist.xlsx` — price list usada; `dados/itens-removidos.txt` — o que ficou fora
 - `ferramentas/gerar_catalogo.py` — lê a planilha e gera `assets/js/catalogo.js` e as imagens

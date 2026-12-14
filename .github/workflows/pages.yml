@@ -1,0 +1,42 @@
+# Publica o site em arcsonora.com a cada push na main.
+# Só vão para o ar os arquivos do site: ferramentas, SQL, LEIA-ME, fotos de trabalho
+# e identidade visual ficam no repositório, mas não aparecem no domínio.
+name: Publicar site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Separar só os arquivos públicos
+        run: |
+          mkdir _publico
+          cp -r index.html configurador.html admin.html assets site CNAME _publico/
+          touch _publico/.nojekyll
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _publico
+
+      - id: deploy
+        uses: actions/deploy-pages@v4
