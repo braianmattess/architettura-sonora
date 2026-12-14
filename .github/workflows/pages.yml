@@ -28,8 +28,7 @@ jobs:
 
       - name: Separar só os arquivos públicos
         run: |
-          mkdir _publico
-          cp -r index.html configurador.html admin.html assets site CNAME _publico/
+          sh ferramentas/publicar.sh
           touch _publico/.nojekyll
 
       - uses: actions/configure-pages@v5
